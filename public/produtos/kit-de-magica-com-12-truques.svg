@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kit de Mágica com 12 Truques (ilustração)">
-  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#FFF1C7"/><stop offset="1" stop-color="#FFD45C"/></radialGradient></defs>
-  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
-  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
-  <ellipse cx="200" cy="290" rx="120" ry="30" fill="#2B2B38" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M120 290 L135 140 L265 140 L280 290 Z" fill="#2B2B38" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="128" y="240" width="144" height="22" fill="#FF6B6B"/>
-    <ellipse cx="200" cy="140" rx="65" ry="16" fill="#3A3A4A" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M250 120 L320 60" stroke="#0E2354" stroke-width="12" stroke-linecap="round"/><path d="M312 66 L328 52" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/><path transform="translate(330 120) scale(1)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#FFC20E" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path transform="translate(90 110) scale(0.8)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#FFC20E" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path transform="translate(300 190) scale(0.6)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#FFC20E" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
-  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
-</svg>

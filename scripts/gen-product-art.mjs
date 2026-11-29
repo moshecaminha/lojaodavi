@@ -211,22 +211,129 @@ const ART = {
   "kit-craque": () => box(70, 200, 260, 130, "#4CB765") + ball(150, 175, 56) + `<rect x="230" y="95" width="56" height="120" rx="20" fill="#4DC9F6" ${S}/><rect x="242" y="72" width="32" height="26" rx="6" fill="${N}"/>` + bow(200, 205),
   "kit-squish": () => box(70, 200, 260, 130, "#F7A8D3") + [[130, 175, "#FFB3D1"], [200, 160, "#B4E3FF"], [270, 175, "#FFE38A"]].map(([x, y, c]) => blob(x, y, 44, 36, c) + face(x, y - 3, 0.45)).join("") + bow(200, 205),
   "kit-gamer": () => box(70, 210, 260, 120, "#B4A6F0") + controller(200, 150, 0.7) + bow(200, 215),
+
+  // ── linha squish ───────────────────────────────────────────
+  pao: () => `<path d="M105 318 L105 175 Q78 128 128 106 Q200 66 272 106 Q322 128 295 175 L295 318 Q295 328 285 328 L115 328 Q105 328 105 318 Z" fill="#E9A85A" ${S}/>
+    <path d="M122 312 L122 180 Q102 142 140 126 Q200 94 260 126 Q298 142 278 180 L278 312 Z" fill="#FFE7BD"/>
+    ${[[150, 270], [245, 285], [175, 300], [230, 150], [160, 160]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#E9C48F"/>`).join("")}
+    <ellipse cx="160" cy="140" rx="34" ry="10" fill="#fff" opacity=".55" transform="rotate(-18 160 140)"/>` + face(200, 225, 1.15),
+  bichinhos: () => [
+      [140, 165, "#C98B5B", "urso"], [262, 165, "#FFC9DE", "gato"], [140, 280, "#F4F4F8", "coelho"], [262, 280, "#3B4A6B", "pinguim"],
+    ].map(([x, y, c, k]) => {
+      const ears = k === "urso" ? `<circle cx="${x - 36}" cy="${y - 40}" r="16" fill="${c}" ${s4}/><circle cx="${x + 36}" cy="${y - 40}" r="16" fill="${c}" ${s4}/>`
+        : k === "gato" ? `<path d="M${x - 48} ${y - 20} L${x - 40} ${y - 66} L${x - 12} ${y - 42} Z M${x + 48} ${y - 20} L${x + 40} ${y - 66} L${x + 12} ${y - 42} Z" fill="${c}" ${s4}/>`
+        : k === "coelho" ? `<ellipse cx="${x - 20}" cy="${y - 66}" rx="12" ry="32" fill="${c}" ${s4}/><ellipse cx="${x + 20}" cy="${y - 66}" rx="12" ry="32" fill="${c}" ${s4}/><ellipse cx="${x - 20}" cy="${y - 66}" rx="5" ry="20" fill="#FFB3D1"/><ellipse cx="${x + 20}" cy="${y - 66}" rx="5" ry="20" fill="#FFB3D1"/>` : "";
+      const belly = k === "pinguim" ? `<ellipse cx="${x}" cy="${y + 10}" rx="34" ry="32" fill="#fff"/><path d="M${x - 8} ${y + 2} L${x + 8} ${y + 2} L${x} ${y + 12} Z" fill="${Y}"/>` : "";
+      return ears + `<ellipse cx="${x}" cy="${y}" rx="54" ry="48" fill="${c}" ${S}/>` + belly + `<ellipse cx="${x - 20}" cy="${y - 22}" rx="14" ry="7" fill="#fff" opacity=".5"/>` + face(x, y - 6, 0.6);
+    }).join(""),
+  gatinho: () => [[145, 235, "#FFB3D1"], [258, 225, "#B4E3FF"]].map(([x, y, c]) =>
+      `<path d="M${x - 62} ${y - 20} L${x - 52} ${y - 86} L${x - 18} ${y - 54} Z M${x + 62} ${y - 20} L${x + 52} ${y - 86} L${x + 18} ${y - 54} Z" fill="${c}" ${S}/>
+       <ellipse cx="${x}" cy="${y}" rx="72" ry="64" fill="${c}" ${S}/>
+       <ellipse cx="${x - 26}" cy="${y - 32}" rx="20" ry="10" fill="#fff" opacity=".6"/>
+       <path d="M${x - 80} ${y + 6} L${x - 50} ${y + 10} M${x - 80} ${y + 20} L${x - 50} ${y + 18} M${x + 80} ${y + 6} L${x + 50} ${y + 10} M${x + 80} ${y + 20} L${x + 50} ${y + 18}" ${s4}/>` + face(x, y, 0.8)).join(""),
+  uva: () => [[130, 250, "#B07CF0"], [270, 250, "#7BD88F"], [200, 160, "#FF8FB8"]].map(([x, y, c]) => {
+      let bumps = "";
+      for (let i = 0; i < 9; i++) { const a = i * 0.7 + 0.3, r = 20 + (i % 3) * 14; bumps += `<circle cx="${x + Math.cos(a) * r}" cy="${y + Math.sin(a) * r}" r="${11 - (i % 3)}" fill="#fff" opacity=".35" ${s4}/>`; }
+      return `<circle cx="${x}" cy="${y}" r="62" fill="${c}" ${S}/>` + bumps + `<ellipse cx="${x - 24}" cy="${y - 30}" rx="16" ry="8" fill="#fff" opacity=".6"/>`;
+    }).join(""),
+  hamburguer: () => `<path d="M90 268 Q200 292 310 268 L304 296 Q300 318 280 318 L120 318 Q100 318 96 296 Z" fill="#E9A85A" ${S}/>
+    <rect x="96" y="232" width="208" height="38" rx="18" fill="#7A4A2A" ${S}/>
+    <path d="M100 232 L300 232 L282 262 L262 236 L236 266 L214 236 L190 268 L170 236 L146 262 L124 236 Z" fill="${Y}" ${s4}/>
+    <path d="M86 226 Q100 210 114 226 Q128 210 142 226 Q156 210 170 226 Q184 210 198 226 Q212 210 226 226 Q240 210 254 226 Q268 210 282 226 Q296 210 314 226 L314 236 L86 236 Z" fill="#7BD88F" ${s4}/>
+    <path d="M90 222 Q90 112 200 108 Q310 112 310 222 Z" fill="#F2B866" ${S}/>
+    ${[[150, 140], [190, 128], [232, 136], [262, 160], [170, 168], [212, 160], [128, 178]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="4" fill="#FFF4D6" transform="rotate(${x % 50 - 25} ${x} ${y})"/>`).join("")}` + face(200, 190, 0.9),
+  "chaveiros-squish": () => `<circle cx="200" cy="72" r="26" fill="none" stroke="#9AA6C2" stroke-width="7"/>` +
+    [[95, 230, "#FFB3D1"], [160, 270, "#B4E3FF"], [240, 270, "#FFE38A"], [305, 230, "#C8F2C2"], [140, 180, "#E2CCFF"], [260, 180, "#FFD7A8"]].map(([x, y, c]) =>
+      `<path d="M200 96 L${x} ${y - 40}" stroke="#9AA6C2" stroke-width="3"/><circle cx="${x}" cy="${y - 42}" r="7" fill="none" stroke="#9AA6C2" stroke-width="4"/>` + blob(x, y, 36, 32, c) + face(x, y - 2, 0.42)).join(""),
+  abacate: () => `<path d="M200 70 C258 70 268 140 290 200 C318 280 268 340 200 340 C132 340 82 280 110 200 C132 140 142 70 200 70 Z" fill="#3E8E41" ${S}/>
+    <path d="M200 92 C246 92 250 150 270 205 C292 268 252 318 200 318 C148 318 108 268 130 205 C150 150 154 92 200 92 Z" fill="#CDEB8B"/>
+    <circle cx="200" cy="250" r="42" fill="#A0602E" ${S}/><ellipse cx="186" cy="234" rx="12" ry="7" fill="#fff" opacity=".4"/>` + face(200, 160, 0.85),
+  donut: () => `<circle cx="200" cy="212" r="118" fill="#E9A85A" ${S}/>
+    <path d="M90 200 Q96 104 200 96 Q304 104 310 200 Q300 230 280 214 Q262 250 240 222 Q220 256 200 226 Q180 256 160 222 Q138 250 120 214 Q100 230 90 200 Z" fill="#FF8FB8" ${s4}/>
+    <circle cx="200" cy="232" r="30" fill="#fff" ${S}/>
+    ${Array.from({ length: 18 }, (_, i) => { const a = i * 0.35, r = 62 + (i % 3) * 10; const x = 200 + Math.cos(a) * r * 1.1, y = 150 + Math.sin(a) * r * 0.45; return `<rect x="${x}" y="${y}" width="12" height="4" rx="2" fill="${["#4DC9F6", Y, "#7BD88F", "#fff", "#B07CF0"][i % 5]}" transform="rotate(${i * 37} ${x} ${y})"/>`; }).join("")}` + face(200, 168, 0.75),
+  "caixa-surpresa": () => blob(140, 150, 40, 34, "#FFB3D1") + face(140, 147, 0.45) + blob(250, 140, 38, 32, "#B4E3FF") + face(250, 137, 0.42) + blob(196, 125, 36, 30, "#FFE38A") + face(196, 122, 0.4) +
+    `<path d="M80 178 L320 178 L300 330 L100 330 Z" fill="#B07CF0" ${S}/><path d="M70 160 L330 160 L330 192 L70 192 Z" fill="#9A63E0" ${S}/>
+    <text x="200" y="296" font-family="Arial Black,Arial" font-weight="900" font-size="92" fill="${Y}" stroke="${N}" stroke-width="5" text-anchor="middle">?</text>` + sparkle(330, 110) + sparkle(70, 120, 0.8),
+  // ── brindes gamer ──────────────────────────────────────────
+  "chaveiro-controle": () => `<circle cx="200" cy="80" r="28" fill="none" stroke="#9AA6C2" stroke-width="8"/>` +
+    [[110, 250, "#FF6B6B"], [200, 275, "#4DC9F6"], [290, 250, "#7BD88F"]].map(([x, y, c]) => `<path d="M200 106 L${x} ${y - 46}" stroke="#9AA6C2" stroke-width="4"/><circle cx="${x}" cy="${y - 46}" r="8" fill="none" stroke="#9AA6C2" stroke-width="4"/>` + controller(x, y, 0.36, c)).join(""),
+  "chaveiros-gamer": () => `<circle cx="200" cy="70" r="26" fill="none" stroke="#9AA6C2" stroke-width="8"/>` +
+    [[95, 210], [170, 265], [240, 265], [310, 210]].map(([x, y]) => `<path d="M200 94 L${x} ${y - 52}" stroke="#9AA6C2" stroke-width="4"/><circle cx="${x}" cy="${y - 52}" r="8" fill="none" stroke="#9AA6C2" stroke-width="4"/>`).join("") +
+    controller(95, 220, 0.3, "#FF6B6B") +
+    `<rect x="132" y="225" width="76" height="88" rx="14" fill="#B4A6F0" ${S}/><rect x="146" y="238" width="48" height="36" rx="4" fill="#1F3F8C"/><circle cx="160" cy="292" r="7" fill="${N}"/><circle cx="188" cy="292" r="7" fill="#FF6B6B"/>
+    <path d="M210 270 Q210 222 240 222 Q270 222 270 270" fill="none" stroke="${N}" stroke-width="9"/><rect x="202" y="262" width="20" height="36" rx="8" fill="#2B2B38" ${s4}/><rect x="258" y="262" width="20" height="36" rx="8" fill="#2B2B38" ${s4}/>` + coin(310, 220, 34),
+  "copo-canudo": () => `<path d="M300 66 L262 124" stroke="#FF6B6B" stroke-width="12" stroke-linecap="round"/><path d="M300 66 L262 124" stroke="${N}" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+    <path d="M128 126 L272 126 L254 334 Q252 342 244 342 L156 342 Q148 342 146 334 Z" fill="#4DC9F6" ${S}/>
+    <path d="M118 104 Q200 78 282 104 L286 128 L114 128 Z" fill="#2B2B38" ${S}/>
+    <path d="M150 140 L170 140 L156 330 L148 330 Z" fill="#fff" opacity=".35"/>` + controller(200, 236, 0.42, W),
+  "copo-termico": () => `<path d="M132 120 L268 120 L254 340 Q252 348 244 348 L156 348 Q148 348 146 340 Z" fill="url(#steel)" ${S}/>
+    <defs><linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#B8C2D6"/><stop offset=".35" stop-color="#F4F7FC"/><stop offset=".7" stop-color="#9AA6C2"/><stop offset="1" stop-color="#C9D3EA"/></linearGradient></defs>
+    <rect x="124" y="88" width="152" height="36" rx="12" fill="#2B2B38" ${S}/><rect x="186" y="74" width="40" height="18" rx="6" fill="#FF6B6B" ${s4}/>
+    <rect x="148" y="190" width="104" height="90" rx="14" fill="#1F3F8C"/>` + controller(200, 236, 0.32, "#4DC9F6"),
+  caneca: () => `<path d="M286 160 Q348 160 344 222 Q340 282 282 282" fill="none" stroke="${N}" stroke-width="26"/><path d="M286 160 Q348 160 344 222 Q340 282 282 282" fill="none" stroke="#fff" stroke-width="14"/>
+    <rect x="92" y="110" width="200" height="226" rx="18" fill="#fff" ${S}/>
+    <ellipse cx="192" cy="112" rx="98" ry="14" fill="#E6ECF8" ${s4}/>
+    <rect x="104" y="150" width="176" height="150" rx="12" fill="#0E2354"/>` + controller(192, 198, 0.4, "#FFC20E") +
+    `<text x="192" y="284" font-family="Arial Black,Arial" font-weight="900" font-size="28" fill="#fff" text-anchor="middle">SEU NOME</text>`,
+  neon: () => `<defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <rect x="50" y="96" width="300" height="220" rx="22" fill="#14122A" ${S}/>
+    <g filter="url(#glow)" opacity=".9"><text x="200" y="196" font-family="Arial Black,Arial" font-weight="900" font-size="58" fill="none" stroke="#FF4FD8" stroke-width="7" text-anchor="middle">GAME</text><text x="200" y="272" font-family="Arial Black,Arial" font-weight="900" font-size="58" fill="none" stroke="#3DE0FF" stroke-width="7" text-anchor="middle">ON</text></g>
+    <text x="200" y="196" font-family="Arial Black,Arial" font-weight="900" font-size="58" fill="none" stroke="#FFE0F8" stroke-width="2.5" text-anchor="middle">GAME</text>
+    <text x="200" y="272" font-family="Arial Black,Arial" font-weight="900" font-size="58" fill="none" stroke="#E0FAFF" stroke-width="2.5" text-anchor="middle">ON</text>
+    <path d="M200 316 Q200 346 240 352" fill="none" stroke="${N}" stroke-width="5"/>`,
+  placa: () => `<path d="M160 70 L200 40 L240 70" fill="none" stroke="#9AA6C2" stroke-width="5"/><circle cx="200" cy="40" r="7" fill="#9AA6C2"/>
+    <rect x="60" y="76" width="280" height="250" rx="16" fill="#C98B5B" ${S}/>
+    ${[110, 160, 210, 260].map((y) => `<path d="M64 ${y} Q200 ${y + 8} 336 ${y}" stroke="#A86E43" stroke-width="3" fill="none"/>`).join("")}
+    <rect x="84" y="100" width="232" height="202" rx="10" fill="#0E2354" ${s4}/>` + controller(200, 160, 0.34, Y) +
+    `<text x="200" y="244" font-family="Arial Black,Arial" font-weight="900" font-size="29" fill="#fff" text-anchor="middle">ZONA GAMER</text>
+    <text x="200" y="278" font-family="Arial,Helvetica" font-weight="700" font-size="18" fill="${Y}" text-anchor="middle">entrada só para jogadores</text>`,
+  almofada: () => controller(200, 210, 1.25, "#B07CF0") + `<g transform="translate(200 210) scale(1.25)"><path d="M-100 -26 Q-110 -50 -76 -52 L76 -52 Q110 -50 100 -26 L116 44 Q120 76 92 72 Q76 70 58 38 L-58 38 Q-76 70 -92 72 Q-120 76 -116 44 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6" opacity=".8"/></g>`,
+  "suporte-headset": () => `<ellipse cx="200" cy="328" rx="96" ry="18" fill="#2B2B38" ${S}/><rect x="190" y="132" width="20" height="196" rx="8" fill="#3A3A4A" ${S}/>
+    <path d="M150 132 Q200 100 250 132" fill="none" stroke="#2B2B38" stroke-width="18" stroke-linecap="round"/>
+    <path d="M122 250 Q120 120 200 118 Q280 120 278 250" fill="none" stroke="${N}" stroke-width="16" stroke-linecap="round"/><path d="M122 250 Q120 120 200 118 Q280 120 278 250" fill="none" stroke="#1F3F8C" stroke-width="8" stroke-linecap="round"/>
+    <rect x="96" y="226" width="54" height="86" rx="24" fill="#2B2B38" ${S}/><rect x="250" y="226" width="54" height="86" rx="24" fill="#2B2B38" ${S}/><rect x="104" y="240" width="9" height="58" rx="4" fill="#3DE0FF"/><rect x="287" y="240" width="9" height="58" rx="4" fill="#FF4FD8"/>`,
+  "mousepad-rgb": () => `<defs><linearGradient id="rgb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".33" stop-color="#3DE0FF"/><stop offset=".66" stop-color="#7BD88F"/><stop offset="1" stop-color="${Y}"/></linearGradient><filter id="glow2"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <g transform="rotate(-6 200 220)"><rect x="40" y="130" width="320" height="190" rx="22" fill="none" stroke="url(#rgb)" stroke-width="14" filter="url(#glow2)"/><rect x="40" y="130" width="320" height="190" rx="22" fill="#15172A" stroke="url(#rgb)" stroke-width="7"/></g>
+    <path d="M232 164 Q232 120 266 120 Q300 120 300 164 L300 220 Q300 254 266 254 Q232 254 232 220 Z" fill="#2B2B38" ${S}/><line x1="266" y1="122" x2="266" y2="164" stroke="#3DE0FF" stroke-width="4"/>`,
+  "kit-mini-gamer": () => `<path d="M286 70 L262 130" stroke="#FF6B6B" stroke-width="10" stroke-linecap="round"/><path d="M216 112 L300 112 L292 230 L224 230 Z" fill="#4DC9F6" ${S}/><rect x="208" y="98" width="100" height="20" rx="8" fill="#2B2B38" ${s4}/>` +
+    controller(140, 168, 0.38, "#FF6B6B") + `<path d="M140 128 L140 96" stroke="#9AA6C2" stroke-width="4"/><circle cx="140" cy="88" r="10" fill="none" stroke="#9AA6C2" stroke-width="5"/>` + box(70, 210, 260, 120, "#B4A6F0") + bow(200, 215),
+  "kit-squish-lovers": () => `<path d="M118 206 L118 128 Q104 98 136 86 Q176 64 216 86 Q248 98 234 128 L234 206 Z" fill="#E9A85A" ${S}/><path d="M130 206 L130 132 Q118 108 144 98 Q176 80 208 98 Q232 108 222 132 L222 206 Z" fill="#FFE7BD"/>` + face(176, 150, 0.6) +
+    `<circle cx="276" cy="170" r="36" fill="#B07CF0" ${S}/><circle cx="296" cy="120" r="26" fill="#7BD88F" ${S}/>` + box(70, 210, 260, 120, "#F7A8D3") + bow(200, 215),
+};
+
+// ── Fotos de estúdio ─────────────────────────────────────────
+// site: fundo colorido de estúdio + marca + selo "imagem ilustrativa"
+// ml:   fundo branco, sem textos (exigência do Mercado Livre para a foto principal)
+const mlDir = path.join(root, "marketing/fotos-mercado-livre");
+fs.mkdirSync(mlDir, { recursive: true });
+
+const scene = (p, mode) => {
+  const [c1, c2] = BG[p.category];
+  const art = ART[p.art];
+  if (!art) throw new Error(`Sem arte para ${p.art}`);
+  const site = mode === "site";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1000" height="1000" role="img" aria-label="${p.name.replace(/"/g, "&quot;")}">
+  <defs>
+    <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${site ? c1 : "#FFFFFF"}"/><stop offset=".72" stop-color="${site ? c1 : "#FFFFFF"}"/><stop offset="1" stop-color="${site ? c2 : "#F3F5F9"}" stop-opacity="${site ? ".55" : "1"}"/></linearGradient>
+    <radialGradient id="light" cx="50%" cy="40%" r="55%"><stop offset="0" stop-color="#FFFFFF" stop-opacity="${site ? ".95" : "0"}"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#0E2354" flood-opacity=".22"/></filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#sweep)"/>
+  <circle cx="200" cy="175" r="190" fill="url(#light)"/>
+  ${site ? `<circle cx="40" cy="60" r="70" fill="${c2}" opacity=".35"/><circle cx="370" cy="330" r="90" fill="${c2}" opacity=".3"/>` : ""}
+  <ellipse cx="200" cy="344" rx="132" ry="15" fill="#0E2354" opacity=".22" filter="url(#soft)"/>
+  <g filter="url(#lift)" transform="translate(200 210) scale(0.92) translate(-200 -210)">${art()}</g>
+  ${site ? `<g transform="translate(16 16)"><rect width="136" height="28" rx="14" fill="#0E2354"/><path d="M14 19 L16 9 L21 14 L25 7 L29 14 L34 9 L36 19 Z" fill="#FFC20E"/><text x="44" y="19" font-family="Arial Black,Arial" font-weight="900" font-size="11" fill="#FFFFFF">Lojão do Davi</text></g>
+  <text x="384" y="388" font-family="Arial,Helvetica" font-size="10" fill="#0E2354" opacity=".55" text-anchor="end">imagem ilustrativa</text>` : ""}
+</svg>`;
 };
 
 let count = 0;
 for (const p of catalog.products) {
-  const draw = ART[p.art];
-  if (!draw) throw new Error(`Sem arte para ${p.art}`);
-  const [c1, c2] = BG[p.category];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${p.name.replace(/"/g, "&quot;")} (ilustração)">
-  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
-  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
-  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
-  ${draw()}
-  <rect x="122" y="364" width="156" height="24" rx="12" fill="${N}" opacity=".85"/>
-  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
-</svg>`;
-  fs.writeFileSync(path.join(outDir, `${p.slug}.svg`), svg);
+  fs.writeFileSync(path.join(outDir, `${p.slug}.svg`), scene(p, "site"));
+  fs.writeFileSync(path.join(mlDir, `${p.slug}.svg`), scene(p, "ml"));
   count++;
 }
-console.log(`${count} ilustrações geradas em public/produtos/`);
+console.log(`${count} fotos geradas (site + Mercado Livre)`);

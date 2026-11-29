@@ -16,7 +16,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProduct((await params).slug);
   if (!p) return {};
-  return { title: p.name, description: p.description, openGraph: { images: p.images[0]?.endsWith(".svg") ? ["/brand/cartaz.png"] : p.images } };
+  return { title: p.name, description: p.description, openGraph: { images: p.images.slice(0, 1) } };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -27,7 +27,7 @@ export default async function ProductPage({ params }: Props) {
     getProducts({ category: product.category_slug, limit: 6 }),
   ]);
   const cat = cats.find((c) => c.slug === product.category_slug);
-  const isIllustration = product.images[0]?.endsWith(".svg");
+  const isIllustration = product.images[0]?.startsWith("/produtos/");
 
   const jsonLd = {
     "@context": "https://schema.org",

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kit Mini Empreendedor (ilustração)">
-  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#DDF2FA"/><stop offset="1" stop-color="#8ED3EE"/></radialGradient></defs>
-  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
-  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
-  <ellipse cx="170" cy="240" rx="100" ry="80" fill="#FF9EC2" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="250" cy="215" r="10" fill="#0E2354"/><ellipse cx="275" cy="245" rx="22" ry="16" fill="#FFB3D1" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="140" y="160" width="60" height="10" rx="5" fill="#0E2354"/>
-    <path d="M110 310 L110 330 M220 310 L220 330" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M95 175 Q90 150 120 158" fill="#FF9EC2" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="170" cy="120" r="34" fill="#FFC20E" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><text x="170" y="132.92" font-family="Arial Black,Arial" font-weight="900" font-size="37.400000000000006" fill="#0E2354" text-anchor="middle">$</text><rect x="270" y="80" width="80" height="100" rx="8" fill="#FFFFFF" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M285 105 L335 105 M285 125 L335 125 M285 145 L320 145" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
-  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
-</svg>

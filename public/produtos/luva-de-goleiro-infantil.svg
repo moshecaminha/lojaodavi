@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Luva de Goleiro Infantil (ilustração)">
-  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#DFF5E3"/><stop offset="1" stop-color="#9BDBA8"/></radialGradient></defs>
-  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
-  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
-  <path d="M130 330 L130 220 L110 150 Q105 130 125 128 Q140 128 145 150 L160 200 L160 90 Q160 70 178 70 Q195 70 195 90 L195 180 L200 75 Q202 55 220 56 Q238 58 236 78 L232 180 L245 95 Q248 77 265 80 Q282 84 278 102 L265 200 L282 150 Q290 134 305 140 Q318 148 310 165 L270 270 L270 330 Z" fill="#FFC20E" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="120" y="290" width="160" height="50" rx="10" fill="#0E2354"/><path d="M170 230 L240 230" stroke="#FFFFFF" stroke-width="6"/>
-  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
-  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
-</svg>

@@ -57,7 +57,7 @@
    "name": "Bola de Futebol Society Infantil",
    "category": "futebol-e-esportes",
    "cost": 35,
-   "price": 59.9,
+   "price": 69.9,
    "compare_at_price": 79.9,
    "art": "bola",
    "tags": [
@@ -68,9 +68,9 @@
    "priority": "Começar já",
    "description": "Bola tamanho infantil para society e quadra, costurada, ótima para treino e brincadeira.",
    "legal_note": "Artigo esportivo. Acompanha nota fiscal.",
-   "featured": true,
+   "featured": false,
    "stock": 10,
-   "image": "/produtos/bola-de-futebol-society-infantil.svg"
+   "image": "/produtos/bola-de-futebol-society-infantil.webp"
   },
   {
    "sku": "LD-002",
@@ -78,7 +78,7 @@
    "name": "Mini Gol Dobrável com Bola",
    "category": "futebol-e-esportes",
    "cost": 55,
-   "price": 99.9,
+   "price": 109.9,
    "compare_at_price": 139.9,
    "art": "gol",
    "tags": [
@@ -89,9 +89,9 @@
    "priority": "Começar já",
    "description": "Trave dobrável com rede e bola: monta em segundos no quintal, na garagem ou na sala.",
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
-   "featured": true,
+   "featured": false,
    "stock": 10,
-   "image": "/produtos/mini-gol-dobravel-com-bola.svg"
+   "image": "/produtos/mini-gol-dobravel-com-bola.webp"
   },
   {
    "sku": "LD-003",
@@ -99,7 +99,7 @@
    "name": "Kit Treino de Agilidade (Escada + Cones + Bastões)",
    "category": "futebol-e-esportes",
    "cost": 32,
-   "price": 69.9,
+   "price": 64.9,
    "compare_at_price": 99.9,
    "art": "agilidade",
    "tags": [
@@ -110,9 +110,9 @@
    "priority": "Começar já",
    "description": "Escada de agilidade, cones e bastões para treinar velocidade e coordenação como os craques.",
    "legal_note": "Artigo esportivo. Acompanha nota fiscal.",
-   "featured": true,
+   "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-treino-de-agilidade-escada-cones-bastoes.svg"
+   "image": "/produtos/kit-treino-de-agilidade-escada-cones-bastoes.webp"
   },
   {
    "sku": "LD-004",
@@ -120,7 +120,7 @@
    "name": "Kit Caneleira + Meião Infantil",
    "category": "futebol-e-esportes",
    "cost": 22,
-   "price": 44.9,
+   "price": 49.9,
    "compare_at_price": 59.9,
    "art": "caneleira",
    "tags": [
@@ -133,7 +133,7 @@
    "legal_note": "Artigo esportivo. Acompanha nota fiscal.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-caneleira-meiao-infantil.svg"
+   "image": "/produtos/kit-caneleira-meiao-infantil.webp"
   },
   {
    "sku": "LD-005",
@@ -141,7 +141,7 @@
    "name": "Luva de Goleiro Infantil",
    "category": "futebol-e-esportes",
    "cost": 28,
-   "price": 54.9,
+   "price": 59.9,
    "compare_at_price": 79.9,
    "art": "luva",
    "tags": [
@@ -154,7 +154,7 @@
    "legal_note": "Artigo esportivo. Acompanha nota fiscal.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/luva-de-goleiro-infantil.svg"
+   "image": "/produtos/luva-de-goleiro-infantil.webp"
   },
   {
    "sku": "LD-006",
@@ -162,7 +162,7 @@
    "name": "Kit Futebol de Dedo (Campo + Mini Chuteiras)",
    "category": "futebol-e-esportes",
    "cost": 20,
-   "price": 39.9,
+   "price": 44.9,
    "compare_at_price": 59.9,
    "art": "dedo",
    "tags": [
@@ -175,7 +175,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-futebol-de-dedo-campo-mini-chuteiras.svg"
+   "image": "/produtos/kit-futebol-de-dedo-campo-mini-chuteiras.webp"
   },
   {
    "sku": "LD-007",
@@ -196,7 +196,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/jogo-de-futebol-de-botao-2-times-campo.svg"
+   "image": "/produtos/jogo-de-futebol-de-botao-2-times-campo.webp"
   },
   {
    "sku": "LD-008",
@@ -204,7 +204,7 @@
    "name": "Mini Pebolim de Mesa",
    "category": "futebol-e-esportes",
    "cost": 70,
-   "price": 139.9,
+   "price": 134.9,
    "compare_at_price": 189.9,
    "art": "pebolim",
    "tags": [
@@ -217,7 +217,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/mini-pebolim-de-mesa.svg"
+   "image": "/produtos/mini-pebolim-de-mesa.webp"
   },
   {
    "sku": "LD-009",
@@ -238,7 +238,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/quebra-cabeca-3d-de-estadio.svg"
+   "image": "/produtos/quebra-cabeca-3d-de-estadio.webp"
   },
   {
    "sku": "LD-010",
@@ -257,9 +257,9 @@
    "priority": "Começar já",
    "description": "Duas raquetes leves, bola e raqueteira para começar no tênis com quem você ama.",
    "legal_note": "Artigo esportivo. Acompanha nota fiscal.",
-   "featured": true,
+   "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-2-raquetes-de-tenis-infantil-bola-raqueteira.svg"
+   "image": "/produtos/kit-2-raquetes-de-tenis-infantil-bola-raqueteira.webp"
   },
   {
    "sku": "LD-011",
@@ -280,7 +280,7 @@
    "legal_note": "Artigo esportivo. Acompanha nota fiscal.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/tubo-com-3-bolas-de-tenis.svg"
+   "image": "/produtos/tubo-com-3-bolas-de-tenis.webp"
   },
   {
    "sku": "LD-012",
@@ -288,7 +288,7 @@
    "name": "Kit Beach Tennis Infantil (2 Raquetes + Bola)",
    "category": "futebol-e-esportes",
    "cost": 60,
-   "price": 119.9,
+   "price": 114.9,
    "compare_at_price": 169.9,
    "art": "beach",
    "tags": [
@@ -299,9 +299,9 @@
    "priority": "Começar já",
    "description": "Kit com duas raquetes e bola para o esporte que é a febre das praias.",
    "legal_note": "Artigo esportivo. Acompanha nota fiscal.",
-   "featured": true,
+   "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-beach-tennis-infantil-2-raquetes-bola.svg"
+   "image": "/produtos/kit-beach-tennis-infantil-2-raquetes-bola.webp"
   },
   {
    "sku": "LD-013",
@@ -309,7 +309,7 @@
    "name": "Raquete de Tênis Infantil 23\"",
    "category": "futebol-e-esportes",
    "cost": 75,
-   "price": 149.9,
+   "price": 144.9,
    "compare_at_price": 199.9,
    "art": "raquete",
    "tags": [
@@ -322,7 +322,7 @@
    "legal_note": "Artigo esportivo. Acompanha nota fiscal.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/raquete-de-tenis-infantil-23.svg"
+   "image": "/produtos/raquete-de-tenis-infantil-23.webp"
   },
   {
    "sku": "LD-014",
@@ -343,7 +343,7 @@
    "legal_note": "Acompanha nota fiscal.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/corda-de-pular-com-contador-digital.svg"
+   "image": "/produtos/corda-de-pular-com-contador-digital.webp"
   },
   {
    "sku": "LD-015",
@@ -351,7 +351,7 @@
    "name": "Bola Pula-Pula",
    "category": "futebol-e-esportes",
    "cost": 30,
-   "price": 59.9,
+   "price": 64.9,
    "compare_at_price": 79.9,
    "art": "pulapula",
    "tags": [
@@ -364,7 +364,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/bola-pula-pula.svg"
+   "image": "/produtos/bola-pula-pula.webp"
   },
   {
    "sku": "LD-016",
@@ -372,7 +372,7 @@
    "name": "Lançador de Foguete de Ar",
    "category": "futebol-e-esportes",
    "cost": 30,
-   "price": 59.9,
+   "price": 64.9,
    "compare_at_price": 89.9,
    "art": "foguete",
    "tags": [
@@ -385,7 +385,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/lancador-de-foguete-de-ar.svg"
+   "image": "/produtos/lancador-de-foguete-de-ar.webp"
   },
   {
    "sku": "LD-017",
@@ -406,7 +406,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/mini-cesta-de-basquete-de-porta-bola.svg"
+   "image": "/produtos/mini-cesta-de-basquete-de-porta-bola.webp"
   },
   {
    "sku": "LD-018",
@@ -414,7 +414,7 @@
    "name": "Patinete 2 Rodas Dobrável Infantil",
    "category": "futebol-e-esportes",
    "cost": 95,
-   "price": 189.9,
+   "price": 179.9,
    "compare_at_price": 249.9,
    "art": "patinete",
    "tags": [
@@ -427,7 +427,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/patinete-2-rodas-dobravel-infantil.svg"
+   "image": "/produtos/patinete-2-rodas-dobravel-infantil.webp"
   },
   {
    "sku": "LD-019",
@@ -435,7 +435,7 @@
    "name": "Garrafinha Esportiva Infantil 500 ml",
    "category": "futebol-e-esportes",
    "cost": 22,
-   "price": 44.9,
+   "price": 49.9,
    "compare_at_price": 64.9,
    "art": "garrafa",
    "tags": [
@@ -448,7 +448,7 @@
    "legal_note": "Acompanha nota fiscal.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/garrafinha-esportiva-infantil-500-ml.svg"
+   "image": "/produtos/garrafinha-esportiva-infantil-500-ml.webp"
   },
   {
    "sku": "LD-020",
@@ -456,7 +456,7 @@
    "name": "Kit 30 Squishies Mochi Sortidos",
    "category": "squish-e-pelucias",
    "cost": 25,
-   "price": 49.9,
+   "price": 54.9,
    "compare_at_price": 74.9,
    "art": "mochi",
    "tags": [
@@ -469,7 +469,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": true,
    "stock": 10,
-   "image": "/produtos/kit-30-squishies-mochi-sortidos.svg"
+   "image": "/produtos/kit-30-squishies-mochi-sortidos.webp"
   },
   {
    "sku": "LD-021",
@@ -477,7 +477,7 @@
    "name": "Taba Squish Gigante Patinha 15 cm",
    "category": "squish-e-pelucias",
    "cost": 25,
-   "price": 49.9,
+   "price": 54.9,
    "compare_at_price": 59.9,
    "art": "patinha",
    "tags": [
@@ -488,9 +488,9 @@
    "priority": "Começar já",
    "description": "A patinha gigante e molinha que é sucesso nos vídeos. Aperta e volta devagar.",
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
-   "featured": false,
+   "featured": true,
    "stock": 10,
-   "image": "/produtos/taba-squish-gigante-patinha-15-cm.svg"
+   "image": "/produtos/taba-squish-gigante-patinha-15-cm.webp"
   },
   {
    "sku": "LD-022",
@@ -511,7 +511,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-3-squishies-slow-rising.svg"
+   "image": "/produtos/kit-3-squishies-slow-rising.webp"
   },
   {
    "sku": "LD-023",
@@ -519,7 +519,7 @@
    "name": "Kit Faça Seu Próprio Squishy",
    "category": "squish-e-pelucias",
    "cost": 70,
-   "price": 139.9,
+   "price": 134.9,
    "compare_at_price": 199.9,
    "art": "diy",
    "tags": [
@@ -532,7 +532,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-faca-seu-proprio-squishy.svg"
+   "image": "/produtos/kit-faca-seu-proprio-squishy.webp"
   },
   {
    "sku": "LD-024",
@@ -540,7 +540,7 @@
    "name": "Pelúcia Squishmallows Original 20 cm",
    "category": "squish-e-pelucias",
    "cost": 80,
-   "price": 119.9,
+   "price": 114.9,
    "compare_at_price": 129.9,
    "art": "pelucia",
    "tags": [
@@ -554,7 +554,7 @@
    "legal_note": "Produto original licenciado, comprado de distribuidor oficial, com selo do INMETRO.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/pelucia-squishmallows-original-20-cm.svg"
+   "image": "/produtos/pelucia-squishmallows-original-20-cm.webp"
   },
   {
    "sku": "LD-025",
@@ -576,7 +576,7 @@
    "legal_note": "Produto original licenciado, comprado de distribuidor oficial, com selo do INMETRO.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/pelucia-squishmallows-original-12-cm.svg"
+   "image": "/produtos/pelucia-squishmallows-original-12-cm.webp"
   },
   {
    "sku": "LD-026",
@@ -597,7 +597,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-fidget-10-pecas.svg"
+   "image": "/produtos/kit-fidget-10-pecas.webp"
   },
   {
    "sku": "LD-027",
@@ -618,7 +618,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-fabrica-de-slime.svg"
+   "image": "/produtos/kit-fabrica-de-slime.webp"
   },
   {
    "sku": "LD-028",
@@ -626,7 +626,7 @@
    "name": "Cubo Mágico 3x3 Magnético Speed",
    "category": "jogos-inteligentes",
    "cost": 25,
-   "price": 49.9,
+   "price": 54.9,
    "compare_at_price": 69.9,
    "art": "cubo",
    "tags": [
@@ -637,9 +637,9 @@
    "priority": "Começar já",
    "description": "Cubo com ímãs internos para girar rápido e bater recordes de tempo.",
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
-   "featured": true,
+   "featured": false,
    "stock": 10,
-   "image": "/produtos/cubo-magico-3x3-magnetico-speed.svg"
+   "image": "/produtos/cubo-magico-3x3-magnetico-speed.webp"
   },
   {
    "sku": "LD-029",
@@ -660,7 +660,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-4-cubos-magicos-2x2-3x3-4x4-piramide.svg"
+   "image": "/produtos/kit-4-cubos-magicos-2x2-3x3-4x4-piramide.webp"
   },
   {
    "sku": "LD-030",
@@ -668,7 +668,7 @@
    "name": "Kit de Mágica com 12 Truques",
    "category": "jogos-inteligentes",
    "cost": 45,
-   "price": 79.9,
+   "price": 89.9,
    "compare_at_price": 99.9,
    "art": "magica",
    "tags": [
@@ -681,7 +681,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-de-magica-com-12-truques.svg"
+   "image": "/produtos/kit-de-magica-com-12-truques.webp"
   },
   {
    "sku": "LD-031",
@@ -702,7 +702,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/laboratorio-de-ciencias-infantil.svg"
+   "image": "/produtos/laboratorio-de-ciencias-infantil.webp"
   },
   {
    "sku": "LD-032",
@@ -710,7 +710,7 @@
    "name": "Jogo de Cartas UNO Edição Especial",
    "category": "jogos-inteligentes",
    "cost": 28,
-   "price": 49.9,
+   "price": 54.9,
    "compare_at_price": 59.9,
    "art": "cartas",
    "tags": [
@@ -723,7 +723,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/jogo-de-cartas-uno-edicao-especial.svg"
+   "image": "/produtos/jogo-de-cartas-uno-edicao-especial.webp"
   },
   {
    "sku": "LD-033",
@@ -744,7 +744,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/mini-air-hockey-de-mesa.svg"
+   "image": "/produtos/mini-air-hockey-de-mesa.webp"
   },
   {
    "sku": "LD-034",
@@ -752,7 +752,7 @@
    "name": "Jogo de Negócios Tipo Banco Imobiliário",
    "category": "jogos-inteligentes",
    "cost": 85,
-   "price": 139.9,
+   "price": 154.9,
    "compare_at_price": 169.9,
    "art": "negocios",
    "tags": [
@@ -765,7 +765,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/jogo-de-negocios-tipo-banco-imobiliario.svg"
+   "image": "/produtos/jogo-de-negocios-tipo-banco-imobiliario.webp"
   },
   {
    "sku": "LD-035",
@@ -784,9 +784,9 @@
    "priority": "Começar já",
    "description": "Cofrinho com senha que conta as moedas. Perfeito para juntar para o grande sonho.",
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
-   "featured": true,
+   "featured": false,
    "stock": 10,
-   "image": "/produtos/cofrinho-caixa-eletronico-com-senha.svg"
+   "image": "/produtos/cofrinho-caixa-eletronico-com-senha.webp"
   },
   {
    "sku": "LD-036",
@@ -794,7 +794,7 @@
    "name": "Kit Mini Empreendedor",
    "category": "ciencia-e-educacao",
    "cost": 30,
-   "price": 69.9,
+   "price": 64.9,
    "compare_at_price": 89.9,
    "art": "empreendedor",
    "tags": [
@@ -807,7 +807,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-mini-empreendedor.svg"
+   "image": "/produtos/kit-mini-empreendedor.webp"
   },
   {
    "sku": "LD-037",
@@ -815,7 +815,7 @@
    "name": "Boneco Articulado Lutador 17 cm",
    "category": "luta-livre",
    "cost": 30,
-   "price": 59.9,
+   "price": 64.9,
    "compare_at_price": 79.9,
    "art": "lutador",
    "tags": [
@@ -828,7 +828,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/boneco-articulado-lutador-17-cm.svg"
+   "image": "/produtos/boneco-articulado-lutador-17-cm.webp"
   },
   {
    "sku": "LD-038",
@@ -836,7 +836,7 @@
    "name": "Boneco WWE Original Linha Básica",
    "category": "luta-livre",
    "cost": 70,
-   "price": 109.9,
+   "price": 114.9,
    "compare_at_price": 129.9,
    "art": "lutador2",
    "tags": [
@@ -850,7 +850,7 @@
    "legal_note": "Produto original licenciado, comprado de distribuidor oficial, com selo do INMETRO.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/boneco-wwe-original-linha-basica.svg"
+   "image": "/produtos/boneco-wwe-original-linha-basica.webp"
   },
   {
    "sku": "LD-039",
@@ -858,7 +858,7 @@
    "name": "Ringue de Luta com 2 Bonecos",
    "category": "luta-livre",
    "cost": 60,
-   "price": 119.9,
+   "price": 114.9,
    "compare_at_price": 159.9,
    "art": "ringue",
    "tags": [
@@ -871,7 +871,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/ringue-de-luta-com-2-bonecos.svg"
+   "image": "/produtos/ringue-de-luta-com-2-bonecos.webp"
   },
   {
    "sku": "LD-040",
@@ -892,7 +892,7 @@
    "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/cinturao-de-campeao-infantil.svg"
+   "image": "/produtos/cinturao-de-campeao-infantil.webp"
   },
   {
    "sku": "LD-041",
@@ -911,9 +911,9 @@
    "priority": "Começar já",
    "description": "Carrega dois controles ao mesmo tempo e deixa a mesa organizada. Confira a compatibilidade.",
    "legal_note": "Produto com certificação exigida para eletrônicos. Acompanha nota fiscal.",
-   "featured": true,
+   "featured": false,
    "stock": 10,
-   "image": "/produtos/suporte-carregador-duplo-para-controle.svg"
+   "image": "/produtos/suporte-carregador-duplo-para-controle.webp"
   },
   {
    "sku": "LD-042",
@@ -934,7 +934,7 @@
    "legal_note": "Acompanha nota fiscal.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-capa-de-silicone-grips-para-controle.svg"
+   "image": "/produtos/kit-capa-de-silicone-grips-para-controle.webp"
   },
   {
    "sku": "LD-043",
@@ -953,9 +953,9 @@
    "priority": "2ª leva",
    "description": "Headset com microfone e limite de volume para proteger a audição.",
    "legal_note": "Produto com certificação exigida para eletrônicos. Acompanha nota fiscal.",
-   "featured": true,
+   "featured": false,
    "stock": 10,
-   "image": "/produtos/headset-gamer-infantil-com-limite-de-volume.svg"
+   "image": "/produtos/headset-gamer-infantil-com-limite-de-volume.webp"
   },
   {
    "sku": "LD-044",
@@ -976,7 +976,7 @@
    "legal_note": "Produto com certificação exigida para eletrônicos. Acompanha nota fiscal.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/luminaria-led-gamer-de-controle.svg"
+   "image": "/produtos/luminaria-led-gamer-de-controle.webp"
   },
   {
    "sku": "LD-045",
@@ -998,7 +998,7 @@
    "legal_note": "Acompanha nota fiscal.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/mousepad-gamer-grande-campo-de-futebol.svg"
+   "image": "/produtos/mousepad-gamer-grande-campo-de-futebol.webp"
   },
   {
    "sku": "LD-046",
@@ -1006,7 +1006,7 @@
    "name": "Kit Presente Craque do Lojão",
    "category": "kits-presentes",
    "cost": 75,
-   "price": 139.9,
+   "price": 144.9,
    "compare_at_price": 204.7,
    "art": "kit-craque",
    "tags": [
@@ -1020,7 +1020,7 @@
    "legal_note": "Cada item do kit segue as certificações exigidas. Embalado para presente.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-presente-craque-do-lojao.svg"
+   "image": "/produtos/kit-presente-craque-do-lojao.webp"
   },
   {
    "sku": "LD-047",
@@ -1028,7 +1028,7 @@
    "name": "Kit Presente Squish Box",
    "category": "kits-presentes",
    "cost": 32,
-   "price": 69.9,
+   "price": 64.9,
    "compare_at_price": 99.9,
    "art": "kit-squish",
    "tags": [
@@ -1042,7 +1042,7 @@
    "legal_note": "Cada item do kit segue as certificações exigidas. Embalado para presente.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-presente-squish-box.svg"
+   "image": "/produtos/kit-presente-squish-box.webp"
   },
   {
    "sku": "LD-048",
@@ -1050,7 +1050,7 @@
    "name": "Kit Presente Setup Gamer",
    "category": "kits-presentes",
    "cost": 68,
-   "price": 139.9,
+   "price": 129.9,
    "compare_at_price": 209.7,
    "art": "kit-gamer",
    "tags": [
@@ -1064,7 +1064,474 @@
    "legal_note": "Cada item do kit segue as certificações exigidas. Embalado para presente.",
    "featured": false,
    "stock": 10,
-   "image": "/produtos/kit-presente-setup-gamer.svg"
+   "image": "/produtos/kit-presente-setup-gamer.webp"
+  },
+  {
+   "sku": "LD-049",
+   "slug": "squish-pao-de-forma-gigante-18-cm",
+   "name": "Squish Pão de Forma Gigante 18 cm",
+   "category": "squish-e-pelucias",
+   "cost": 20,
+   "price": 44.9,
+   "compare_at_price": 69.9,
+   "art": "pao",
+   "tags": [
+    "squish",
+    "brinde"
+   ],
+   "age": "6+",
+   "weight_g": 250,
+   "priority": "Começar já",
+   "description": "Pão de forma gigante e cheiroso que afunda devagar e volta ao formato. O squish mais pedido no recreio.",
+   "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
+   "featured": true,
+   "stock": 15,
+   "image": "/produtos/squish-pao-de-forma-gigante-18-cm.webp"
+  },
+  {
+   "sku": "LD-050",
+   "slug": "kit-4-squish-bichinhos-slow-rising",
+   "name": "Kit 4 Squish Bichinhos Slow Rising",
+   "category": "squish-e-pelucias",
+   "cost": 30,
+   "price": 64.9,
+   "compare_at_price": 89.9,
+   "art": "bichinhos",
+   "tags": [
+    "squish"
+   ],
+   "age": "6+",
+   "weight_g": 300,
+   "priority": "Começar já",
+   "description": "Urso, gatinho, coelho e pinguim fofinhos que voltam bem devagar depois de apertar.",
+   "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/kit-4-squish-bichinhos-slow-rising.webp"
+  },
+  {
+   "sku": "LD-051",
+   "slug": "kit-2-taba-squish-gatinho-10-cm",
+   "name": "Kit 2 Taba Squish Gatinho 10 cm",
+   "category": "squish-e-pelucias",
+   "cost": 18,
+   "price": 39.9,
+   "compare_at_price": 59.9,
+   "art": "gatinho",
+   "tags": [
+    "squish",
+    "brinde"
+   ],
+   "age": "6+",
+   "weight_g": 200,
+   "priority": "Começar já",
+   "description": "Dois gatinhos de gel macio para apertar, esticar e levar na mochila.",
+   "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/kit-2-taba-squish-gatinho-10-cm.webp"
+  },
+  {
+   "sku": "LD-052",
+   "slug": "kit-3-bolinhas-anti-stress-uva",
+   "name": "Kit 3 Bolinhas Anti-stress Uva",
+   "category": "squish-e-pelucias",
+   "cost": 18,
+   "price": 39.9,
+   "compare_at_price": 49.9,
+   "art": "uva",
+   "tags": [
+    "squish",
+    "brinde"
+   ],
+   "age": "6+",
+   "weight_g": 250,
+   "priority": "Começar já",
+   "description": "Bolinhas de malha com bolinhas de gel por dentro: aperta e elas saltam para fora como uvas.",
+   "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
+   "featured": true,
+   "stock": 15,
+   "image": "/produtos/kit-3-bolinhas-anti-stress-uva.webp"
+  },
+  {
+   "sku": "LD-053",
+   "slug": "squish-hamburguer-gigante",
+   "name": "Squish Hambúrguer Gigante",
+   "category": "squish-e-pelucias",
+   "cost": 20,
+   "price": 44.9,
+   "compare_at_price": 69.9,
+   "art": "hamburguer",
+   "tags": [
+    "squish",
+    "brinde"
+   ],
+   "age": "6+",
+   "weight_g": 250,
+   "priority": "Começar já",
+   "description": "Hambúrguer gigante com todas as camadas, super macio e com cheirinho doce.",
+   "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/squish-hamburguer-gigante.webp"
+  },
+  {
+   "sku": "LD-054",
+   "slug": "kit-6-chaveiros-squish-mini",
+   "name": "Kit 6 Chaveiros Squish Mini",
+   "category": "squish-e-pelucias",
+   "cost": 18,
+   "price": 39.9,
+   "compare_at_price": 59.9,
+   "art": "chaveiros-squish",
+   "tags": [
+    "squish",
+    "brinde",
+    "chaveiro"
+   ],
+   "age": "6+",
+   "weight_g": 150,
+   "priority": "Começar já",
+   "description": "Seis mini squishies com argola de chaveiro para enfeitar a mochila e dar de lembrancinha.",
+   "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/kit-6-chaveiros-squish-mini.webp"
+  },
+  {
+   "sku": "LD-055",
+   "slug": "squish-abacate-fofo-15-cm",
+   "name": "Squish Abacate Fofo 15 cm",
+   "category": "squish-e-pelucias",
+   "cost": 18,
+   "price": 39.9,
+   "compare_at_price": 59.9,
+   "art": "abacate",
+   "tags": [
+    "squish",
+    "brinde"
+   ],
+   "age": "6+",
+   "weight_g": 200,
+   "priority": "Começar já",
+   "description": "Abacate sorridente que afunda e volta devagar. Fofura garantida.",
+   "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/squish-abacate-fofo-15-cm.webp"
+  },
+  {
+   "sku": "LD-056",
+   "slug": "squish-donut-gigante",
+   "name": "Squish Donut Gigante",
+   "category": "squish-e-pelucias",
+   "cost": 18,
+   "price": 39.9,
+   "compare_at_price": 59.9,
+   "art": "donut",
+   "tags": [
+    "squish",
+    "brinde"
+   ],
+   "age": "6+",
+   "weight_g": 200,
+   "priority": "Começar já",
+   "description": "Donut com cobertura e granulado, macio e com cheirinho de doce.",
+   "legal_note": "Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/squish-donut-gigante.webp"
+  },
+  {
+   "sku": "LD-057",
+   "slug": "caixa-surpresa-squish-10-itens",
+   "name": "Caixa Surpresa Squish 10 Itens",
+   "category": "squish-e-pelucias",
+   "cost": 38,
+   "price": 74.9,
+   "compare_at_price": 119.9,
+   "art": "caixa-surpresa",
+   "tags": [
+    "squish",
+    "kit"
+   ],
+   "age": "6+",
+   "weight_g": 600,
+   "priority": "Começar já",
+   "description": "Dez squishies e fidgets sortidos numa caixa surpresa. Ninguém sabe o que vem, e é isso que é legal.",
+   "legal_note": "Cada item do kit segue as certificações exigidas. Embalado para presente.",
+   "featured": true,
+   "stock": 15,
+   "image": "/produtos/caixa-surpresa-squish-10-itens.webp"
+  },
+  {
+   "sku": "LD-058",
+   "slug": "kit-3-chaveiros-controle-gamer",
+   "name": "Kit 3 Chaveiros Controle Gamer",
+   "category": "games-e-acessorios",
+   "cost": 12,
+   "price": 39.9,
+   "compare_at_price": 49.9,
+   "art": "chaveiro-controle",
+   "tags": [
+    "gamer",
+    "brinde",
+    "chaveiro"
+   ],
+   "age": "6+",
+   "weight_g": 100,
+   "priority": "Começar já",
+   "description": "Três chaveiros emborrachados em formato de controle, em cores diferentes. Lembrancinha perfeita para festa gamer.",
+   "legal_note": "Acompanha nota fiscal.",
+   "featured": true,
+   "stock": 15,
+   "image": "/produtos/kit-3-chaveiros-controle-gamer.webp"
+  },
+  {
+   "sku": "LD-059",
+   "slug": "kit-4-chaveiros-gamer",
+   "name": "Kit 4 Chaveiros Gamer",
+   "category": "games-e-acessorios",
+   "cost": 16,
+   "price": 39.9,
+   "compare_at_price": 59.9,
+   "art": "chaveiros-gamer",
+   "tags": [
+    "gamer",
+    "brinde",
+    "chaveiro"
+   ],
+   "age": "6+",
+   "weight_g": 120,
+   "priority": "Começar já",
+   "description": "Controle, console, fone e moedinha: quatro chaveiros emborrachados para quem vive no game.",
+   "legal_note": "Acompanha nota fiscal.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/kit-4-chaveiros-gamer.webp"
+  },
+  {
+   "sku": "LD-060",
+   "slug": "copo-gamer-com-canudo-500-ml",
+   "name": "Copo Gamer com Canudo 500 ml",
+   "category": "games-e-acessorios",
+   "cost": 16,
+   "price": 39.9,
+   "compare_at_price": 54.9,
+   "art": "copo-canudo",
+   "tags": [
+    "gamer",
+    "brinde",
+    "copo"
+   ],
+   "age": "4+",
+   "weight_g": 250,
+   "priority": "Começar já",
+   "description": "Copo com tampa e canudo, estampa de controle e botões. Livre de BPA.",
+   "legal_note": "Acompanha nota fiscal.",
+   "featured": true,
+   "stock": 15,
+   "image": "/produtos/copo-gamer-com-canudo-500-ml.webp"
+  },
+  {
+   "sku": "LD-061",
+   "slug": "copo-termico-gamer-500-ml",
+   "name": "Copo Térmico Gamer 500 ml",
+   "category": "games-e-acessorios",
+   "cost": 30,
+   "price": 64.9,
+   "compare_at_price": 99.9,
+   "art": "copo-termico",
+   "tags": [
+    "gamer",
+    "brinde",
+    "copo"
+   ],
+   "age": "6+",
+   "weight_g": 400,
+   "priority": "Começar já",
+   "description": "Copo térmico de inox com tampa: a bebida fica gelada por horas durante a partida.",
+   "legal_note": "Acompanha nota fiscal.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/copo-termico-gamer-500-ml.webp"
+  },
+  {
+   "sku": "LD-062",
+   "slug": "caneca-gamer-personalizada-com-nome-325-ml",
+   "name": "Caneca Gamer Personalizada com Nome 325 ml",
+   "category": "games-e-acessorios",
+   "cost": 18,
+   "price": 39.9,
+   "compare_at_price": 59.9,
+   "art": "caneca",
+   "tags": [
+    "gamer",
+    "brinde",
+    "caneca",
+    "personalizado"
+   ],
+   "age": "6+",
+   "weight_g": 450,
+   "priority": "Começar já",
+   "description": "Caneca de cerâmica com arte gamer e o nome que você escolher. Escreva o nome no campo de mensagem do checkout.",
+   "legal_note": "Acompanha nota fiscal.",
+   "featured": true,
+   "stock": 15,
+   "image": "/produtos/caneca-gamer-personalizada-com-nome-325-ml.webp"
+  },
+  {
+   "sku": "LD-063",
+   "slug": "luminaria-neon-led-game-on",
+   "name": "Luminária Neon LED Game On",
+   "category": "games-e-acessorios",
+   "cost": 40,
+   "price": 79.9,
+   "compare_at_price": 129.9,
+   "art": "neon",
+   "tags": [
+    "gamer",
+    "brinde"
+   ],
+   "age": "8+",
+   "weight_g": 500,
+   "priority": "Começar já",
+   "description": "Placa de LED estilo neon com a frase GAME ON. Liga na USB e deixa o quarto com cara de setup.",
+   "legal_note": "Produto com certificação exigida para eletrônicos. Acompanha nota fiscal.",
+   "featured": true,
+   "stock": 15,
+   "image": "/produtos/luminaria-neon-led-game-on.webp"
+  },
+  {
+   "sku": "LD-064",
+   "slug": "placa-decorativa-zona-gamer-20x30",
+   "name": "Placa Decorativa Zona Gamer 20x30",
+   "category": "games-e-acessorios",
+   "cost": 14,
+   "price": 39.9,
+   "compare_at_price": 49.9,
+   "art": "placa",
+   "tags": [
+    "gamer",
+    "brinde"
+   ],
+   "age": "6+",
+   "weight_g": 300,
+   "priority": "Começar já",
+   "description": "Placa de MDF para a porta do quarto: entrada só para jogadores.",
+   "legal_note": "Acompanha nota fiscal.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/placa-decorativa-zona-gamer-20x30.webp"
+  },
+  {
+   "sku": "LD-065",
+   "slug": "almofada-controle-de-video-game",
+   "name": "Almofada Controle de Video Game",
+   "category": "games-e-acessorios",
+   "cost": 30,
+   "price": 64.9,
+   "compare_at_price": 89.9,
+   "art": "almofada",
+   "tags": [
+    "gamer",
+    "brinde"
+   ],
+   "age": "4+",
+   "weight_g": 400,
+   "priority": "Começar já",
+   "description": "Almofada fofinha em formato de controle para a cama ou o sofá da jogatina.",
+   "legal_note": "Acompanha nota fiscal.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/almofada-controle-de-video-game.webp"
+  },
+  {
+   "sku": "LD-066",
+   "slug": "suporte-de-headset-de-mesa",
+   "name": "Suporte de Headset de Mesa",
+   "category": "games-e-acessorios",
+   "cost": 25,
+   "price": 54.9,
+   "compare_at_price": 79.9,
+   "art": "suporte-headset",
+   "tags": [
+    "gamer"
+   ],
+   "age": "8+",
+   "weight_g": 450,
+   "priority": "Começar já",
+   "description": "Suporte firme para pendurar o headset e deixar a mesa organizada.",
+   "legal_note": "Acompanha nota fiscal.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/suporte-de-headset-de-mesa.webp"
+  },
+  {
+   "sku": "LD-067",
+   "slug": "mousepad-gamer-rgb-com-led",
+   "name": "Mousepad Gamer RGB com LED",
+   "category": "games-e-acessorios",
+   "cost": 38,
+   "price": 74.9,
+   "compare_at_price": 119.9,
+   "art": "mousepad-rgb",
+   "tags": [
+    "gamer"
+   ],
+   "age": "8+",
+   "weight_g": 600,
+   "priority": "Começar já",
+   "description": "Mousepad grande com borda de LED colorido e base antiderrapante. Liga na USB.",
+   "legal_note": "Produto com certificação exigida para eletrônicos. Acompanha nota fiscal.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/mousepad-gamer-rgb-com-led.webp"
+  },
+  {
+   "sku": "LD-068",
+   "slug": "kit-presente-mini-gamer",
+   "name": "Kit Presente Mini Gamer",
+   "category": "kits-presentes",
+   "cost": 32,
+   "price": 64.9,
+   "compare_at_price": 109.9,
+   "art": "kit-mini-gamer",
+   "tags": [
+    "kit",
+    "gamer",
+    "brinde"
+   ],
+   "age": "6+",
+   "weight_g": 500,
+   "priority": "Começar já",
+   "description": "Chaveiro de controle, copo gamer com canudo e cartela de adesivos numa caixa de presente.",
+   "legal_note": "Cada item do kit segue as certificações exigidas. Embalado para presente.",
+   "featured": true,
+   "stock": 15,
+   "image": "/produtos/kit-presente-mini-gamer.webp"
+  },
+  {
+   "sku": "LD-069",
+   "slug": "kit-presente-squish-lovers",
+   "name": "Kit Presente Squish Lovers",
+   "category": "kits-presentes",
+   "cost": 52,
+   "price": 104.9,
+   "compare_at_price": 169.9,
+   "art": "kit-squish-lovers",
+   "tags": [
+    "kit",
+    "squish"
+   ],
+   "age": "6+",
+   "weight_g": 700,
+   "priority": "Começar já",
+   "description": "Pão de forma gigante, 3 bolinhas uva e 6 chaveiros squish numa caixa de presente.",
+   "legal_note": "Cada item do kit segue as certificações exigidas. Embalado para presente.",
+   "featured": false,
+   "stock": 15,
+   "image": "/produtos/kit-presente-squish-lovers.webp"
   }
  ]
 }

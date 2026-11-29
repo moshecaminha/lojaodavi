@@ -141,9 +141,9 @@ export function CheckoutForm({ logged, initial, address }: { logged: boolean; in
 
           <fieldset className="card space-y-3 p-5">
             <legend className="sr-only">Presente</legend>
-            <h2 className="font-display text-2xl font-extrabold text-navy">3. É para presente?</h2>
-            <label className="label" htmlFor="gift">Mensagem no cartão (opcional)</label>
-            <textarea id="gift" maxLength={300} rows={3} className="input" value={gift} onChange={(e) => setGift(e.target.value)} placeholder="Ex.: Feliz aniversário, Pedro! Com carinho, tia Ana." />
+            <h2 className="font-display text-2xl font-extrabold text-navy">3. Presente ou personalização</h2>
+            <label className="label" htmlFor="gift">Mensagem no cartão ou nome para personalizar (opcional)</label>
+            <textarea id="gift" maxLength={300} rows={3} className="input" value={gift} onChange={(e) => setGift(e.target.value)} placeholder="Ex.: Feliz aniversário, Pedro! — ou, para a caneca personalizada: Nome: PEDRO" />
           </fieldset>
         </div>
 

@@ -10,23 +10,24 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 export const revalidate = 60;
 
 const KITS = [
-  { slug: "kit-presente-craque-do-lojao", title: "Kit Craque do Lojão", text: "Bola, corda e garrafinha", bg: "bg-[#1E7A3C]", img: "/produtos/kit-presente-craque-do-lojao.svg" },
-  { slug: "kit-presente-squish-box", title: "Squish Box", text: "5 squishies + taba", bg: "bg-[#B5408A]", img: "/produtos/kit-presente-squish-box.svg" },
-  { slug: "kit-presente-setup-gamer", title: "Setup Gamer", text: "Suporte, capas e mousepad", bg: "bg-[#2A1F5C]", img: "/produtos/kit-presente-setup-gamer.svg" },
+  { slug: "kit-presente-craque-do-lojao", title: "Kit Craque do Lojão", text: "Bola, corda e garrafinha", bg: "bg-[#1E7A3C]", img: "/produtos/kit-presente-craque-do-lojao.webp" },
+  { slug: "kit-presente-squish-box", title: "Squish Box", text: "5 squishies + taba", bg: "bg-[#B5408A]", img: "/produtos/kit-presente-squish-box.webp" },
+  { slug: "kit-presente-setup-gamer", title: "Setup Gamer", text: "Suporte, capas e mousepad", bg: "bg-[#2A1F5C]", img: "/produtos/kit-presente-setup-gamer.webp" },
 ];
 
 const HERO_ART = [
-  "/produtos/bola-de-futebol-society-infantil.svg",
-  "/produtos/kit-capa-de-silicone-grips-para-controle.svg",
-  "/produtos/pelucia-squishmallows-original-20-cm.svg",
-  "/produtos/cubo-magico-3x3-magnetico-speed.svg",
+  "/produtos/bola-de-futebol-society-infantil.webp",
+  "/produtos/kit-capa-de-silicone-grips-para-controle.webp",
+  "/produtos/pelucia-squishmallows-original-20-cm.webp",
+  "/produtos/cubo-magico-3x3-magnetico-speed.webp",
 ];
 
 export default async function Home() {
-  const [categories, featured, squish, goal] = await Promise.all([
+  const [categories, featured, squish, gamer, goal] = await Promise.all([
     getCategories(),
     getProducts({ featured: true, limit: 10 }),
-    getProducts({ category: "squish-e-pelucias", limit: 5 }),
+    getProducts({ category: "squish-e-pelucias", tag: "brinde", limit: 10 }),
+    getProducts({ category: "games-e-acessorios", tag: "brinde", limit: 10 }),
     getPublicSetting<GoalSetting>("goal", DEFAULT_GOAL),
   ]);
 
@@ -106,6 +107,15 @@ export default async function Home() {
           <Link href="/categoria/squish-e-pelucias" className="font-bold text-navy-600 hover:underline">Ver todos</Link>
         </div>
         <ProductGrid products={squish} />
+      </section>
+
+      {/* BRINDES GAMER */}
+      <section className="container-page mt-12">
+        <div className="mb-4 flex items-end justify-between">
+          <h2 className="font-display text-3xl font-extrabold text-navy">Brindes gamer a partir de R$ 39,90</h2>
+          <Link href="/categoria/games-e-acessorios" className="font-bold text-navy-600 hover:underline">Ver todos</Link>
+        </div>
+        <ProductGrid products={gamer} />
       </section>
 
       {/* NEWSLETTER */}

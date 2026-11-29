@@ -36,16 +36,16 @@ beforeAll(async () => {
 }, 60_000);
 
 describe("catálogo", () => {
-  it("cadastra os 48 produtos, todos a validar, com ilustração", async () => {
+  it("cadastra os 69 produtos, todos a validar, com ilustração", async () => {
     const r = await db.query<{ n: number; review: number }>(
       `select count(*)::int n, count(*) filter (where needs_review)::int review from public.products where array_length(images,1) = 1`,
     );
-    expect(r.rows[0]).toEqual({ n: 48, review: 48 });
+    expect(r.rows[0]).toEqual({ n: 69, review: 69 });
   });
 
   it("visitante vê produtos ativos, mas nunca o custo", async () => {
     const pub = await as("anon", null, `select count(*)::int n from public.products`);
-    expect((pub.rows[0] as { n: number }).n).toBe(48);
+    expect((pub.rows[0] as { n: number }).n).toBe(69);
     const priv = await as("anon", null, `select count(*)::int n from public.product_private`);
     expect((priv.rows[0] as { n: number }).n).toBe(0);
   });
@@ -60,9 +60,10 @@ describe("catálogo", () => {
   });
 
   it("cliente não consegue alterar preço", async () => {
+    const before = await db.query<{ price: string }>(`select price from public.products where sku = 'LD-002'`);
     await as("authenticated", ANA, `update public.products set price = 1 where sku = 'LD-002'`);
     const r = await db.query<{ price: string }>(`select price from public.products where sku = 'LD-002'`);
-    expect(Number(r.rows[0].price)).toBe(99.9);
+    expect(Number(r.rows[0].price)).toBe(Number(before.rows[0].price));
   });
 
   it("visitante não lê cupons", async () => {

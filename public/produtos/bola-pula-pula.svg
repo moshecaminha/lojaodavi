@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Bola Pula-Pula (ilustração)">
-  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#DFF5E3"/><stop offset="1" stop-color="#9BDBA8"/></radialGradient></defs>
-  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
-  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
-  <ellipse cx="200" cy="200" rx="120" ry="48" fill="#C9D3EA" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 200 Q80 300 200 310 Q320 300 320 200" fill="#4DC9F6" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="200" cy="200" rx="120" ry="48" fill="#FF6B6B" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="200" cy="196" rx="80" ry="28" fill="#FFC20E" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
-  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
-</svg>

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kit Fábrica de Slime (ilustração)">
-  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#DDF2FA"/><stop offset="1" stop-color="#8ED3EE"/></radialGradient></defs>
-  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
-  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
-  <rect x="110" y="120" width="180" height="200" rx="30" fill="#E6ECF8" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M110 200 Q150 180 200 200 Q250 220 290 195 L290 290 Q290 320 260 320 L140 320 Q110 320 110 290 Z" fill="#7BD88F" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="100" y="90" width="200" height="40" rx="14" fill="#B4A6F0" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path transform="translate(160 260) scale(0.6)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#FFFFFF" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path transform="translate(240 280) scale(0.5)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#FFFFFF" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M290 230 Q330 250 320 300 Q315 320 300 300" fill="#7BD88F" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
-  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
-</svg>
