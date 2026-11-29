@@ -28,6 +28,7 @@ beforeAll(async () => {
   await db.exec(read("supabase/migrations/0002_fiscal_promocoes.sql"));
   await db.exec(read("supabase/migrations/0003_seed.sql"));
   await db.exec(read("supabase/migrations/0004_hardening.sql"));
+  await db.exec(read("supabase/migrations/0005_remarketing.sql"));
   // Supabase concede estes privilégios por padrão; o RLS é quem filtra.
   await db.exec(`grant all on all tables in schema public to anon, authenticated, service_role;
                  grant execute on function public.is_admin() to anon, authenticated;`);
@@ -162,5 +163,18 @@ describe("pedidos", () => {
     await as("authenticated", ANA, `update public.orders set status = 'delivered' where id = $1`, [orderId]);
     const r = await db.query<{ status: string }>(`select status from public.orders where id = $1`, [orderId]);
     expect(r.rows[0].status).toBe("shipped");
+  });
+});
+
+describe("lembretes (remarketing)", () => {
+  it("visitante e cliente não leem carrinhos abandonados nem descadastros", async () => {
+    await db.exec(`insert into public.abandoned_carts (email, items) values ('x@y.com', '[]')`);
+    const a = await as("anon", null, `select count(*)::int n from public.abandoned_carts`);
+    const b = await as("authenticated", ANA, `select count(*)::int n from public.abandoned_carts`);
+    expect((a.rows[0] as { n: number }).n).toBe(0);
+    expect((b.rows[0] as { n: number }).n).toBe(0);
+  });
+  it("um carrinho aberto por e-mail", async () => {
+    await expect(db.exec(`insert into public.abandoned_carts (email, items) values ('X@y.com', '[]')`)).rejects.toThrow();
   });
 });

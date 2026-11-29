@@ -1136,5 +1136,55 @@ revoke execute on function public.log_order_status() from public, anon, authenti
 -- is_admin() continua liberada: as regras de RLS a usam e ela só diz se quem chama é admin.
 alter function public.touch_updated_at() set search_path = public;
 
+-- ─── 0005_remarketing.sql ───
+-- Lembretes: pedido não pago e carrinho abandonado. Só o servidor (service role) lê e grava.
+alter table public.orders add column if not exists reminder_count smallint not null default 0;
+alter table public.orders add column if not exists last_reminder_at timestamptz;
+
+create table if not exists public.abandoned_carts (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  name text,
+  user_id uuid references auth.users(id) on delete set null,
+  items jsonb not null,            -- [{productId, quantity}]
+  subtotal numeric(10,2) not null default 0,
+  token uuid not null unique default gen_random_uuid(),
+  reminder_count smallint not null default 0,
+  last_reminder_at timestamptz,
+  recovered_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint abandoned_carts_email_chk check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$')
+);
+create unique index if not exists abandoned_carts_open_email on public.abandoned_carts (lower(email)) where recovered_at is null;
+create index if not exists abandoned_carts_due on public.abandoned_carts (updated_at) where recovered_at is null;
+alter table public.abandoned_carts enable row level security;
+
+-- quem pediu para não receber lembretes
+create table if not exists public.email_optouts (
+  email text primary key,
+  created_at timestamptz not null default now()
+);
+alter table public.email_optouts enable row level security;
+
+create index if not exists orders_pending_reminder on public.orders (created_at) where status = 'pending_payment';
+
+-- ─── 0006_cron_lembretes.sql ───
+-- Roda os lembretes (pedido não pago e carrinho abandonado) de hora em hora.
+-- Troque TROQUE-PELO-CRON_SECRET pelo mesmo valor da variável CRON_SECRET na Vercel.
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+select vault.create_secret('TROQUE-PELO-CRON_SECRET', 'cron_secret', 'Protege /api/cron/lembretes');
+select cron.schedule(
+  'lojao-lembretes-de-hora-em-hora',
+  '7 * * * *',
+  $$ select net.http_post(
+       url := 'https://lojao-do-davi.vercel.app/api/cron/lembretes',
+       headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret'), 'Content-Type', 'application/json'),
+       body := '{}'::jsonb,
+       timeout_milliseconds := 30000
+     ) $$
+);
+
 -- ═══ Depois de criar sua conta no site, rode SÓ a linha abaixo trocando o e-mail para virar admin ═══
 -- update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'SEU-EMAIL@exemplo.com');

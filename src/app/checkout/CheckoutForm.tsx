@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { useCart } from "@/lib/cart";
 import { brl, formatCep, isValidCpf, onlyDigits } from "@/lib/format";
 import { weightOf } from "@/lib/pricing";
@@ -88,6 +88,25 @@ export function CheckoutForm({ logged, initial, address }: { logged: boolean; in
   }
 
   if (!ready) return <div className="container-page py-16" />;
+  // guarda o carrinho para o lembrete de carrinho abandonado (só depois que a pessoa digita o e-mail)
+  function saveCartForReminder() {
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email) || !lines.length) return;
+    fetch("/api/carrinho/salvar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: c.email, name: c.name, items: lines.map((l) => ({ productId: l.productId, quantity: l.quantity })) }),
+      keepalive: true,
+    }).catch(() => {});
+  }
+  // cliente logado já chega com o e-mail preenchido
+  const savedOnce = useRef(false);
+  useEffect(() => {
+    if (!ready || savedOnce.current || !initial.email) return;
+    savedOnce.current = true;
+    saveCartForReminder();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
+
   if (!lines.length) {
     return (
       <div className="container-page py-20 text-center">
@@ -110,7 +129,7 @@ export function CheckoutForm({ logged, initial, address }: { logged: boolean; in
             <legend className="sr-only">Seus dados</legend>
             <h2 className="font-display text-2xl font-extrabold text-navy sm:col-span-2">1. Seus dados</h2>
             <div className="sm:col-span-2"><label className="label" htmlFor="name">Nome completo</label><input id="name" required autoComplete="name" className="input" value={c.name} onChange={set("name")} /></div>
-            <div><label className="label" htmlFor="email">E-mail</label><input id="email" type="email" required autoComplete="email" className="input" value={c.email} onChange={set("email")} /></div>
+            <div><label className="label" htmlFor="email">E-mail</label><input id="email" type="email" required autoComplete="email" className="input" value={c.email} onChange={set("email")} onBlur={saveCartForReminder} /><p className="mt-1 text-xs text-ink/60">Se você não terminar a compra, mandamos um lembrete do carrinho para este e-mail.</p></div>
             <div><label className="label" htmlFor="phone">Celular (WhatsApp)</label><input id="phone" required autoComplete="tel" inputMode="tel" className="input" value={c.phone} onChange={set("phone")} placeholder="(81) 99999-9999" /></div>
             <div><label className="label" htmlFor="cpf">CPF (para a nota fiscal)</label><input id="cpf" required inputMode="numeric" className="input" value={c.cpf} onChange={set("cpf")} aria-invalid={c.cpf.length === 14 && !cpfOk} />{c.cpf.length === 14 && !cpfOk && <p className="mt-1 text-sm font-bold text-red-600">CPF inválido</p>}</div>
           </fieldset>

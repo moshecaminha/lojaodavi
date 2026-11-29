@@ -130,3 +130,37 @@ export function adminOrderEmail(kind: "novo" | "pago", o: AdminOrder) {
     ${button(`${env.siteUrl}/admin/pedidos/${o.id}`, "Abrir no admin")}`);
   return { to: orderNotify, subject: `${kind === "novo" ? "🛒" : "✅"} ${title} · ${brl(o.total)}`, html, replyTo: o.email };
 }
+
+// ── Lembretes (remarketing) ───────────────────────────────────────────────────
+type ReminderItem = { name: string; quantity: number; price: number; image?: string | null };
+const ASSET_BASE = "https://lojao-do-davi.vercel.app";
+const itemCards = (items: ReminderItem[]) =>
+  `<table width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0">${items
+    .slice(0, 6)
+    .map((i) => `<tr><td width="76" style="padding:6px 0"><img src="${i.image?.startsWith("http") ? i.image : ASSET_BASE + (i.image || "/brand/davi.png")}" width="64" height="64" alt="" style="display:block;border-radius:12px;background:#F4F6FB"></td>
+      <td style="padding:6px 8px;font-size:15px">${i.quantity}× ${esc(i.name)}</td><td align="right" style="font-size:15px;white-space:nowrap"><b>${brl(i.price * i.quantity)}</b></td></tr>`)
+    .join("")}</table>`;
+const optoutLine = (href: string) =>
+  `<p style="font-size:12px;color:#8A93AA;text-align:center;margin-top:18px">Não quer receber lembretes? <a href="${href}" style="color:#8A93AA">Parar os lembretes</a></p>`;
+
+export const reminderEmails = {
+  order: (o: { number: number; customer_name: string; email: string; total: number; link: string; optout: string; items: ReminderItem[] }, n: number) => ({
+    to: o.email,
+    subject: n === 1 ? `Falta só o pagamento do pedido #${o.number}` : `Seu pedido #${o.number} ainda está reservado`,
+    html: layout(
+      n === 1 ? `${esc(o.customer_name.split(" ")[0])}, falta só pagar!` : "Ainda dá tempo!",
+      `<p>${n === 1 ? "Seu pedido está separado esperando o pagamento. É rapidinho: Pix, cartão em até 10x ou boleto." : "Guardamos seu pedido, mas os squishes estão saindo rápido. Pague agora para garantir antes do Natal."}</p>
+       ${itemCards(o.items)}<p style="text-align:right;font-size:17px">Total: <b>${brl(o.total)}</b></p>
+       ${button(o.link, `Pagar ${brl(o.total)} agora`)}${optoutLine(o.optout)}`),
+  }),
+  cart: (c: { name?: string | null; email: string; link: string; optout: string; items: ReminderItem[]; subtotal: number; firstPurchase: boolean }, n: number) => ({
+    to: c.email,
+    subject: n === 1 ? "Você esqueceu algo no carrinho 🛒" : "Seu carrinho ainda está te esperando",
+    html: layout(
+      n === 1 ? `${c.name ? esc(c.name.split(" ")[0]) + ", s" : "S"}eu carrinho ficou aqui` : "Ainda pensando?",
+      `<p>${n === 1 ? "Guardamos tudo que você escolheu. É só voltar e finalizar." : "Os itens do seu carrinho continuam disponíveis, mas o estoque de Natal é limitado."}</p>
+       ${itemCards(c.items)}<p style="text-align:right;font-size:17px">Subtotal: <b>${brl(c.subtotal)}</b></p>
+       ${n === 2 && c.firstPurchase ? `<p style="text-align:center;font-size:16px;background:#FFF4CC;border:2px dashed #FFC20E;border-radius:12px;padding:12px">Primeira compra? Use o cupom <b>BEMVINDO10</b> e ganhe 10% de desconto.</p>` : ""}
+       ${button(c.link, "Voltar ao meu carrinho")}${optoutLine(c.optout)}`),
+  }),
+};

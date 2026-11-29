@@ -19,6 +19,7 @@ export default async function Page() {
       <ul>
         <li>Processar pagamento, emitir nota fiscal e entregar o pedido.</li>
         <li>Enviar e-mails sobre o andamento do pedido.</li>
+        <li>Lembrar você, no máximo duas vezes, de um pedido não pago ou de um carrinho que ficou no checkout. Todo lembrete tem o link “Parar os lembretes”.</li>
         <li>Enviar promoções, apenas se você autorizar. Dá para cancelar em qualquer e-mail.</li>
       </ul>
       <h2>Com quem compartilhamos</h2>

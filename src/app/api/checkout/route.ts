@@ -129,6 +129,8 @@ export async function POST(req: Request) {
   }
 
   await sendEmail(orderEmails.created({ ...order, customer_name: b.customer.name, email: b.customer.email, total: totals.total, items }));
+  // fechou o pedido: o carrinho deixa de ser "abandonado"
+  await sb.from("abandoned_carts").update({ recovered_at: new Date().toISOString() }).ilike("email", b.customer.email).is("recovered_at", null);
   // cópia para quem cuida da loja
   await sendEmail(adminOrderEmail("novo", {
     id: order.id, number: order.number, customer_name: b.customer.name, email: b.customer.email, phone: b.customer.phone, total: totals.total,
