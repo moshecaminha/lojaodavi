@@ -3,7 +3,7 @@ import { z } from "zod";
 import { hasSupabase, serverEnv } from "@/lib/env";
 import { supabaseService } from "@/lib/supabase/admin";
 import { getSessionUser } from "@/lib/auth";
-import { computeTotals, subtotalOf, weightOf, MAX_QTY_PER_ITEM, type Coupon } from "@/lib/pricing";
+import { computeTotals, subtotalOf, weightOf, effectivePrice, MAX_QTY_PER_ITEM, type Coupon } from "@/lib/pricing";
 import { quoteShipping, DEFAULT_SHIPPING, type ShippingSettings } from "@/lib/shipping";
 import { validateCoupon } from "@/lib/coupons";
 import { createPreference } from "@/lib/mercadopago";
@@ -53,7 +53,7 @@ export async function POST(req: Request) {
 
   // 1) Preços e estoque sempre do banco — nunca do navegador
   const ids = [...new Set(b.items.map((i) => i.productId))];
-  const { data: rows, error } = await sb.from("products").select("id, sku, name, price, stock, weight_g, images, status").in("id", ids);
+  const { data: rows, error } = await sb.from("products").select("id, sku, name, price, promo_price, promo_ends_at, stock, weight_g, images, status").in("id", ids);
   if (error) return fail("Não foi possível carregar os produtos. Tente de novo.", 500);
   const byId = new Map((rows ?? []).map((r) => [r.id, r]));
   const lines = [];
@@ -61,7 +61,7 @@ export async function POST(req: Request) {
     const p = byId.get(it.productId);
     if (!p || p.status !== "active") return fail("Um produto do carrinho não está mais disponível. Atualize o carrinho.", 409);
     if (p.stock < it.quantity) return fail(`Só temos ${p.stock} unidade(s) de "${p.name}". Ajuste a quantidade no carrinho.`, 409);
-    lines.push({ p, quantity: it.quantity });
+    lines.push({ p: { ...p, price: effectivePrice(p).price }, quantity: it.quantity });
   }
   const priced = lines.map((l) => ({ productId: l.p.id, price: Number(l.p.price), quantity: l.quantity, weight_g: l.p.weight_g }));
   const subtotal = subtotalOf(priced);

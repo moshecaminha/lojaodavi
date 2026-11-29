@@ -326,7 +326,7 @@ const scene = (p, mode) => {
   <ellipse cx="200" cy="344" rx="132" ry="15" fill="#0E2354" opacity=".22" filter="url(#soft)"/>
   <g filter="url(#lift)" transform="translate(200 210) scale(0.92) translate(-200 -210)">${art()}</g>
   ${site ? `<g transform="translate(16 16)"><rect width="136" height="28" rx="14" fill="#0E2354"/><path d="M14 19 L16 9 L21 14 L25 7 L29 14 L34 9 L36 19 Z" fill="#FFC20E"/><text x="44" y="19" font-family="Arial Black,Arial" font-weight="900" font-size="11" fill="#FFFFFF">Lojão do Davi</text></g>
-  <text x="384" y="388" font-family="Arial,Helvetica" font-size="10" fill="#0E2354" opacity=".55" text-anchor="end">imagem ilustrativa</text>` : ""}
+  <g transform="translate(200 372)"><rect x="-74" y="-13" width="148" height="26" rx="13" fill="#0E2354" opacity=".88"/><text x="0" y="4.5" font-family="Arial Black,Arial" font-weight="900" font-size="11.5" letter-spacing=".6" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text></g>` : ""}
 </svg>`;
 };
 

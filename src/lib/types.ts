@@ -20,6 +20,11 @@ export type Product = {
   featured: boolean;
   needs_review: boolean;
   created_at?: string;
+  /** preço cheio antes da promoção (quando há promoção ativa) */
+  regular_price?: number;
+  promo_ends_at?: string | null;
+  ncm?: string | null;
+  origin?: number;
 };
 
 export type CartLine = { productId: string; slug: string; name: string; price: number; image: string; quantity: number; weight_g: number; stock: number };
@@ -46,6 +51,9 @@ export type Order = {
   payment_method: string | null;
   tracking_code: string | null;
   tracking_url: string | null;
+  invoice_number?: string | null;
+  invoice_key?: string | null;
+  invoice_url?: string | null;
   created_at: string;
   order_items?: OrderItem[];
   order_events?: OrderEvent[];

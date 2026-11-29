@@ -75,6 +75,7 @@ export default async function ProductPage({ params }: Props) {
             <p className="mt-1 text-sm text-ink/60">Cód. {product.sku}{product.age_range && ` · Idade recomendada: ${product.age_range} anos`}</p>
           </div>
           <Price price={product.price} compareAt={product.compare_at_price} size="lg" />
+          {product.promo_ends_at && <p className="-mt-3 text-sm font-bold text-green-700">Promoção válida até {new Date(product.promo_ends_at).toLocaleDateString("pt-BR", { timeZone: "America/Recife" })}</p>}
           <AddToCartPanel product={product} />
           <div className="flex gap-2"><FavoriteButton productId={product.id} /></div>
           <ShippingCalc weight={product.weight_g + 150} subtotal={product.price} />

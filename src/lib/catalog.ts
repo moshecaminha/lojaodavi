@@ -4,6 +4,7 @@ import data from "@/data/catalog.json";
 import { hasSupabase } from "@/lib/env";
 import { supabaseServer } from "@/lib/supabase/server";
 import type { Category, Product } from "@/lib/types";
+import { effectivePrice } from "@/lib/pricing";
 
 // ── Modo demonstração (sem Supabase): catálogo local ──────────────
 const demoCategories: Category[] = data.categories.map((c) => ({ id: c.slug, ...c }));
@@ -29,19 +30,28 @@ const demoProducts: Product[] = data.products.map((p) => ({
 }));
 
 const PRODUCT_COLS =
-  "id, sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, created_at, categories(slug)";
+  "id, sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, created_at, promo_price, promo_ends_at, ncm, origin, categories(slug)";
 
 type Row = Omit<Product, "category_slug" | "price" | "compare_at_price"> & {
   price: number | string;
   compare_at_price: number | string | null;
+  promo_price: number | string | null;
+  promo_ends_at: string | null;
   categories: { slug: string } | { slug: string }[] | null;
 };
-const fromRow = (r: Row): Product => ({
-  ...r,
-  price: Number(r.price),
-  compare_at_price: r.compare_at_price === null ? null : Number(r.compare_at_price),
-  category_slug: Array.isArray(r.categories) ? r.categories[0]?.slug : r.categories?.slug,
-});
+const fromRow = ({ promo_price, ...r }: Row): Product => {
+  const eff = effectivePrice({ price: r.price, promo_price, promo_ends_at: r.promo_ends_at });
+  const compare = r.compare_at_price === null ? null : Number(r.compare_at_price);
+  return {
+    ...r,
+    price: eff.price,
+    // em promoção, o "de" mostra o maior entre o preço normal e o preço de varejo cadastrado
+    compare_at_price: eff.onPromo ? Math.max(eff.regular, compare ?? 0) : compare,
+    regular_price: eff.regular,
+    promo_ends_at: eff.onPromo ? r.promo_ends_at : null,
+    category_slug: Array.isArray(r.categories) ? r.categories[0]?.slug : r.categories?.slug,
+  };
+};
 
 export const getCategories = cache(async (): Promise<Category[]> => {
   if (!hasSupabase) return demoCategories;

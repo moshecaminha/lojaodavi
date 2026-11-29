@@ -59,6 +59,9 @@ export function ProductEditor({ categories, product }: { categories: Cat[]; prod
       legal_note: s("legal_note") || null, images,
       status: s("status") as "draft" | "active" | "archived",
       featured: f.get("featured") === "on", needs_review: f.get("needs_review") === "on",
+      ncm: s("ncm") || null, origin: Number(s("origin") || 2), gtin: s("gtin") || null,
+      promo_price: s("promo_price") ? Number(s("promo_price").replace(",", ".")) : null,
+      promo_ends_at: s("promo_ends_at") || null,
       cost: s("cost") ? Number(s("cost").replace(",", ".")) : null,
       supplier: s("supplier") || null, priority: s("priority") || null, notes: s("notes") || null,
     };
@@ -131,6 +134,19 @@ export function ProductEditor({ categories, product }: { categories: Cat[]; prod
             <div><label className="label" htmlFor="status">Situação</label><select id="status" name="status" defaultValue={(p.status as string) ?? "draft"} className="input"><option value="active">Na loja</option><option value="draft">Rascunho (escondido)</option><option value="archived">Arquivado</option></select></div>
             <label className="flex items-center gap-2 font-bold"><input type="checkbox" name="featured" defaultChecked={!!p.featured} /> Mostrar em “Destaques da semana”</label>
             <label className="flex items-center gap-2 font-bold"><input type="checkbox" name="needs_review" defaultChecked={p.id ? !!p.needs_review : true} /> Ainda a validar</label>
+          </section>
+          <section className="card grid gap-4 p-5">
+            <h2 className="font-display text-xl font-extrabold text-navy">Promoção</h2>
+            <F name="promo_price" label="Preço promocional (R$)" def={p.promo_price} inputMode="decimal" />
+            <F name="promo_ends_at" label="Promoção até o dia (opcional)" type="date" def={p.promo_ends_at ? String(p.promo_ends_at).slice(0, 10) : ""} />
+            <p className="text-xs text-ink/60">Deixe o preço promocional vazio para tirar a promoção.</p>
+          </section>
+          <section className="card grid gap-4 p-5">
+            <h2 className="font-display text-xl font-extrabold text-navy">Nota fiscal</h2>
+            <F name="ncm" label="NCM" def={p.ncm} placeholder="9503.00.99" pattern="\d{4}\.\d{2}\.\d{2}" />
+            <div><label className="label" htmlFor="origin">Origem da mercadoria</label><select id="origin" name="origin" defaultValue={String(p.origin ?? 2)} className="input"><option value="0">0 – Nacional</option><option value="2">2 – Importado, comprado no Brasil</option><option value="1">1 – Importado direto por você</option></select></div>
+            <F name="gtin" label="Código de barras (GTIN/EAN)" def={p.gtin === "SEM GTIN" ? "" : p.gtin} placeholder="deixe vazio se não tiver" />
+            <p className="text-xs text-ink/60">Confirme o NCM com o contador antes da primeira nota.</p>
           </section>
           <section className="card grid gap-4 p-5">
             <h2 className="font-display text-xl font-extrabold text-navy">Interno</h2>

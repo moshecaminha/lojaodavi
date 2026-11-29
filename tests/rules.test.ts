@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 
 vi.mock("server-only", () => ({}));
 
-import { computeTotals, checkCoupon, subtotalOf, weightOf, type Coupon } from "@/lib/pricing";
+import { computeTotals, checkCoupon, subtotalOf, weightOf, effectivePrice, type Coupon } from "@/lib/pricing";
 import { quoteShipping, stateFromCep } from "@/lib/shipping";
 import { isValidCpf, installments, discountPct } from "@/lib/format";
 import { verifyWebhookSignature } from "@/lib/mercadopago";
@@ -29,11 +29,20 @@ describe("catálogo", () => {
     expect(new Set(catalog.products.map((p) => p.sku)).size).toBe(69);
     expect(new Set(catalog.products.map((p) => p.slug)).size).toBe(69);
   });
-  it("preço cobre custo, embalagem e taxa do Mercado Pago com folga", () => {
+  it("preço cobre custo, embalagem, nota, imposto (4%) e taxa do Mercado Pago com pelo menos 30% de margem", () => {
     for (const p of catalog.products) {
-      const net = (p.price * (1 - 0.0499) - p.cost - 3) / p.price;
-      expect(net, p.name).toBeGreaterThan(0.2);
+      const net = (p.price * (1 - 0.0499 - 0.04) - p.cost - 3 - 0.5) / p.price;
+      expect(net, p.name).toBeGreaterThan(0.3);
     }
+  });
+  it("todo produto tem NCM no formato oficial e origem", () => {
+    for (const p of catalog.products) {
+      expect(p.ncm, p.name).toMatch(/^\d{4}\.\d{2}\.\d{2}$/);
+      expect([0, 1, 2]).toContain(p.origin);
+    }
+  });
+  it("não vende licenciado de margem baixa", () => {
+    expect(catalog.products.some((p) => /squishmallows|wwe/i.test(p.name))).toBe(false);
   });
   it("toda categoria usada existe", () => {
     const cats = new Set(catalog.categories.map((c) => c.slug));
@@ -49,6 +58,16 @@ describe("totais do pedido", () => {
   it("cupom de valor fixo nunca deixa o total negativo", () => expect(computeTotals(30, 10, coupon({ type: "fixed", value: 50 })).total).toBe(10));
   it("cupom de frete grátis zera só o frete", () => expect(computeTotals(100, 25, coupon({ type: "free_shipping", value: 0 }))).toEqual({ subtotal: 100, discount: 0, shipping: 0, total: 100 }));
   it("percentual acima de 100 é limitado", () => expect(computeTotals(100, 0, coupon({ value: 150 })).total).toBe(0));
+});
+
+describe("promoção", () => {
+  it("vale dentro do prazo e só se for menor que o preço", () => {
+    const now = new Date("2026-12-01T12:00:00Z");
+    expect(effectivePrice({ price: 99.9, promo_price: 79.9, promo_ends_at: "2026-12-24T23:59:59-03:00" }, now)).toEqual({ price: 79.9, onPromo: true, regular: 99.9 });
+    expect(effectivePrice({ price: 99.9, promo_price: 79.9, promo_ends_at: "2026-11-30T23:59:59-03:00" }, now).price).toBe(99.9);
+    expect(effectivePrice({ price: 99.9, promo_price: 109.9, promo_ends_at: null }, now).price).toBe(99.9);
+    expect(effectivePrice({ price: "59.90", promo_price: null }, now).price).toBe(59.9);
+  });
 });
 
 describe("validação de cupom", () => {

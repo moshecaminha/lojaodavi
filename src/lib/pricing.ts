@@ -50,3 +50,11 @@ export function computeTotals(subtotal: number, shippingCost: number, coupon: Co
   const total = round2(Math.max(0, subtotal - discount) + shipping);
   return { subtotal, discount, shipping: round2(shipping), total };
 }
+
+/** Preço que vale agora: promoção ativa (dentro do prazo e menor que o preço) ou o preço normal. */
+export function effectivePrice(p: { price: number | string; promo_price?: number | string | null; promo_ends_at?: string | null }, now = new Date()) {
+  const price = Number(p.price);
+  const promo = p.promo_price === null || p.promo_price === undefined ? null : Number(p.promo_price);
+  const active = promo !== null && promo > 0 && promo < price && (!p.promo_ends_at || new Date(p.promo_ends_at) > now);
+  return { price: active ? promo! : price, onPromo: active, regular: price };
+}

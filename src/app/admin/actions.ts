@@ -11,6 +11,10 @@ import { sendEmail, orderEmails } from "@/lib/email";
 const slugify = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 70);
 
+// "2026-12-24" → fim do dia no horário de Brasília
+const endOfDayBR = (date: string) => new Date(`${date}T23:59:59-03:00`).toISOString();
+const roundTo90 = (v: number) => Math.max(1, Math.floor(v) + 0.9 - (Math.floor(v) + 0.9 > v + 0.001 ? 1 : 0));
+
 const ProductForm = z.object({
   id: z.string().optional(),
   name: z.string().trim().min(3).max(140),
@@ -29,6 +33,11 @@ const ProductForm = z.object({
   status: z.enum(["draft", "active", "archived"]),
   featured: z.boolean(),
   needs_review: z.boolean(),
+  ncm: z.string().trim().regex(/^\d{4}\.\d{2}\.\d{2}$/, "use o formato 0000.00.00").nullable(),
+  origin: z.coerce.number().int().min(0).max(8),
+  gtin: z.string().trim().max(14).nullable(),
+  promo_price: z.coerce.number().min(0).max(100000).nullable(),
+  promo_ends_at: z.string().nullable(),
   cost: z.coerce.number().min(0).max(100000).nullable(),
   supplier: z.string().trim().max(160).nullable(),
   priority: z.string().trim().max(40).nullable(),
@@ -62,6 +71,11 @@ export async function saveProduct(input: ProductFormData): Promise<{ ok: boolean
     status: d.status,
     featured: d.featured,
     needs_review: d.needs_review,
+    ncm: d.ncm,
+    origin: d.origin,
+    gtin: d.gtin || "SEM GTIN",
+    promo_price: d.promo_price && d.promo_price < d.price ? d.promo_price : null,
+    promo_ends_at: d.promo_price && d.promo_ends_at ? endOfDayBR(d.promo_ends_at) : null,
   };
   const res = d.id
     ? await sb.from("products").update(row).eq("id", d.id).select("id").single()
@@ -188,4 +202,100 @@ export async function setUserRole(formData: FormData) {
   const sb = await supabaseServer();
   await sb.from("profiles").update({ role }).eq("id", id);
   revalidatePath("/admin/clientes");
+}
+
+// ── Edição rápida na lista de produtos ─────────────────────────
+export async function quickUpdateProduct(formData: FormData) {
+  await requireAdmin();
+  const num = (k: string) => {
+    const v = String(formData.get(k) ?? "").trim().replace(/\./g, "").replace(",", ".");
+    return v === "" ? null : Number(v);
+  };
+  const price = num("price"), compare = num("compare_at_price"), stock = num("stock");
+  if (price === null || !(price > 0) || stock === null || stock < 0) return;
+  const sb = await supabaseServer();
+  await sb.from("products").update({
+    price,
+    compare_at_price: compare && compare > price ? compare : null,
+    stock: Math.floor(stock),
+    status: formData.get("active") === "on" ? "active" : "draft",
+  }).eq("id", String(formData.get("id")));
+  revalidatePath("/admin/produtos");
+  revalidatePath("/", "layout");
+}
+
+/** Promoção por % ou por preço, com data para acabar sozinha. */
+export async function setPromo(formData: FormData) {
+  await requireAdmin();
+  const ids = formData.getAll("id").map(String).filter(Boolean);
+  const category = String(formData.get("category") ?? "");
+  const pct = Number(String(formData.get("pct") ?? "").replace(",", "."));
+  const until = String(formData.get("until") ?? "");
+  if (!(pct > 0 && pct < 90)) return;
+  const sb = await supabaseServer();
+  let q = sb.from("products").select("id, price");
+  if (ids.length) q = q.in("id", ids);
+  else if (category === "todos") q = q.eq("status", "active");
+  else if (category) {
+    const { data: cat } = await sb.from("categories").select("id").eq("slug", category).single();
+    if (!cat) return;
+    q = q.eq("category_id", cat.id);
+  } else return;
+  const { data: list } = await q;
+  for (const p of list ?? []) {
+    const promo = roundTo90(Number(p.price) * (1 - pct / 100));
+    if (promo < Number(p.price)) {
+      await sb.from("products").update({ promo_price: promo, promo_ends_at: until ? endOfDayBR(until) : null }).eq("id", p.id);
+    }
+  }
+  revalidatePath("/admin/produtos");
+  revalidatePath("/", "layout");
+}
+
+export async function clearPromo(formData: FormData) {
+  await requireAdmin();
+  const sb = await supabaseServer();
+  const id = String(formData.get("id") ?? "");
+  const q = sb.from("products").update({ promo_price: null, promo_ends_at: null });
+  await (id === "todos" ? q.not("promo_price", "is", null) : q.eq("id", id));
+  revalidatePath("/admin/produtos");
+  revalidatePath("/", "layout");
+}
+
+export async function duplicateProduct(formData: FormData) {
+  await requireAdmin();
+  const sb = await supabaseServer();
+  const { data: p } = await sb.from("products").select("*, product_private(cost, supplier, priority, notes)").eq("id", String(formData.get("id"))).single();
+  if (!p) return;
+  const { id: _id, created_at: _c, updated_at: _u, product_private, ...rest } = p;
+  const suffix = Date.now().toString(36).slice(-4).toUpperCase();
+  const { data: copy } = await sb.from("products").insert({ ...rest, name: `${p.name} (cópia)`, sku: `${p.sku}-${suffix}`, slug: `${p.slug}-${suffix.toLowerCase()}`, status: "draft", needs_review: true, featured: false }).select("id").single();
+  const priv = Array.isArray(product_private) ? product_private[0] : product_private;
+  if (copy && priv) await sb.from("product_private").insert({ product_id: copy.id, ...priv });
+  if (copy) redirect(`/admin/produtos/${copy.id}`);
+}
+
+export async function deleteProduct(formData: FormData) {
+  await requireAdmin();
+  if (formData.get("confirm") !== "on") redirect(`/admin/produtos/${formData.get("id")}?erro=confirmar`);
+  const sb = await supabaseServer();
+  // pedidos antigos guardam nome, preço e foto do item, então o histórico não se perde
+  await sb.from("products").delete().eq("id", String(formData.get("id")));
+  revalidatePath("/", "layout");
+  redirect("/admin/produtos?ok=excluido");
+}
+
+// ── Nota fiscal do pedido ──────────────────────────────────────
+export async function saveInvoice(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id"));
+  const key = String(formData.get("invoice_key") ?? "").replace(/\D/g, "");
+  const url = String(formData.get("invoice_url") ?? "").trim();
+  if (key && key.length !== 44) redirect(`/admin/pedidos/${id}?erro=chave`);
+  if (url && !/^https:\/\//.test(url)) redirect(`/admin/pedidos/${id}?erro=url`);
+  const number = String(formData.get("invoice_number") ?? "").trim() || null;
+  const sb = await supabaseServer();
+  await sb.from("orders").update({ invoice_number: number, invoice_key: key || null, invoice_url: url || null, invoiced_at: number || key ? new Date().toISOString() : null }).eq("id", id);
+  revalidatePath(`/admin/pedidos/${id}`);
+  redirect(`/admin/pedidos/${id}?ok=1`);
 }

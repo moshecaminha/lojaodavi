@@ -59,6 +59,12 @@ export function OrderView({ order, children }: { order: Order; children?: React.
           {trackUrl && <a href={trackUrl} target="_blank" rel="noopener noreferrer" className="btn-sun">Rastrear entrega</a>}
         </div>
       )}
+      {(order.invoice_number || order.invoice_key) && (
+        <div className="card flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
+          <div><p className="font-bold text-ink/60">Nota fiscal</p><p className="font-display text-xl font-extrabold text-navy">Nº {order.invoice_number ?? "—"}</p>{order.invoice_key && <p className="break-all text-xs text-ink/60">Chave {order.invoice_key}</p>}</div>
+          {order.invoice_url && <a href={order.invoice_url} target="_blank" rel="noopener noreferrer" className="btn-ghost">Ver nota</a>}
+        </div>
+      )}
       <div className="grid gap-6 md:grid-cols-2">
         <div className="card p-5">
           <h2 className="mb-3 font-display text-xl font-extrabold text-navy">Itens</h2>

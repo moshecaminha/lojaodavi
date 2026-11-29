@@ -25,7 +25,8 @@ beforeAll(async () => {
   db = new PGlite();
   await db.exec(read("tests/db/stubs.sql"));
   await db.exec(read("supabase/migrations/0001_schema.sql"));
-  await db.exec(read("supabase/migrations/0002_seed.sql"));
+  await db.exec(read("supabase/migrations/0002_fiscal_promocoes.sql"));
+  await db.exec(read("supabase/migrations/0003_seed.sql"));
   // Supabase concede estes privilégios por padrão; o RLS é quem filtra.
   await db.exec(`grant all on all tables in schema public to anon, authenticated, service_role;
                  grant execute on function public.is_admin() to anon, authenticated;`);
@@ -69,6 +70,24 @@ describe("catálogo", () => {
   it("visitante não lê cupons", async () => {
     const r = await as("anon", null, `select count(*)::int n from public.coupons`);
     expect((r.rows[0] as { n: number }).n).toBe(0);
+  });
+});
+
+describe("fiscal e promoção no banco", () => {
+  it("todos os produtos chegam com NCM", async () => {
+    const r = await db.query<{ n: number }>(`select count(*)::int n from public.products where ncm is null`);
+    expect(r.rows[0].n).toBe(0);
+  });
+  it("preço efetivo respeita promoção e prazo", async () => {
+    await db.exec(`update public.products set promo_price = 10, promo_ends_at = now() + interval '1 day' where sku = 'LD-003'`);
+    await db.exec(`update public.products set promo_price = 10, promo_ends_at = now() - interval '1 day' where sku = 'LD-004'`);
+    const r = await db.query<{ sku: string; eff: string; price: string }>(`select sku, public.effective_price(p) eff, price from public.products p where sku in ('LD-003','LD-004') order by sku`);
+    expect(Number(r.rows[0].eff)).toBe(10);
+    expect(Number(r.rows[1].eff)).toBe(Number(r.rows[1].price));
+  });
+  it("recusa NCM e chave de nota em formato errado", async () => {
+    await expect(db.exec(`update public.products set ncm = '95030099' where sku = 'LD-005'`)).rejects.toThrow();
+    await expect(db.exec(`insert into public.orders (email, customer_name, shipping_address, shipping_method, items_subtotal, total, invoice_key) values ('a@a.com', 'x', '{}', 'PAC', 1, 1, '123')`)).rejects.toThrow();
   });
 });
 

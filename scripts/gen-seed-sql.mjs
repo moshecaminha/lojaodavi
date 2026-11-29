@@ -1,4 +1,4 @@
-// Gera supabase/migrations/0002_seed.sql a partir de src/data/catalog.json
+// Gera supabase/migrations/0003_seed.sql a partir de src/data/catalog.json
 // Uso: npm run gen:seed
 import fs from "node:fs";
 import path from "node:path";
@@ -20,8 +20,8 @@ on conflict (slug) do update set name = excluded.name, icon = excluded.icon, des
 
 for (const p of products) {
   sql += `with ins as (
-  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
-  values (${q(p.sku)}, ${q(p.slug)}, ${q(p.name)}, ${q(p.description)}, (select id from public.categories where slug = ${q(p.category)}), ${p.price}, ${p.compare_at_price}, ${p.stock}, ${p.weight_g}, ${q(p.age)}, ${arr(p.tags)}, ${q(p.legal_note)}, ${arr([p.image])}, 'active', ${p.featured}, true)
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values (${q(p.sku)}, ${q(p.slug)}, ${q(p.name)}, ${q(p.description)}, (select id from public.categories where slug = ${q(p.category)}), ${p.price}, ${p.compare_at_price}, ${p.stock}, ${p.weight_g}, ${q(p.age)}, ${arr(p.tags)}, ${q(p.legal_note)}, ${arr([p.image])}, 'active', ${p.featured}, true, ${q(p.ncm)}, ${p.origin})
   on conflict (sku) do nothing
   returning id
 )
@@ -43,5 +43,5 @@ insert into public.settings (key, value, is_public) values
 on conflict (key) do nothing;
 `;
 
-fs.writeFileSync(path.join(root, "supabase/migrations/0002_seed.sql"), sql);
-console.log(`0002_seed.sql gerado com ${products.length} produtos`);
+fs.writeFileSync(path.join(root, "supabase/migrations/0003_seed.sql"), sql);
+console.log(`0003_seed.sql gerado com ${products.length} produtos`);
