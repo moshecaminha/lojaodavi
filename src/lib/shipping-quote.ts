@@ -8,6 +8,9 @@ import { quoteShipping, distanceKm, localPrice, stateFromCep, DEFAULT_SHIPPING, 
 // Frete grátis a partir de `free_above` (entrega local e PAC).
 
 type Geo = { lat: number; lng: number };
+
+/** Aviso que sempre acompanha a entrega local. */
+export const LOCAL_NOTE = "a depender da disponibilidade de entrega imediata do produto";
 const geoCache = new Map<string, Geo | null>();
 
 async function fetchJson(url: string, ms = 3500, init?: RequestInit) {
@@ -104,7 +107,7 @@ export async function quoteShippingFull(
         return {
           state,
           distanceKm: km,
-          options: [{ id: "local", name: free ? "Entrega local grátis" : "Entrega local (motoboy)", price: free ? 0 : price, days: 2, note: `${km.toLocaleString("pt-BR")} km da loja` }],
+          options: [{ id: "local", name: free ? "Entrega local grátis" : "Entrega local (motoboy)", price: free ? 0 : price, days: 2, note: `${LOCAL_NOTE} · ${km.toLocaleString("pt-BR")} km da loja` }],
         };
       }
     }

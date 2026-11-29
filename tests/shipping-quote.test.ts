@@ -12,6 +12,7 @@ describe("frete completo", () => {
     const q = await quoteShippingFull("54440-000", 500, 50);
     expect(q!.options).toHaveLength(1);
     expect(q!.options[0]).toMatchObject({ id: "local", price: 4.9 });
+    expect(q!.options[0].note).toContain("a depender da disponibilidade de entrega imediata do produto");
   });
   it("Recife Antigo (≈16 km) paga R$ 12,90 e fica grátis a partir de R$ 300", async () => {
     vi.stubGlobal("fetch", geo(-8.0631, -34.8711));

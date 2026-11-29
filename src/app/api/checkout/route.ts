@@ -5,7 +5,7 @@ import { supabaseService } from "@/lib/supabase/admin";
 import { getSessionUser } from "@/lib/auth";
 import { computeTotals, subtotalOf, weightOf, effectivePrice, MAX_QTY_PER_ITEM, type Coupon } from "@/lib/pricing";
 import { DEFAULT_SHIPPING, type ShippingSettings } from "@/lib/shipping";
-import { quoteShippingFull } from "@/lib/shipping-quote";
+import { quoteShippingFull, LOCAL_NOTE } from "@/lib/shipping-quote";
 import { validateCoupon } from "@/lib/coupons";
 import { createPreference } from "@/lib/mercadopago";
 import { sendEmail, orderEmails } from "@/lib/email";
@@ -95,7 +95,7 @@ export async function POST(req: Request) {
       phone: onlyDigits(b.customer.phone),
       cpf: onlyDigits(b.customer.cpf),
       shipping_address: { ...b.address, phone: onlyDigits(b.customer.phone) },
-      shipping_method: option.name,
+      shipping_method: option.id === "local" ? `${option.name} (${LOCAL_NOTE})` : option.name,
       shipping_days: option.days,
       items_subtotal: totals.subtotal,
       discount: totals.discount,
