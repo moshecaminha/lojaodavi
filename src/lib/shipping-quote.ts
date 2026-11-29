@@ -23,11 +23,30 @@ async function fetchJson(url: string, ms = 3500, init?: RequestInit) {
   }
 }
 
+// Localização do CEP: endereço pelo ViaCEP e coordenadas pelo OpenStreetMap (rua + bairro + cidade),
+// que é bem mais preciso que o "centro do CEP". Serviços de CEP com coordenadas ficam como plano B.
+async function nominatim(q: string): Promise<Geo | null> {
+  const r = await fetchJson(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&q=${encodeURIComponent(q)}`, 3500, {
+    headers: { "User-Agent": "LojaoDoDavi/1.0 (frete; contato@lojaododavi.com.br)", "Accept-Language": "pt-BR" },
+  });
+  const hit = Array.isArray(r) ? r[0] : null;
+  return hit?.lat && hit?.lon ? { lat: Number(hit.lat), lng: Number(hit.lon) } : null;
+}
+
 export async function geocodeCep(cep: string): Promise<Geo | null> {
   if (geoCache.has(cep)) return geoCache.get(cep)!;
   let geo: Geo | null = null;
-  const a = await fetchJson(`https://cep.awesomeapi.com.br/json/${cep}`);
-  if (a?.lat && a?.lng) geo = { lat: Number(a.lat), lng: Number(a.lng) };
+  const v = await fetchJson(`https://viacep.com.br/ws/${cep}/json/`);
+  if (v && !v.erro && v.localidade) {
+    const city = `${v.localidade}, ${v.uf}, Brasil`;
+    if (v.logradouro) geo = await nominatim(`${v.logradouro}, ${v.bairro ? v.bairro + ", " : ""}${city}`);
+    if (!geo && v.logradouro) geo = await nominatim(`${v.logradouro}, ${city}`);
+    if (!geo && v.bairro) geo = await nominatim(`${v.bairro}, ${city}`);
+  }
+  if (!geo) {
+    const a = await fetchJson(`https://cep.awesomeapi.com.br/json/${cep}`);
+    if (a?.lat && a?.lng) geo = { lat: Number(a.lat), lng: Number(a.lng) };
+  }
   if (!geo) {
     const b = await fetchJson(`https://brasilapi.com.br/api/cep/v2/${cep}`);
     const c = b?.location?.coordinates;
@@ -77,7 +96,7 @@ export async function quoteShippingFull(
 
   // 1) entrega local
   if (state === s.origin_state && s.origin_lat != null && s.origin_lng != null && s.local_tiers?.length) {
-    const geo = await geocodeCep(cep);
+    const geo = cep === s.origin_cep ? { lat: s.origin_lat, lng: s.origin_lng } : await geocodeCep(cep);
     if (geo) {
       const km = Math.round(distanceKm({ lat: s.origin_lat, lng: s.origin_lng }, geo) * 10) / 10;
       const price = localPrice(km, s.local_tiers);
