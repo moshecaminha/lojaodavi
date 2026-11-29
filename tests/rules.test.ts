@@ -16,8 +16,8 @@ const coupon = (over: Partial<Coupon> = {}): Coupon => ({
 });
 
 describe("catálogo", () => {
-  it("tem 69 produtos entre R$ 39 e R$ 200, com margem positiva e preço abaixo do varejo", () => {
-    expect(catalog.products).toHaveLength(69);
+  it("tem 89 produtos entre R$ 39 e R$ 200, com margem positiva e preço abaixo do varejo", () => {
+    expect(catalog.products).toHaveLength(89);
     for (const p of catalog.products) {
       expect(p.price).toBeGreaterThanOrEqual(39);
       expect(p.price).toBeLessThanOrEqual(200);
@@ -26,8 +26,8 @@ describe("catálogo", () => {
     }
   });
   it("não repete SKU nem endereço", () => {
-    expect(new Set(catalog.products.map((p) => p.sku)).size).toBe(69);
-    expect(new Set(catalog.products.map((p) => p.slug)).size).toBe(69);
+    expect(new Set(catalog.products.map((p) => p.sku)).size).toBe(89);
+    expect(new Set(catalog.products.map((p) => p.slug)).size).toBe(89);
   });
   it("preço cobre custo, embalagem, nota, imposto (4%) e taxa do Mercado Pago com pelo menos 30% de margem", () => {
     for (const p of catalog.products) {

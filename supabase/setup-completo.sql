@@ -438,7 +438,7 @@ $$;
 
 -- ─── 0003_seed.sql ───
 -- Gerado por scripts/gen-seed-sql.mjs — não edite à mão.
--- Catálogo inicial do Lojão do Davi: 69 produtos, todos marcados "a validar".
+-- Catálogo inicial do Lojão do Davi: 89 produtos, todos marcados "a validar".
 
 insert into public.categories (slug, name, icon, description, position) values
   ('futebol-e-esportes', 'Futebol e Esportes', 'bola', 'Bolas, treino, tênis e brinquedos para gastar energia.', 0),
@@ -844,14 +844,14 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-057', 'caixa-surpresa-squish-10-itens', 'Caixa Surpresa Squish 10 Itens', 'Dez squishies e fidgets sortidos numa caixa surpresa. Ninguém sabe o que vem, e é isso que é legal.', (select id from public.categories where slug = 'squish-e-pelucias'), 84.9, 119.9, 15, 600, '6+', array['squish', 'kit']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/caixa-surpresa-squish-10-itens.webp']::text[], 'active', true, true, '9503.00.80', 2)
+  values ('LD-057', 'caixa-surpresa-squish-10-itens', 'Caixa Surpresa Squish 10 Itens', 'Dez squishies e fidgets sortidos numa caixa surpresa. Ninguém sabe o que vem, e é isso que é legal.', (select id from public.categories where slug = 'squish-e-pelucias'), 84.9, 119.9, 15, 600, '6+', array['squish', 'kit']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/caixa-surpresa-squish-10-itens.webp']::text[], 'active', false, true, '9503.00.80', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 38, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-058', 'kit-3-chaveiros-controle-gamer', 'Kit 3 Chaveiros Controle Gamer', 'Três chaveiros emborrachados em formato de controle, em cores diferentes. Lembrancinha perfeita para festa gamer.', (select id from public.categories where slug = 'games-e-acessorios'), 39.9, 49.9, 15, 100, '6+', array['gamer', 'brinde', 'chaveiro']::text[], 'Acompanha nota fiscal.', array['/produtos/kit-3-chaveiros-controle-gamer.webp']::text[], 'active', true, true, '3926.40.00', 2)
+  values ('LD-058', 'kit-3-chaveiros-controle-gamer', 'Kit 3 Chaveiros Controle Gamer', 'Três chaveiros emborrachados em formato de controle, em cores diferentes. Lembrancinha perfeita para festa gamer.', (select id from public.categories where slug = 'games-e-acessorios'), 39.9, 49.9, 15, 100, '6+', array['gamer', 'brinde', 'chaveiro']::text[], 'Acompanha nota fiscal.', array['/produtos/kit-3-chaveiros-controle-gamer.webp']::text[], 'active', false, true, '3926.40.00', 2)
   on conflict (sku) do nothing
   returning id
 )
@@ -886,7 +886,7 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-063', 'luminaria-neon-led-game-on', 'Luminária Neon LED Game On', 'Placa de LED estilo neon com a frase GAME ON. Liga na USB e deixa o quarto com cara de setup.', (select id from public.categories where slug = 'games-e-acessorios'), 89.9, 129.9, 15, 500, '8+', array['gamer', 'brinde']::text[], 'Produto com certificação exigida para eletrônicos. Acompanha nota fiscal.', array['/produtos/luminaria-neon-led-game-on.webp']::text[], 'active', true, true, '9405.61.00', 2)
+  values ('LD-063', 'luminaria-neon-led-game-on', 'Luminária Neon LED Game On', 'Placa de LED estilo neon com a frase GAME ON. Liga na USB e deixa o quarto com cara de setup.', (select id from public.categories where slug = 'games-e-acessorios'), 89.9, 129.9, 15, 500, '8+', array['gamer', 'brinde']::text[], 'Produto com certificação exigida para eletrônicos. Acompanha nota fiscal.', array['/produtos/luminaria-neon-led-game-on.webp']::text[], 'active', false, true, '9405.61.00', 2)
   on conflict (sku) do nothing
   returning id
 )
@@ -933,6 +933,146 @@ with ins as (
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 52, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-070', 'kit-2-bolas-squeeze-de-gel-sensorial', 'Kit 2 Bolas Squeeze de Gel Sensorial', 'Bolas de gel macio que esticam, amassam e voltam ao formato. O squeeze sensorial que virou febre nas redes.', (select id from public.categories where slug = 'squish-e-pelucias'), 39.9, 59.9, 15, 300, '6+', array['squish', 'brinde', 'sensorial']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-2-bolas-squeeze-de-gel-sensorial.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 16, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-071', 'kit-4-squish-cubos-de-gelo', 'Kit 4 Squish Cubos de Gelo', 'Cubinhos transparentes e geladinhos ao toque, com carinha fofa. Ótimos para aliviar o estresse.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 250, '6+', array['squish', 'brinde', 'sensorial']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-4-squish-cubos-de-gelo.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-072', 'kit-3-squish-ursinhos-de-goma', 'Kit 3 Squish Ursinhos de Goma', 'Ursinhos coloridos e translúcidos que parecem bala de goma, macios de apertar.', (select id from public.categories where slug = 'squish-e-pelucias'), 39.9, 54.9, 15, 200, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-3-squish-ursinhos-de-goma.webp']::text[], 'active', false, true, '9503.00.39', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 16, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-073', 'kit-8-squishies-transparentes-sensoriais', 'Kit 8 Squishies Transparentes Sensoriais', 'Oito formatos transparentes com bolinhas e glitter por dentro. Kit perfeito para dividir com os amigos.', (select id from public.categories where slug = 'squish-e-pelucias'), 54.9, 79.9, 15, 350, '6+', array['squish', 'sensorial']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-8-squishies-transparentes-sensoriais.webp']::text[], 'active', false, true, '9503.00.80', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 24, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-074', 'squish-cupcake-gigante', 'Squish Cupcake Gigante', 'Cupcake gigante com cobertura e cereja, cheirinho de doce e volta devagar.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 220, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-cupcake-gigante.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-075', 'mochila-escolar-gamer', 'Mochila Escolar Gamer', 'Mochila resistente com estampa de controle, bolso frontal e alças acolchoadas. Pronta para a volta às aulas.', (select id from public.categories where slug = 'games-e-acessorios'), 99.9, 149.9, 15, 700, '6+', array['gamer', 'volta-as-aulas']::text[], 'Acompanha nota fiscal.', array['/produtos/mochila-escolar-gamer.webp']::text[], 'active', false, true, '4202.92.00', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 45, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-076', 'kit-3-quadros-decorativos-gamer-a4', 'Kit 3 Quadros Decorativos Gamer A4', 'Três quadros com moldura preta e artes PLAY, GAME e WIN para o quarto gamer.', (select id from public.categories where slug = 'games-e-acessorios'), 44.9, 69.9, 15, 600, '6+', array['gamer', 'brinde', 'decoracao']::text[], 'Acompanha nota fiscal.', array['/produtos/kit-3-quadros-decorativos-gamer-a4.webp']::text[], 'active', false, true, '4421.99.00', 0)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-077', 'planner-gamer-2027', 'Planner Gamer 2027', 'Agenda com espiral, metas da semana e páginas para anotar recordes. Ótimo presente de fim de ano.', (select id from public.categories where slug = 'games-e-acessorios'), 39.9, 49.9, 15, 400, '8+', array['gamer', 'brinde', 'volta-as-aulas']::text[], 'Acompanha nota fiscal.', array['/produtos/planner-gamer-2027.webp']::text[], 'active', false, true, '4820.10.00', 0)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 14, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-078', 'case-protetor-para-controle', 'Case Protetor para Controle', 'Estojo rígido com zíper para levar o controle na mochila sem riscos. Confira as medidas.', (select id from public.categories where slug = 'games-e-acessorios'), 49.9, 69.9, 15, 300, '6+', array['gamer', 'brinde']::text[], 'Acompanha nota fiscal.', array['/produtos/case-protetor-para-controle.webp']::text[], 'active', false, true, '4202.99.00', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 20, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-079', 'kit-robotica-solar-12-em-1', 'Kit Robótica Solar 12 em 1', 'Monte 12 robôs diferentes movidos a energia solar. Ciência e engenharia brincando.', (select id from public.categories where slug = 'ciencia-e-educacao'), 89.9, 129.9, 15, 600, '8+', array['educativo', 'stem']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-robotica-solar-12-em-1.webp']::text[], 'active', true, true, '9503.00.50', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 40, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-080', 'kit-escavacao-de-dinossauro', 'Kit Escavação de Dinossauro', 'Bloco de gesso com fóssil escondido, ferramentas de paleontólogo e ficha do dinossauro.', (select id from public.categories where slug = 'ciencia-e-educacao'), 44.9, 59.9, 15, 500, '6+', array['educativo', 'stem', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-escavacao-de-dinossauro.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-081', 'blocos-de-montar-magneticos-40-pecas', 'Blocos de Montar Magnéticos 40 Peças', 'Peças magnéticas coloridas para montar casas, foguetes e o que a imaginação mandar.', (select id from public.categories where slug = 'ciencia-e-educacao'), 99.9, 149.9, 15, 900, '6+', array['educativo', 'stem']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/blocos-de-montar-magneticos-40-pecas.webp']::text[], 'active', false, true, '9503.00.60', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 45, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-082', 'jogo-quem-sou-eu-de-adivinhacao', 'Jogo Quem Sou Eu? de Adivinhação', 'Dois tabuleiros e 24 personagens: faça perguntas e descubra quem o adversário escolheu.', (select id from public.categories where slug = 'jogos-inteligentes'), 69.9, 89.9, 15, 700, '6+', array['desafio', 'familia']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/jogo-quem-sou-eu-de-adivinhacao.webp']::text[], 'active', false, true, '9504.90.90', 0)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 30, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-083', 'jogo-de-mimica-e-desenho-em-familia', 'Jogo de Mímica e Desenho em Família', 'Cartas com desafios de mímica, desenho e palavras para jogar em equipes. Diversão para a família toda.', (select id from public.categories where slug = 'jogos-inteligentes'), 79.9, 99.9, 15, 800, '8+', array['desafio', 'familia']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/jogo-de-mimica-e-desenho-em-familia.webp']::text[], 'active', false, true, '9504.90.90', 0)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 35, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-084', 'kit-massinha-fabrica-de-sorvetes', 'Kit Massinha Fábrica de Sorvetes', 'Massinhas coloridas, moldes e acessórios para montar sorvetes de mentirinha.', (select id from public.categories where slug = 'ciencia-e-educacao'), 64.9, 89.9, 15, 700, '4+', array['criativo']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-massinha-fabrica-de-sorvetes.webp']::text[], 'active', false, true, '3407.00.10', 0)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 28, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-085', 'kit-colecionador-de-cartas-fichario-100-protetores', 'Kit Colecionador de Cartas: Fichário + 100 Protetores', 'Fichário com páginas de 9 bolsos e 100 protetores para guardar as cartas colecionáveis.', (select id from public.categories where slug = 'jogos-inteligentes'), 64.9, 99.9, 15, 600, '8+', array['colecionavel', 'brinde']::text[], 'Acompanha nota fiscal.', array['/produtos/kit-colecionador-de-cartas-fichario-100-protetores.webp']::text[], 'active', false, true, '4820.30.00', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 28, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-086', 'kit-treino-de-embaixadinha-com-bola', 'Kit Treino de Embaixadinha com Bola', 'Cinto com elástico preso à bola para treinar embaixadinha e chute sozinho, sem correr atrás da bola.', (select id from public.categories where slug = 'futebol-e-esportes'), 49.9, 69.9, 15, 450, '6+', array['futebol', 'brinde']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/kit-treino-de-embaixadinha-com-bola.webp']::text[], 'active', true, true, '9506.99.00', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 20, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-087', 'kit-piao-de-batalha-com-arena-e-4-pioes', 'Kit Pião de Batalha com Arena e 4 Piões', 'Arena, lançadores e quatro piões de metal para batalhas emocionantes.', (select id from public.categories where slug = 'jogos-inteligentes'), 89.9, 129.9, 15, 900, '8+', array['desafio', 'batalha']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-piao-de-batalha-com-arena-e-4-pioes.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 40, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-088', 'kit-2-luvas-de-boxe-infantil', 'Kit 2 Luvas de Boxe Infantil', 'Par de luvas acolchoadas de espuma para brincar e gastar energia com segurança.', (select id from public.categories where slug = 'luta-livre'), 69.9, 89.9, 15, 500, '5+', array['luta', 'movimento']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-2-luvas-de-boxe-infantil.webp']::text[], 'active', false, true, '9506.91.00', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 30, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-089', 'kit-presente-sensorial', 'Kit Presente Sensorial', 'Bola squeeze de gel, cubos de gelo squish e ursinhos de goma numa caixa de presente.', (select id from public.categories where slug = 'kits-presentes'), 99.9, 149.9, 15, 700, '6+', array['kit', 'squish', 'sensorial']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/kit-presente-sensorial.webp']::text[], 'active', false, true, '9503.00.80', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 45, 'Começar já' from ins;
 
 insert into public.coupons (code, description, type, value, min_subtotal, first_order_only) values
   ('BEMVINDO10', '10% na primeira compra (newsletter)', 'percent', 10, 0, true),

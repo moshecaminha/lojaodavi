@@ -37,16 +37,16 @@ beforeAll(async () => {
 }, 60_000);
 
 describe("catálogo", () => {
-  it("cadastra os 69 produtos, todos a validar, com ilustração", async () => {
+  it("cadastra os 89 produtos, todos a validar, com ilustração", async () => {
     const r = await db.query<{ n: number; review: number }>(
       `select count(*)::int n, count(*) filter (where needs_review)::int review from public.products where array_length(images,1) = 1`,
     );
-    expect(r.rows[0]).toEqual({ n: 69, review: 69 });
+    expect(r.rows[0]).toEqual({ n: 89, review: 89 });
   });
 
   it("visitante vê produtos ativos, mas nunca o custo", async () => {
     const pub = await as("anon", null, `select count(*)::int n from public.products`);
-    expect((pub.rows[0] as { n: number }).n).toBe(69);
+    expect((pub.rows[0] as { n: number }).n).toBe(89);
     const priv = await as("anon", null, `select count(*)::int n from public.product_private`);
     expect((priv.rows[0] as { n: number }).n).toBe(0);
   });

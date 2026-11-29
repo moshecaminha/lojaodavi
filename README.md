@@ -8,7 +8,7 @@ Sem as chaves configuradas, a loja abre em **modo demonstração**: a vitrine fu
 
 ## Colocar no ar (uma vez)
 
-1. **Supabase** — crie o projeto `lojao-do-davi` (região São Paulo). Em *SQL Editor*, cole o arquivo `supabase/setup-completo.sql` e clique em **Run**. Isso cria as tabelas, a segurança, os 69 produtos e os cupons.
+1. **Supabase** — crie o projeto `lojao-do-davi` (região São Paulo). Em *SQL Editor*, cole o arquivo `supabase/setup-completo.sql` e clique em **Run**. Isso cria as tabelas, a segurança, os 89 produtos e os cupons.
    - Em *Authentication → URL Configuration*, coloque o endereço do site em **Site URL** e adicione `https://SEU-SITE/auth/callback` em **Redirect URLs**.
 2. **Vercel** — importe o repositório do GitHub. Em *Settings → Environment Variables*, cadastre as variáveis do arquivo `.env.example` (as chaves do Supabase ficam em *Project Settings → API*).
 3. **Mercado Pago** — em *Suas integrações*, crie uma aplicação, copie o **Access Token de teste** para `MERCADOPAGO_ACCESS_TOKEN`. Em *Webhooks*, cadastre `https://SEU-SITE/api/webhooks/mercadopago` (evento **Pagamentos**) e copie a assinatura secreta para `MERCADOPAGO_WEBHOOK_SECRET`.
