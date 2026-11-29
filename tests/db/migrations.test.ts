@@ -27,6 +27,7 @@ beforeAll(async () => {
   await db.exec(read("supabase/migrations/0001_schema.sql"));
   await db.exec(read("supabase/migrations/0002_fiscal_promocoes.sql"));
   await db.exec(read("supabase/migrations/0003_seed.sql"));
+  await db.exec(read("supabase/migrations/0004_hardening.sql"));
   // Supabase concede estes privilégios por padrão; o RLS é quem filtra.
   await db.exec(`grant all on all tables in schema public to anon, authenticated, service_role;
                  grant execute on function public.is_admin() to anon, authenticated;`);

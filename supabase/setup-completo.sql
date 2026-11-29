@@ -1086,5 +1086,13 @@ insert into public.settings (key, value, is_public) values
   ('announcement', '{"enabled":true,"text":"🎁 Kits prontos para presentear · Frete grátis acima de R$ 199"}', true)
 on conflict (key) do nothing;
 
+-- ─── 0004_hardening.sql ───
+-- Ajustes apontados pelo verificador de segurança do Supabase.
+-- Funções de gatilho não precisam ser chamadas pela API.
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.log_order_status() from public, anon, authenticated;
+-- is_admin() continua liberada: as regras de RLS a usam e ela só diz se quem chama é admin.
+alter function public.touch_updated_at() set search_path = public;
+
 -- ═══ Depois de criar sua conta no site, rode SÓ a linha abaixo trocando o e-mail para virar admin ═══
 -- update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'SEU-EMAIL@exemplo.com');
