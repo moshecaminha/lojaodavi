@@ -18,7 +18,7 @@ export function CheckoutForm({ logged, initial, address }: { logged: boolean; in
   const [c, setC] = useState({ ...initial, phone: maskPhone(initial.phone), cpf: maskCpf(initial.cpf) });
   const [a, setA] = useState<Address>(address ?? { recipient: initial.name, cep: "", street: "", number: "", complement: "", district: "", city: "", state: "" });
   const [options, setOptions] = useState<ShippingOption[] | null>(null);
-  const [shippingId, setShippingId] = useState<"pac" | "sedex">("pac");
+  const [shippingId, setShippingId] = useState<"local" | "pac" | "sedex">("pac");
   const [coupon, setCoupon] = useState<CouponInfo | null>(null);
   const [gift, setGift] = useState("");
   const [terms, setTerms] = useState(false);
@@ -130,7 +130,7 @@ export function CheckoutForm({ logged, initial, address }: { logged: boolean; in
               <div className="space-y-2 sm:col-span-6" role="radiogroup" aria-label="Forma de entrega">
                 {options.map((o) => (
                   <label key={o.id} className={`flex cursor-pointer items-center justify-between rounded-xl border-2 p-3 ${option?.id === o.id ? "border-navy bg-navy-100/50" : "border-navy/15"}`}>
-                    <span className="flex items-center gap-3"><input type="radio" name="ship" checked={option?.id === o.id} onChange={() => setShippingId(o.id)} /> <span><b>{o.name}</b><br /><span className="text-sm text-ink/70">até {o.days} dias úteis</span></span></span>
+                    <span className="flex items-center gap-3"><input type="radio" name="ship" checked={option?.id === o.id} onChange={() => setShippingId(o.id)} /> <span><b>{o.name}</b><br /><span className="text-sm text-ink/70">até {o.days} dias úteis{o.note ? ` · ${o.note}` : ""}</span></span></span>
                     <b>{o.price ? brl(o.price) : "Grátis"}</b>
                   </label>
                 ))}

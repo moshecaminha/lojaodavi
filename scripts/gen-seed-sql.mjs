@@ -38,8 +38,8 @@ on conflict (code) do nothing;
 insert into public.settings (key, value, is_public) values
   ('store', '{"name":"Lojão do Davi","tagline":"Brinquedos, games, esporte, squish e muito mais!","whatsapp":"","instagram":"","email":"","responsible":"","cnpj":""}', true),
   ('goal', '{"enabled":true,"title":"Rumo ao PS5","target":4500,"current":0,"message":"Cada compra ajuda o Davi a chegar no sonho dele!"}', true),
-  ('shipping', '{"free_above":199,"handling_days":2,"origin_state":"PE"}', true),
-  ('announcement', '{"enabled":true,"text":"🎁 Kits prontos para presentear · Frete grátis acima de R$ 199"}', true)
+  ('shipping', '{"free_above":300,"handling_days":2,"origin_state":"PE","origin_cep":"54440620","origin_lat":-8.1981657,"origin_lng":-34.918418,"local_tiers":[[5,4.9],[10,9.9],[20,12.9],[30,14.9]]}', true),
+  ('announcement', '{"enabled":true,"text":"🎁 Kits prontos para presentear · Frete grátis acima de R$ 300"}', true)
 on conflict (key) do nothing;
 `;
 

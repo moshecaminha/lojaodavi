@@ -3,6 +3,7 @@ import Link from "next/link";
 import { supabaseServer } from "@/lib/supabase/server";
 import { brl, dateTimeBR } from "@/lib/format";
 import { effectivePrice } from "@/lib/pricing";
+import { buyPath } from "@/lib/buy-links";
 import { approveProduct, approveAllProducts, quickUpdateProduct, setPromo, clearPromo, duplicateProduct } from "../actions";
 
 type SP = Promise<{ filtro?: string; q?: string; cat?: string; ok?: string }>;
@@ -115,6 +116,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
                   <form action={duplicateProduct}><input type="hidden" name="id" value={p.id} /><button className="text-xs font-bold text-navy-600 hover:underline">Duplicar</button></form>
                   <Link href={`/admin/produtos/${p.id}`} className="text-xs font-bold text-navy-600 hover:underline">Editar tudo</Link>
                   <Link href={`/produto/${p.slug}`} target="_blank" className="text-xs font-bold text-navy-600 hover:underline">Ver na loja</Link>
+                  <Link href={buyPath(p.slug)} target="_blank" title="Link para mandar no WhatsApp/Instagram: abre o pagamento com o produto já no carrinho" className="text-xs font-bold text-green-700 hover:underline">Link de pagamento</Link>
                 </span>
               </div>
             </li>

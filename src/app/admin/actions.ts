@@ -1,4 +1,6 @@
 "use server";
+import { DEFAULT_SHIPPING, type ShippingSettings } from "@/lib/shipping";
+import { geocodeCep } from "@/lib/shipping-quote";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -189,6 +191,28 @@ export async function saveSetting(formData: FormData) {
   if (key === "goal" || key === "announcement") value.enabled = formData.get("enabled__bool") === "on";
   delete value["enabled__bool"];
   const sb = await supabaseServer();
+  if (key === "shipping") {
+    // mantém o que não está no formulário (coordenadas da origem) e monta as faixas da entrega local
+    const { data: cur } = await sb.from("settings").select("value").eq("key", "shipping").maybeSingle();
+    const prev = { ...DEFAULT_SHIPPING, ...((cur?.value as Partial<ShippingSettings>) ?? {}) };
+    const num = (k: string) => Number(String(formData.get(k) ?? "").replace(",", "."));
+    const tiers: [number, number][] = [];
+    for (let i = 1; i <= 6; i++) {
+      const km = num(`km_${i}`), price = num(`price_${i}`);
+      if (km > 0 && price >= 0 && String(formData.get(`price_${i}`) ?? "").trim() !== "") tiers.push([km, price]);
+      delete value[`km_${i}`]; delete value[`price_${i}`];
+    }
+    const cep = String(value.origin_cep ?? prev.origin_cep ?? "").replace(/\D/g, "");
+    let lat = prev.origin_lat, lng = prev.origin_lng;
+    if (cep && cep !== prev.origin_cep) {
+      const g = await geocodeCep(cep);
+      if (g) { lat = g.lat; lng = g.lng; }
+    }
+    Object.assign(value, { origin_cep: cep, origin_lat: lat, origin_lng: lng, local_tiers: tiers.sort((a, b) => a[0] - b[0]) });
+    value.free_above = Number(value.free_above) || prev.free_above;
+    value.origin_state = String(value.origin_state || prev.origin_state).toUpperCase();
+    Object.assign(value, { ...prev, ...value });
+  }
   await sb.from("settings").upsert({ key, value, is_public: true, updated_at: new Date().toISOString() });
   revalidatePath("/", "layout");
   redirect("/admin/configuracoes?ok=1");

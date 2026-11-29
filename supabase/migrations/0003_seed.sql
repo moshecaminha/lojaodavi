@@ -335,11 +335,11 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 75, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-047', 'kit-presente-squish-box', 'Kit Presente Squish Box', 'Cinco squishies sortidos e uma taba squish numa caixa de presente.', (select id from public.categories where slug = 'kits-presentes'), 69.9, 99.9, 10, 500, '6+', array['kit', 'squish']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/kit-presente-squish-box.webp']::text[], 'active', false, true, '9503.00.80', 2)
+  values ('LD-047', 'kit-presente-squish-box', 'Kit Presente Squish Box', 'Três squishies sortidos e uma taba squish numa caixa de presente.', (select id from public.categories where slug = 'kits-presentes'), 69.9, 99.9, 10, 500, '6+', array['kit', 'squish']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/kit-presente-squish-box.webp']::text[], 'active', false, true, '9503.00.80', 2)
   on conflict (sku) do nothing
   returning id
 )
-insert into public.product_private (product_id, cost, priority) select id, 32, 'Começar já' from ins;
+insert into public.product_private (product_id, cost, priority) select id, 24, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
   values ('LD-048', 'kit-presente-setup-gamer', 'Kit Presente Setup Gamer', 'Suporte carregador, capas com grips e mousepad gamer em caixa de presente.', (select id from public.categories where slug = 'kits-presentes'), 144.9, 209.7, 10, 900, '8+', array['kit', 'gamer']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/kit-presente-setup-gamer.webp']::text[], 'active', false, true, '8504.40.90', 2)
@@ -657,14 +657,14 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 7, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-093', 'squish-dumpling-de-natal-rena', 'Squish Dumpling de Natal Rena', 'Pãozinho squish de Natal com orelhinhas de rena e glitter por dentro. Presente perfeito para a meia do Papai Noel.', (select id from public.categories where slug = 'squish-e-pelucias'), 39.9, 54.9, 20, 150, '6+', array['squish', 'natal', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-dumpling-de-natal-rena.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  values ('LD-093', 'squish-dumpling-de-natal-rena', 'Squish Dumpling de Natal Rena', 'Pãozinho squish de Natal com orelhinhas de rena e glitter por dentro, vendido por unidade. Para presentear a turma, a caixa com 6 sai mais em conta.', (select id from public.categories where slug = 'squish-e-pelucias'), 49, null, 20, 150, '6+', array['squish', 'natal', 'brinde', 'opcao:dumpling-natal']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-dumpling-de-natal-rena.webp']::text[], 'active', true, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 10, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-094', 'caixa-christmas-squishy-bun-com-6-renas', 'Caixa Christmas Squishy Bun com 6 Renas', 'Caixa de Natal com 6 pãozinhos squish de rena com glitter, cada um na sua cápsula. Rende presente para a turma toda: sai a R$ 16,15 cada.', (select id from public.categories where slug = 'squish-e-pelucias'), 96.9, 129.9, 20, 700, '6+', array['squish', 'natal', 'kit', 'lembrancinha']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/caixa-christmas-squishy-bun-com-6-renas.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  values ('LD-094', 'caixa-christmas-squishy-bun-com-6-renas', 'Caixa Christmas Squishy Bun com 6 Renas', 'Caixa de Natal com 6 pãozinhos squish de rena com glitter, cada um na sua cápsula. Sai a R$ 39,83 cada: R$ 55 a menos do que comprar 6 avulsos.', (select id from public.categories where slug = 'squish-e-pelucias'), 239, 294, 20, 700, '6+', array['squish', 'natal', 'kit', 'lembrancinha', 'opcao:dumpling-natal']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/caixa-christmas-squishy-bun-com-6-renas.webp']::text[], 'active', true, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
@@ -685,6 +685,6 @@ on conflict (code) do nothing;
 insert into public.settings (key, value, is_public) values
   ('store', '{"name":"Lojão do Davi","tagline":"Brinquedos, games, esporte, squish e muito mais!","whatsapp":"","instagram":"","email":"","responsible":"","cnpj":""}', true),
   ('goal', '{"enabled":true,"title":"Rumo ao PS5","target":4500,"current":0,"message":"Cada compra ajuda o Davi a chegar no sonho dele!"}', true),
-  ('shipping', '{"free_above":199,"handling_days":2,"origin_state":"PE"}', true),
-  ('announcement', '{"enabled":true,"text":"🎁 Kits prontos para presentear · Frete grátis acima de R$ 199"}', true)
+  ('shipping', '{"free_above":300,"handling_days":2,"origin_state":"PE","origin_cep":"54440620","origin_lat":-8.1981657,"origin_lng":-34.918418,"local_tiers":[[5,4.9],[10,9.9],[20,12.9],[30,14.9]]}', true),
+  ('announcement', '{"enabled":true,"text":"🎁 Kits prontos para presentear · Frete grátis acima de R$ 300"}', true)
 on conflict (key) do nothing;

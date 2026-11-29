@@ -105,7 +105,7 @@ export function CartView() {
             <label htmlFor="cep" className="label">Calcular frete</label>
             <input id="cep" inputMode="numeric" className="input" placeholder="00000-000" value={cep} onChange={(e) => setCep(formatCep(e.target.value))} maxLength={9} />
             {shipErr && <p className="mt-1 text-sm font-bold text-red-600">{shipErr}</p>}
-            {options && <ul className="mt-2 space-y-1 text-sm">{options.map((o) => <li key={o.id} className="flex justify-between"><span>{o.name} · até {o.days} dias úteis</span><b>{o.price ? brl(o.price) : "Grátis"}</b></li>)}</ul>}
+            {options && <ul className="mt-2 space-y-1 text-sm">{options.map((o) => <li key={o.id} className="flex justify-between"><span>{o.name} · até {o.days} dias úteis{o.note ? ` · ${o.note}` : ""}</span><b>{o.price ? brl(o.price) : "Grátis"}</b></li>)}</ul>}
           </div>
           <div>
             {coupon ? (

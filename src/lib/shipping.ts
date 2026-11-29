@@ -2,16 +2,48 @@
 // esta tabela continua como plano B se a API não responder.
 
 export type ShippingOption = {
-  id: "pac" | "sedex";
+  id: "local" | "pac" | "sedex";
   name: string;
   price: number;
   days: number;
   note?: string;
 };
 
-export type ShippingSettings = { free_above: number; handling_days: number; origin_state: string };
+export type ShippingSettings = {
+  free_above: number;
+  handling_days: number;
+  origin_state: string;
+  origin_cep?: string;
+  origin_lat?: number;
+  origin_lng?: number;
+  /** entrega local por raio: [até km, preço] em ordem crescente */
+  local_tiers?: [number, number][];
+};
 
-export const DEFAULT_SHIPPING: ShippingSettings = { free_above: 199, handling_days: 2, origin_state: "PE" };
+// Origem: Av. Bernardo Vieira de Melo, Candeias, Jaboatão dos Guararapes (CEP 54440-620)
+export const DEFAULT_SHIPPING: ShippingSettings = {
+  free_above: 300,
+  handling_days: 2,
+  origin_state: "PE",
+  origin_cep: "54440620",
+  origin_lat: -8.1981657,
+  origin_lng: -34.918418,
+  local_tiers: [[5, 4.9], [10, 9.9], [20, 12.9], [30, 14.9]],
+};
+
+/** Distância em linha reta (km) entre dois pontos. */
+export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/** Preço da entrega local para a distância, ou null se estiver fora do raio. */
+export function localPrice(km: number, tiers = DEFAULT_SHIPPING.local_tiers!): number | null {
+  const hit = [...tiers].sort((a, b) => a[0] - b[0]).find(([max]) => km <= max);
+  return hit ? hit[1] : null;
+}
 
 const CEP_RANGES: [number, number, string][] = [
   [1000, 19999, "SP"], [20000, 28999, "RJ"], [29000, 29999, "ES"], [30000, 39999, "MG"],

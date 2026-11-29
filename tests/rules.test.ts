@@ -5,10 +5,11 @@ import crypto from "node:crypto";
 vi.mock("server-only", () => ({}));
 
 import { computeTotals, checkCoupon, subtotalOf, weightOf, effectivePrice, type Coupon } from "@/lib/pricing";
-import { quoteShipping, stateFromCep } from "@/lib/shipping";
+import { quoteShipping, stateFromCep, distanceKm, localPrice, DEFAULT_SHIPPING } from "@/lib/shipping";
 import { isValidCpf, installments, discountPct } from "@/lib/format";
 import { verifyWebhookSignature } from "@/lib/mercadopago";
 import catalog from "@/data/catalog.json";
+import { BUY_ALIASES, buyPath } from "@/lib/buy-links";
 
 const coupon = (over: Partial<Coupon> = {}): Coupon => ({
   code: "BEMVINDO10", type: "percent", value: 10, min_subtotal: 0, max_uses: null, used_count: 0,
@@ -47,6 +48,21 @@ describe("catálogo", () => {
   it("toda categoria usada existe", () => {
     const cats = new Set(catalog.categories.map((c) => c.slug));
     expect(catalog.products.every((p) => cats.has(p.category))).toBe(true);
+  });
+});
+
+describe("links de pagamento imediato", () => {
+  it("todo apelido aponta para um produto do catálogo", () => {
+    const slugs = new Set(catalog.products.map((p) => p.slug));
+    for (const s of Object.values(BUY_ALIASES)) expect(slugs.has(s), s).toBe(true);
+  });
+  it("usa o apelido curto quando existe", () => {
+    expect(buyPath("caixa-christmas-squishy-bun-com-6-renas")).toBe("/comprar/renas");
+    expect(buyPath("mini-gol-dobravel-com-bola")).toBe("/comprar/mini-gol-dobravel-com-bola");
+  });
+  it("dumpling de Natal: avulso R$ 49 e caixa com 6 por R$ 239, ligados como opções", () => {
+    const g = catalog.products.filter((p) => p.tags.includes("opcao:dumpling-natal"));
+    expect(g.map((p) => p.price).sort((a, b) => a - b)).toEqual([49, 239]);
   });
 });
 
@@ -99,9 +115,23 @@ describe("frete", () => {
     expect(local.options[1].days).toBeLessThan(local.options[0].days);
   });
   it("PAC grátis acima do valor configurado", () => {
-    const q = quoteShipping("01310100", 800, 199)!;
+    const q = quoteShipping("01310100", 800, 300)!;
+    expect(quoteShipping("01310100", 800, 299.9)!.options[0].price).toBeGreaterThan(0);
     expect(q.options[0].price).toBe(0);
     expect(q.options[1].price).toBeGreaterThan(0);
+  });
+  it("entrega local por raio a partir de Candeias (CEP 54440-620)", () => {
+    const loja = { lat: DEFAULT_SHIPPING.origin_lat!, lng: DEFAULT_SHIPPING.origin_lng! };
+    const marcoZero = { lat: -8.0631, lng: -34.8711 }; // Recife Antigo, ~16 km
+    const km = distanceKm(loja, marcoZero);
+    expect(km).toBeGreaterThan(14); expect(km).toBeLessThan(18);
+    expect(localPrice(km)).toBe(12.9);
+    expect(localPrice(3)).toBe(4.9);
+    expect(localPrice(5)).toBe(4.9);
+    expect(localPrice(5.1)).toBe(9.9);
+    expect(localPrice(25)).toBe(14.9);
+    expect(localPrice(30.5)).toBeNull();
+    expect(DEFAULT_SHIPPING.free_above).toBe(300);
   });
   it("cobra peso extra", () => {
     expect(quoteShipping("01310100", 3500, 0)!.options[0].price).toBeGreaterThan(quoteShipping("01310100", 900, 0)!.options[0].price);

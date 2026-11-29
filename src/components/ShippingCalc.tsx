@@ -26,7 +26,7 @@ export function ShippingCalc({ weight, subtotal }: { weight: number; subtotal: n
       {res && (
         <ul className="mt-3 space-y-1 text-sm">
           {res.options.map((o) => (
-            <li key={o.id} className="flex justify-between"><span><b>{o.name}</b> · até {o.days} dias úteis</span><b>{o.price === 0 ? "Grátis" : brl(o.price)}</b></li>
+            <li key={o.id} className="flex justify-between"><span><b>{o.name}</b> · até {o.days} dias úteis{o.note ? ` · ${o.note}` : ""}</span><b>{o.price === 0 ? "Grátis" : brl(o.price)}</b></li>
           ))}
         </ul>
       )}

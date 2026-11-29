@@ -9,6 +9,8 @@ import { ShippingCalc } from "@/components/ShippingCalc";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ProductGrid } from "@/components/ProductCard";
 import { env } from "@/lib/env";
+import { ProductOptions } from "@/components/ProductOptions";
+import { PromoBanner } from "@/components/PromoBanner";
 
 export const revalidate = 60;
 type Props = { params: Promise<{ slug: string }> };
@@ -22,9 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductPage({ params }: Props) {
   const product = await getProduct((await params).slug);
   if (!product) notFound();
-  const [cats, related] = await Promise.all([
+  const group = product.tags.find((t) => t.startsWith("opcao:"));
+  const [cats, related, options] = await Promise.all([
     getCategories(),
     getProducts({ category: product.category_slug, limit: 6 }),
+    group ? getProducts({ tag: group }) : Promise.resolve([]),
   ]);
   const cat = cats.find((c) => c.slug === product.category_slug);
   const isIllustration = product.images[0]?.startsWith("/produtos/");
@@ -76,6 +80,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
           <Price price={product.price} compareAt={product.compare_at_price} size="lg" />
           {product.promo_ends_at && <p className="-mt-3 text-sm font-bold text-green-700">Promoção válida até {new Date(product.promo_ends_at).toLocaleDateString("pt-BR", { timeZone: "America/Recife" })}</p>}
+          <ProductOptions current={product} options={options} />
           <AddToCartPanel product={product} />
           <div className="flex gap-2"><FavoriteButton productId={product.id} /></div>
           <ShippingCalc weight={product.weight_g + 150} subtotal={product.price} />
@@ -86,6 +91,8 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </div>
       </div>
+
+      <PromoBanner kind={product.tags.includes("opcao:dumpling-natal") ? "gel" : "renas"} className="mt-12" />
 
       {related.filter((r) => r.id !== product.id).length > 0 && (
         <section className="mt-14">

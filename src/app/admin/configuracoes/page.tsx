@@ -69,10 +69,25 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
       <form action={saveSetting} className="card grid gap-4 p-5 sm:grid-cols-3">
         <input type="hidden" name="key" value="shipping" />
         <h2 className="font-display text-xl font-extrabold text-navy sm:col-span-3">Frete</h2>
-        <Field name="free_above" label="Frete grátis (PAC) a partir de R$" def={ship.free_above} inputMode="decimal" />
+        <Field name="free_above" label="Frete grátis (entrega local e PAC) a partir de R$" def={ship.free_above} inputMode="decimal" />
         <Field name="handling_days" label="Dias para separar e postar" def={ship.handling_days} type="number" min={0} />
         <Field name="origin_state" label="Estado de onde sai (UF)" def={ship.origin_state} maxLength={2} />
-        <p className="text-xs text-ink/60 sm:col-span-3">A tabela de frete é uma estimativa por região. Quando conectarmos o Melhor Envio, o valor passa a ser o real dos Correios e transportadoras.</p>
+        <Field name="origin_cep" label="CEP de onde sai" def={ship.origin_cep ?? ""} inputMode="numeric" maxLength={9} />
+        <div className="sm:col-span-3">
+          <p className="label">Entrega local por raio (distância em linha reta a partir do CEP de origem)</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {Array.from({ length: 6 }, (_, i) => {
+              const t = (ship.local_tiers ?? [])[i];
+              return (
+                <div key={i} className="flex items-center gap-2 text-sm">
+                  <span>até</span><input name={`km_${i + 1}`} defaultValue={t?.[0] ?? ""} inputMode="decimal" className="input w-20 py-1.5" aria-label={`Faixa ${i + 1}: km`} />
+                  <span>km por R$</span><input name={`price_${i + 1}`} defaultValue={t ? t[1].toFixed(2).replace(".", ",") : ""} inputMode="decimal" className="input w-24 py-1.5" aria-label={`Faixa ${i + 1}: preço`} />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <p className="text-xs text-ink/60 sm:col-span-3">Fora do raio, o frete é dos Correios (PAC e SEDEX). Com o Melhor Envio conectado (MELHORENVIO_TOKEN na Vercel) o valor é o real; sem ele, usamos uma tabela de referência.</p>
         <div className="sm:col-span-3"><button className="btn-sun">Salvar frete</button></div>
       </form>
 

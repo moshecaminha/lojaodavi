@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { buyPath } from "@/lib/buy-links";
 
 // Banner da campanha de Natal (aparece até 25/12; depois a home volta ao banner normal).
 export const NATAL_ATE = new Date("2026-12-25T23:59:59-03:00");
 export const isNatal = (now = new Date()) => now <= NATAL_ATE;
 
 const FOTOS = [
-  { src: "/produtos/caixa-christmas-squishy-bun-com-6-renas.webp", slug: "caixa-christmas-squishy-bun-com-6-renas", preco: "R$ 96,90", nota: "caixa com 6", rot: "-rotate-3", pos: "col-span-2" },
+  { src: "/produtos/caixa-christmas-squishy-bun-com-6-renas.webp", slug: "caixa-christmas-squishy-bun-com-6-renas", preco: "R$ 239,00", nota: "caixa com 6 · ou R$ 49 avulsa", rot: "-rotate-3", pos: "col-span-2" },
   { src: "/produtos/kit-3-mini-squish-bola-de-gel-transparente.webp", slug: "kit-3-mini-squish-bola-de-gel-transparente", preco: "R$ 19,90", nota: "kit com 3", rot: "rotate-2", pos: "" },
   { src: "/produtos/squish-cubo-de-gelo-elastico-com-glitter.webp", slug: "squish-cubo-de-gelo-elastico-com-glitter", preco: "R$ 29,90", nota: "estica e volta", rot: "-rotate-2", pos: "" },
 ];
@@ -46,11 +47,11 @@ export function NatalHero() {
             Squish a partir de R$&nbsp;19,90
           </p>
           <p className="mx-auto mt-3 max-w-md text-lg text-white/90 md:mx-0">
-            Bola de gel, cubo que estica, dumpling de rena e caixa com 6 para dar à turma toda. Frete grátis acima de R$&nbsp;199.
+            Bola de gel, cubo que estica e a rena squish de Natal, avulsa ou na caixa com 6. Frete grátis acima de R$&nbsp;300.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
             <Link href="#squish" className="btn-sun px-6 py-3 text-lg">Ver os squishes</Link>
-            <Link href="/categoria/kits-presentes" className="btn border-2 border-white/50 px-6 py-3 text-lg text-white hover:border-white">Kits para presente</Link>
+            <Link href={buyPath("caixa-christmas-squishy-bun-com-6-renas")} className="btn border-2 border-white/60 px-6 py-3 text-lg text-white hover:border-white">Comprar a caixa de renas</Link>
           </div>
         </div>
 

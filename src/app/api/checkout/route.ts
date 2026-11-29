@@ -4,7 +4,8 @@ import { hasSupabase, serverEnv } from "@/lib/env";
 import { supabaseService } from "@/lib/supabase/admin";
 import { getSessionUser } from "@/lib/auth";
 import { computeTotals, subtotalOf, weightOf, effectivePrice, MAX_QTY_PER_ITEM, type Coupon } from "@/lib/pricing";
-import { quoteShipping, DEFAULT_SHIPPING, type ShippingSettings } from "@/lib/shipping";
+import { DEFAULT_SHIPPING, type ShippingSettings } from "@/lib/shipping";
+import { quoteShippingFull } from "@/lib/shipping-quote";
 import { validateCoupon } from "@/lib/coupons";
 import { createPreference } from "@/lib/mercadopago";
 import { sendEmail, orderEmails } from "@/lib/email";
@@ -29,7 +30,7 @@ const Body = z.object({
     city: z.string().trim().min(2).max(80),
     state: z.string().trim().length(2).toUpperCase(),
   }),
-  shippingId: z.enum(["pac", "sedex"]),
+  shippingId: z.enum(["local", "pac", "sedex"]),
   couponCode: z.string().max(40).optional().nullable(),
   giftMessage: z.string().max(300).optional().nullable(),
   acceptTerms: z.literal(true),
@@ -69,7 +70,7 @@ export async function POST(req: Request) {
   // 2) Frete
   const { data: shipRow } = await sb.from("settings").select("value").eq("key", "shipping").maybeSingle();
   const shipSettings = (shipRow?.value as ShippingSettings) ?? DEFAULT_SHIPPING;
-  const quote = quoteShipping(b.address.cep, weightOf(priced), subtotal, shipSettings);
+  const quote = await quoteShippingFull(b.address.cep, weightOf(priced), subtotal, shipSettings);
   const option = quote?.options.find((o) => o.id === b.shippingId);
   if (!quote || !option) return fail("Não conseguimos calcular o frete para esse CEP.");
   if (quote.state !== b.address.state) return fail(`O CEP informado é de ${quote.state}. Confira o estado do endereço.`);

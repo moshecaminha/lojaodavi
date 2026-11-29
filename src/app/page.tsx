@@ -7,12 +7,13 @@ import { TrustBar } from "@/components/TrustBar";
 import { GoalBar } from "@/components/GoalBar";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { NatalHero, isNatal } from "@/components/NatalHero";
+import { PromoBanner } from "@/components/PromoBanner";
 
 export const revalidate = 60;
 
 const KITS = [
   { slug: "kit-presente-craque-do-lojao", title: "Kit Craque do Lojão", text: "Bola, corda e garrafinha", bg: "bg-[#1E7A3C]", img: "/produtos/kit-presente-craque-do-lojao.webp" },
-  { slug: "kit-presente-squish-box", title: "Squish Box", text: "5 squishies + taba", bg: "bg-[#B5408A]", img: "/produtos/kit-presente-squish-box.webp" },
+  { slug: "kit-presente-squish-box", title: "Squish Box", text: "3 squishies + taba", bg: "bg-[#B5408A]", img: "/produtos/kit-presente-squish-box.webp" },
   { slug: "kit-presente-setup-gamer", title: "Setup Gamer", text: "Suporte, capas e mousepad", bg: "bg-[#2A1F5C]", img: "/produtos/kit-presente-setup-gamer.webp" },
 ];
 
@@ -96,6 +97,8 @@ export default async function Home() {
         </div>
       </section>
 
+      <div className="container-page mt-10"><PromoBanner kind="renas" /></div>
+
       {/* KITS */}
       <section aria-label="Kits presentes" className="container-page mt-8 grid gap-4 md:grid-cols-3">
         {KITS.map((k) => (
@@ -122,6 +125,8 @@ export default async function Home() {
         <ProductGrid products={featured.filter((p) => !p.tags.includes("squish")).slice(0, 10)} />
       </section>
 
+      <div className="container-page mt-12"><PromoBanner kind="frete" /></div>
+
       {/* BRINDES GAMER */}
       <section className="container-page mt-12">
         <div className="mb-4 flex items-end justify-between">
@@ -130,6 +135,8 @@ export default async function Home() {
         </div>
         <ProductGrid products={gamer} />
       </section>
+
+      <div className="container-page mt-12"><PromoBanner kind="gel" /></div>
 
       {/* NEWSLETTER */}
       <section className="container-page mt-12">

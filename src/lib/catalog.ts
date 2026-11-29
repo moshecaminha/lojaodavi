@@ -134,4 +134,4 @@ export type AnnouncementSetting = { enabled: boolean; text: string };
 
 export const DEFAULT_GOAL: GoalSetting = { enabled: true, title: "Rumo ao PS5", target: 4500, current: 0, message: "Cada compra ajuda o Davi a chegar no sonho dele!" };
 export const DEFAULT_STORE: StoreSetting = { name: "Lojão do Davi", tagline: "Brinquedos, games, esporte, squish e muito mais!", whatsapp: "", instagram: "", email: "", responsible: "", cnpj: "" };
-export const DEFAULT_ANNOUNCEMENT: AnnouncementSetting = { enabled: true, text: "🎁 Kits prontos para presentear · Frete grátis acima de R$ 199" };
+export const DEFAULT_ANNOUNCEMENT: AnnouncementSetting = { enabled: true, text: "🎁 Kits prontos para presentear · Frete grátis acima de R$ 300" };

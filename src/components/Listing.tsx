@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getProducts, type ProductQuery } from "@/lib/catalog";
 import { ProductGrid } from "@/components/ProductCard";
+import { PromoBanner } from "@/components/PromoBanner";
 
 type SP = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -77,9 +78,12 @@ export async function Listing({
 
       <p className="my-4 text-sm font-bold text-ink/60" aria-live="polite">{products.length} {products.length === 1 ? "produto" : "produtos"}</p>
       <ProductGrid
-        products={products}
+        products={products.slice(0, 10)}
         empty={<><p className="font-bold text-navy">Nada por aqui com esses filtros.</p><Link href={basePath} className="btn-sun mt-3">Limpar filtros</Link></>}
       />
+      {/* banner da campanha no meio da lista (ou no fim, se a lista for curta) */}
+      {products.length > 0 && <PromoBanner kind={base.category === "squish-e-pelucias" ? "renas" : "gel"} className="my-8" />}
+      {products.length > 10 && <ProductGrid products={products.slice(10)} />}
     </div>
   );
 }
