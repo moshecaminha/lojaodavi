@@ -6,6 +6,7 @@ import { ProductGrid } from "@/components/ProductCard";
 import { TrustBar } from "@/components/TrustBar";
 import { GoalBar } from "@/components/GoalBar";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { NatalHero, isNatal } from "@/components/NatalHero";
 
 export const revalidate = 60;
 
@@ -18,15 +19,15 @@ const KITS = [
 const HERO_ART = [
   "/produtos/bola-de-futebol-society-infantil.webp",
   "/produtos/kit-capa-de-silicone-grips-para-controle.webp",
-  "/produtos/pelucia-squishmallows-original-20-cm.webp",
+  "/produtos/squish-pao-de-forma-gigante-18-cm.webp",
   "/produtos/cubo-magico-3x3-magnetico-speed.webp",
 ];
 
 export default async function Home() {
   const [categories, featured, squish, gamer, goal] = await Promise.all([
     getCategories(),
-    getProducts({ featured: true, limit: 10 }),
-    getProducts({ category: "squish-e-pelucias", tag: "brinde", limit: 10 }),
+    getProducts({ featured: true }),
+    getProducts({ category: "squish-e-pelucias", tag: "squish", sort: "menor-preco" }),
     getProducts({ category: "games-e-acessorios", tag: "brinde", limit: 10 }),
     getPublicSetting<GoalSetting>("goal", DEFAULT_GOAL),
   ]);
@@ -34,7 +35,7 @@ export default async function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-navy text-white">
+      {isNatal() ? <NatalHero /> : <section className="relative overflow-hidden bg-navy text-white">
         <div className="absolute -bottom-24 -left-20 h-64 w-[140%] -rotate-3 bg-sun" aria-hidden />
         <div className="container-page relative grid items-center gap-6 pb-14 pt-8 md:grid-cols-[auto_1fr_1fr] md:pb-20 md:pt-10">
           <Image src="/brand/davi.png" alt="Davi, o dono do Lojão, fazendo joinha" width={220} height={220} priority className="mx-auto h-40 w-40 rounded-full border-[6px] border-sun object-cover md:h-56 md:w-56" />
@@ -56,7 +57,7 @@ export default async function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* CATEGORIAS */}
       <section aria-label="Categorias" className="container-page -mt-8 relative z-10">
@@ -71,6 +72,27 @@ export default async function Home() {
             <CategoryIcon icon="calendario" className="h-10 w-10 sm:h-12 sm:w-12" />
             Datas especiais
           </Link>
+        </div>
+      </section>
+
+      {/* SQUISH: carro-chefe */}
+      <section id="squish" className="mt-10 scroll-mt-6 bg-[#FDE2F1] py-10">
+        <div className="container-page">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="font-display text-3xl font-extrabold leading-tight text-navy md:text-4xl">Squish: a sensação do momento</h2>
+              <p className="mt-1 text-navy/75">Aperta, estica e volta devagar. {squish.length} squishes, do kit de R$ 19,90 à caixa de Natal.</p>
+            </div>
+            <div className="flex flex-wrap gap-2" aria-label="Faixas de preço">
+              {[["Até R$ 30", "ate-30"], ["Até R$ 50", "ate-50"], ["R$ 50 a R$ 100", "50-100"]].map(([l, f]) => (
+                <Link key={f} href={`/categoria/squish-e-pelucias?preco=${f}&ordem=menor-preco`} className="rounded-full border-2 border-navy/15 bg-white px-3 py-1 text-sm font-bold text-navy hover:border-navy/40">{l}</Link>
+              ))}
+            </div>
+          </div>
+          <ProductGrid products={squish.slice(0, 15)} />
+          {squish.length > 15 && (
+            <div className="mt-5 text-center"><Link href="/categoria/squish-e-pelucias?ordem=menor-preco" className="btn-navy px-6 py-3">Ver todos os {squish.length} squishes</Link></div>
+          )}
         </div>
       </section>
 
@@ -97,16 +119,7 @@ export default async function Home() {
           <h2 className="font-display text-3xl font-extrabold text-navy">Destaques da semana</h2>
           <Link href="/busca" className="font-bold text-navy-600 hover:underline">Ver todos</Link>
         </div>
-        <ProductGrid products={featured} />
-      </section>
-
-      {/* SQUISH */}
-      <section className="container-page mt-12">
-        <div className="mb-4 flex items-end justify-between">
-          <h2 className="font-display text-3xl font-extrabold text-navy">O cantinho squish do Davi</h2>
-          <Link href="/categoria/squish-e-pelucias" className="font-bold text-navy-600 hover:underline">Ver todos</Link>
-        </div>
-        <ProductGrid products={squish} />
+        <ProductGrid products={featured.filter((p) => !p.tags.includes("squish")).slice(0, 10)} />
       </section>
 
       {/* BRINDES GAMER */}

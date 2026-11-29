@@ -13,6 +13,7 @@ const SORTS: [NonNullable<ProductQuery["sort"]>, string][] = [
   ["novidades", "Novidades"],
 ];
 const PRICES: [string, string, number | undefined, number | undefined][] = [
+  ["ate-30", "Até R$ 30", undefined, 30],
   ["ate-50", "Até R$ 50", undefined, 50],
   ["50-100", "R$ 50 a R$ 100", 50, 100],
   ["100-150", "R$ 100 a R$ 150", 100, 150],

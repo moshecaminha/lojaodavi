@@ -329,6 +329,19 @@ const ART = {
   piao: () => `<ellipse cx="200" cy="290" rx="160" ry="54" fill="#1F3F8C" ${S}/><ellipse cx="200" cy="282" rx="128" ry="38" fill="#16306E"/>` + [[150, 220, "#FF6B6B"], [255, 225, "#4DC9F6"]].map(([x, y, c]) => `<path d="M${x - 50} ${y - 10} L${x + 50} ${y - 10} L${x + 10} ${y + 44} L${x - 10} ${y + 44} Z" fill="#C9D3EA" ${S}/><ellipse cx="${x}" cy="${y - 14}" rx="54" ry="20" fill="${c}" ${S}/><circle cx="${x}" cy="${y - 16}" r="10" fill="${Y}" ${s4}/><path d="M${x - 70} ${y - 30} Q${x} ${y - 70} ${x + 70} ${y - 30}" fill="none" stroke="${c}" stroke-width="4" opacity=".5"/>`).join("") + sparkle(200, 150, 0.9),
   "luvas-boxe": () => [[140, 210, "#FF6B6B", -12], [262, 214, "#4DC9F6", 12]].map(([x, y, c, r]) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 56} ${y + 10} Q${x - 66} ${y - 76} ${x} ${y - 80} Q${x + 60} ${y - 80} ${x + 56} ${y - 10} Q${x + 52} ${y + 40} ${x} ${y + 44} L${x - 40} ${y + 44} Z" fill="${c}" ${S}/><path d="M${x - 56} ${y - 4} Q${x - 82} ${y - 20} ${x - 70} ${y - 50} Q${x - 52} ${y - 60} ${x - 42} ${y - 30}" fill="${c}" ${S}/><rect x="${x - 44}" y="${y + 40}" width="88" height="46" rx="10" fill="#fff" ${S}/><path d="M${x - 30} ${y - 54} Q${x} ${y - 66} ${x + 30} ${y - 54}" stroke="#fff" stroke-width="6" opacity=".5" fill="none"/></g>`).join(""),
   "kit-sensorial": () => `<circle cx="130" cy="160" r="48" fill="#FF8FB8" opacity=".92" ${S}/><ellipse cx="114" cy="138" rx="14" ry="8" fill="#fff" opacity=".7"/><rect x="186" y="118" width="74" height="70" rx="18" fill="#BDEBFF" ${S}/><ellipse cx="290" cy="160" rx="34" ry="40" fill="#7BD88F" opacity=".92" ${S}/>` + box(70, 210, 260, 120, "#7FD6FF") + bow(200, 215),
+  // ── squishes de entrada e Natal (v5) ──
+  malte: () => `<defs><radialGradient id="mlt" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFE3F0"/><stop offset=".5" stop-color="#FF9CC6"/><stop offset="1" stop-color="#7FC8FF"/></radialGradient></defs>
+    <circle cx="200" cy="215" r="118" fill="url(#mlt)" opacity=".92" ${S}/><circle cx="200" cy="215" r="96" fill="#fff" opacity=".14"/>
+    <ellipse cx="150" cy="160" rx="38" ry="20" fill="#fff" opacity=".8" transform="rotate(-32 150 160)"/><circle cx="252" cy="270" r="10" fill="#fff" opacity=".6"/><circle cx="232" cy="292" r="5" fill="#fff" opacity=".6"/>` + sparkle(330, 110) + sparkle(78, 300, 0.7),
+  mochi5: () => [[110, 160, "#FFB3D1", "cat"], [205, 140, "#BDEBFF", "bear"], [300, 160, "#FFE07A", "chick"], [150, 262, "#C9F2D0", "bear"], [258, 262, "#E3D4FF", "cat"]].map(([x, y, c, k]) =>
+    (k === "cat" ? `<path d="M${x - 36} ${y - 22} L${x - 30} ${y - 54} L${x - 10} ${y - 34} Z M${x + 36} ${y - 22} L${x + 30} ${y - 54} L${x + 10} ${y - 34} Z" fill="${c}" ${s4}/>` : k === "bear" ? `<circle cx="${x - 30}" cy="${y - 34}" r="13" fill="${c}" ${s4}/><circle cx="${x + 30}" cy="${y - 34}" r="13" fill="${c}" ${s4}/>` : `<path d="M${x - 6} ${y - 46} q6 -14 12 0" fill="none" ${s4}/>`) +
+    `<ellipse cx="${x}" cy="${y}" rx="48" ry="42" fill="${c}" ${S}/><ellipse cx="${x - 18}" cy="${y - 20}" rx="12" ry="7" fill="#fff" opacity=".7"/>` + face(x, y + 2, 0.42)).join(""),
+  "dumpling-natal": () => `<defs><radialGradient id="dn" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFD6DE" stop-opacity=".75"/></radialGradient></defs>
+    <path d="M128 112 L112 70 M112 86 L94 76 M120 98 L102 98" stroke="#C98B5B" stroke-width="9" stroke-linecap="round"/><path d="M272 112 L288 70 M288 86 L306 76 M280 98 L298 98" stroke="#C98B5B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M80 250 Q76 120 200 112 Q324 120 320 250 Q316 312 200 314 Q84 312 80 250 Z" fill="url(#dn)" ${S}/>
+    ${Array.from({ length: 90 }, (_, i) => { const a = i * 2.39996, r = 10 + ((i * 53) % 100); const x = 200 + Math.cos(a) * r * 1.12, y = 214 + Math.sin(a) * r * 0.82; if (Math.abs(x - 200) < 58 && Math.abs(y - 228) < 26) return ""; if ((x - 200) ** 2 / 118 ** 2 + (y - 214) ** 2 / 96 ** 2 > 1) return ""; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2.5 + (i % 3) * 1.5}" fill="${["#E5383B", "#FFC20E", "#3FA34D", "#C0C6D8"][i % 4]}" opacity=".9"/>`; }).join("")}
+    <ellipse cx="146" cy="160" rx="30" ry="14" fill="#fff" opacity=".85" transform="rotate(-25 146 160)"/>` + face(200, 222, 0.9) +
+    `<path d="M70 262 Q74 340 200 344 Q326 340 330 262 Z" fill="#E5383B" ${S}/><path d="M92 284 Q200 300 308 284" stroke="#fff" stroke-width="5" opacity=".5" fill="none"/>` + sparkle(330, 100) + sparkle(70, 130, 0.7),
 };
 
 // ── Fotos de estúdio ─────────────────────────────────────────
@@ -361,6 +374,7 @@ const scene = (p, mode) => {
 
 let count = 0;
 for (const p of catalog.products) {
+  if (p.art.startsWith("foto:")) continue; // foto real tratada por scripts/treat-photos.py
   fs.writeFileSync(path.join(outDir, `${p.slug}.svg`), scene(p, "site"));
   fs.writeFileSync(path.join(mlDir, `${p.slug}.svg`), scene(p, "ml"));
   count++;

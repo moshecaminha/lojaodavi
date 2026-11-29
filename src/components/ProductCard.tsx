@@ -11,8 +11,8 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="card group relative flex flex-col overflow-hidden p-3">
       <Link href={`/produto/${product.slug}`} className="relative block aspect-square overflow-hidden rounded-xl bg-navy-100/40">
         <Image src={product.images[0] || "/brand/davi.png"} alt={product.name} fill sizes="(max-width:768px) 50vw, 220px" className="object-contain transition-transform duration-300 group-hover:scale-[1.04]" />
-        {off >= 20 && <span className="chip absolute left-2 top-2 bg-sun text-navy">-{off}%</span>}
-        {product.tags.includes("kit") && <span className="chip absolute right-2 top-2 bg-navy text-white">Kit pronto</span>}
+        {off >= 20 && <span className="chip absolute right-2 top-2 bg-sun text-navy">-{off}%</span>}
+        {product.tags.includes("kit") && <span className={`chip absolute right-2 ${off >= 20 ? "top-9" : "top-2"} bg-navy text-white`}>Kit pronto</span>}
       </Link>
       <Link href={`/produto/${product.slug}`} className="mt-3 line-clamp-2 min-h-[2.6rem] text-[15px] font-bold leading-tight text-ink hover:text-navy-600">
         {product.name}

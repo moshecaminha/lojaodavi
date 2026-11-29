@@ -438,7 +438,7 @@ $$;
 
 -- ─── 0003_seed.sql ───
 -- Gerado por scripts/gen-seed-sql.mjs — não edite à mão.
--- Catálogo inicial do Lojão do Davi: 89 produtos, todos marcados "a validar".
+-- Catálogo inicial do Lojão do Davi: 95 produtos, todos marcados "a validar".
 
 insert into public.categories (slug, name, icon, description, position) values
   ('futebol-e-esportes', 'Futebol e Esportes', 'bola', 'Bolas, treino, tênis e brinquedos para gastar energia.', 0),
@@ -452,7 +452,7 @@ on conflict (slug) do update set name = excluded.name, icon = excluded.icon, des
 
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-001', 'bola-de-futebol-society-infantil', 'Bola de Futebol Society Infantil', 'Bola tamanho infantil para society e quadra, costurada, ótima para treino e brincadeira.', (select id from public.categories where slug = 'futebol-e-esportes'), 69.9, 79.9, 10, 420, '6+', array['futebol']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/bola-de-futebol-society-infantil.webp']::text[], 'active', false, true, '9506.62.00', 0)
+  values ('LD-001', 'bola-de-futebol-society-infantil', 'Bola de Futebol Society Infantil', 'Bola tamanho infantil para society e quadra, costurada, ótima para treino e brincadeira.', (select id from public.categories where slug = 'futebol-e-esportes'), 64.9, 79.9, 10, 420, '6+', array['futebol']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/bola-de-futebol-society-infantil.webp']::text[], 'active', false, true, '9506.62.00', 0)
   on conflict (sku) do nothing
   returning id
 )
@@ -473,7 +473,7 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 32, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-004', 'kit-caneleira-meiao-infantil', 'Kit Caneleira + Meião Infantil', 'Caneleira leve com meião para escolinha e jogos com os amigos.', (select id from public.categories where slug = 'futebol-e-esportes'), 54.9, 59.9, 10, 300, '6+', array['futebol']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/kit-caneleira-meiao-infantil.webp']::text[], 'active', false, true, '9506.99.00', 0)
+  values ('LD-004', 'kit-caneleira-meiao-infantil', 'Kit Caneleira + Meião Infantil', 'Caneleira leve com meião para escolinha e jogos com os amigos.', (select id from public.categories where slug = 'futebol-e-esportes'), 49.9, 59.9, 10, 300, '6+', array['futebol']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/kit-caneleira-meiao-infantil.webp']::text[], 'active', false, true, '9506.99.00', 0)
   on conflict (sku) do nothing
   returning id
 )
@@ -508,7 +508,7 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 70, 'Testar com 2-3 un' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-009', 'quebra-cabeca-3d-de-estadio', 'Quebra-Cabeça 3D de Estádio', 'Monte um estádio de futebol em 3D e decore o quarto com ele.', (select id from public.categories where slug = 'futebol-e-esportes'), 79.9, 89.9, 10, 500, '8+', array['futebol']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/quebra-cabeca-3d-de-estadio.webp']::text[], 'active', false, true, '9503.00.70', 2)
+  values ('LD-009', 'quebra-cabeca-3d-de-estadio', 'Quebra-Cabeça 3D de Estádio', 'Monte um estádio de futebol em 3D e decore o quarto com ele.', (select id from public.categories where slug = 'futebol-e-esportes'), 74.9, 89.9, 10, 500, '8+', array['futebol']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/quebra-cabeca-3d-de-estadio.webp']::text[], 'active', false, true, '9503.00.70', 2)
   on conflict (sku) do nothing
   returning id
 )
@@ -522,7 +522,7 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 45, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-011', 'tubo-com-3-bolas-de-tenis', 'Tubo com 3 Bolas de Tênis', 'Tubo com três bolas para treinar e jogar.', (select id from public.categories where slug = 'futebol-e-esportes'), 44.9, 49.9, 10, 250, '6+', array['tenis']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/tubo-com-3-bolas-de-tenis.webp']::text[], 'active', false, true, '9506.61.00', 2)
+  values ('LD-011', 'tubo-com-3-bolas-de-tenis', 'Tubo com 3 Bolas de Tênis', 'Tubo com três bolas para treinar e jogar.', (select id from public.categories where slug = 'futebol-e-esportes'), 39.9, 49.9, 10, 250, '6+', array['tenis']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/tubo-com-3-bolas-de-tenis.webp']::text[], 'active', false, true, '9506.61.00', 2)
   on conflict (sku) do nothing
   returning id
 )
@@ -550,7 +550,7 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-015', 'bola-pula-pula', 'Bola Pula-Pula', 'A bola clássica para pular com os pés: equilíbrio e muita risada.', (select id from public.categories where slug = 'futebol-e-esportes'), 69.9, 79.9, 10, 800, '6+', array['movimento']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/bola-pula-pula.webp']::text[], 'active', false, true, '9503.00.99', 0)
+  values ('LD-015', 'bola-pula-pula', 'Bola Pula-Pula', 'A bola clássica para pular com os pés: equilíbrio e muita risada.', (select id from public.categories where slug = 'futebol-e-esportes'), 64.9, 79.9, 10, 800, '6+', array['movimento']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/bola-pula-pula.webp']::text[], 'active', false, true, '9503.00.99', 0)
   on conflict (sku) do nothing
   returning id
 )
@@ -592,56 +592,56 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 25, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-021', 'taba-squish-gigante-patinha-15-cm', 'Taba Squish Gigante Patinha 15 cm', 'A patinha gigante e molinha que é sucesso nos vídeos. Aperta e volta devagar.', (select id from public.categories where slug = 'squish-e-pelucias'), 54.9, 59.9, 10, 200, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/taba-squish-gigante-patinha-15-cm.webp']::text[], 'active', true, true, '9503.00.39', 2)
+  values ('LD-021', 'taba-squish-gigante-patinha-15-cm', 'Taba Squish Gigante Patinha 15 cm', 'A patinha gigante e molinha que é sucesso nos vídeos. Aperta e volta devagar.', (select id from public.categories where slug = 'squish-e-pelucias'), 49.9, 59.9, 10, 200, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/taba-squish-gigante-patinha-15-cm.webp']::text[], 'active', true, true, '9503.00.39', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 25, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-022', 'kit-3-squishies-slow-rising', 'Kit 3 Squishies Slow Rising', 'Três squishies que afundam e voltam bem devagar: o famoso apertar satisfatório.', (select id from public.categories where slug = 'squish-e-pelucias'), 79.9, 99.9, 10, 300, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-3-squishies-slow-rising.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  values ('LD-022', 'kit-3-squishies-slow-rising', 'Kit 3 Squishies Slow Rising', 'Três squishies que afundam e voltam bem devagar: o famoso apertar satisfatório.', (select id from public.categories where slug = 'squish-e-pelucias'), 79.9, 99.9, 10, 300, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-3-squishies-slow-rising.webp']::text[], 'active', true, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 35, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-023', 'kit-faca-seu-proprio-squishy', 'Kit Faça Seu Próprio Squishy', 'Kit com moldes e material para criar e decorar seus próprios squishies.', (select id from public.categories where slug = 'squish-e-pelucias'), 144.9, 199.9, 10, 800, '8+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-faca-seu-proprio-squishy.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  values ('LD-023', 'kit-faca-seu-proprio-squishy', 'Kit Faça Seu Próprio Squishy', 'Kit com moldes e material para criar e decorar seus próprios squishies.', (select id from public.categories where slug = 'squish-e-pelucias'), 144.9, 199.9, 10, 800, '8+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-faca-seu-proprio-squishy.webp']::text[], 'active', true, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 70, 'Testar com 2-3 un' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-024', 'pelucia-squish-fofinha-gigante-30-cm', 'Pelúcia Squish Fofinha Gigante 30 cm', 'Pelúcia redondinha e super macia de 30 cm, perfeita para abraçar e decorar a cama.', (select id from public.categories where slug = 'squish-e-pelucias'), 64.9, 89.9, 10, 400, '3+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/pelucia-squish-fofinha-gigante-30-cm.webp']::text[], 'active', false, true, '9503.00.31', 2)
+  values ('LD-024', 'pelucia-squish-fofinha-gigante-30-cm', 'Pelúcia Squish Fofinha Gigante 30 cm', 'Pelúcia redondinha e super macia de 30 cm, perfeita para abraçar e decorar a cama.', (select id from public.categories where slug = 'squish-e-pelucias'), 64.9, 89.9, 10, 400, '3+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/pelucia-squish-fofinha-gigante-30-cm.webp']::text[], 'active', true, true, '9503.00.31', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 28, '2ª leva' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-025', 'pelucia-squish-fofinha-15-cm', 'Pelúcia Squish Fofinha 15 cm', 'Versão mini da pelúcia fofinha, ótima para presente e coleção.', (select id from public.categories where slug = 'squish-e-pelucias'), 39.9, 49.9, 10, 200, '3+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/pelucia-squish-fofinha-15-cm.webp']::text[], 'active', false, true, '9503.00.31', 2)
+  values ('LD-025', 'pelucia-squish-fofinha-15-cm', 'Pelúcia Squish Fofinha 15 cm', 'Versão mini da pelúcia fofinha, ótima para presente e coleção.', (select id from public.categories where slug = 'squish-e-pelucias'), 39.9, 49.9, 10, 200, '3+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/pelucia-squish-fofinha-15-cm.webp']::text[], 'active', true, true, '9503.00.31', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 14, '2ª leva' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-026', 'kit-fidget-10-pecas', 'Kit Fidget 10 Peças', 'Pop it, spinner, bolinha e mais: dez peças antiestresse para levar na mochila.', (select id from public.categories where slug = 'squish-e-pelucias'), 49.9, 59.9, 10, 300, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-fidget-10-pecas.webp']::text[], 'active', false, true, '9503.00.80', 2)
+  values ('LD-026', 'kit-fidget-10-pecas', 'Kit Fidget 10 Peças', 'Pop it, spinner, bolinha e mais: dez peças antiestresse para levar na mochila.', (select id from public.categories where slug = 'squish-e-pelucias'), 49.9, 59.9, 10, 300, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-fidget-10-pecas.webp']::text[], 'active', true, true, '9503.00.80', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 20, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-027', 'kit-fabrica-de-slime', 'Kit Fábrica de Slime', 'Tudo para criar slimes coloridos, com brilho e cheiro. Brinque com supervisão de um adulto.', (select id from public.categories where slug = 'ciencia-e-educacao'), 79.9, 89.9, 10, 700, '8+', array['criativo']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-fabrica-de-slime.webp']::text[], 'active', false, true, '9503.00.99', 0)
+  values ('LD-027', 'kit-fabrica-de-slime', 'Kit Fábrica de Slime', 'Tudo para criar slimes coloridos, com brilho e cheiro. Brinque com supervisão de um adulto.', (select id from public.categories where slug = 'ciencia-e-educacao'), 74.9, 89.9, 10, 700, '8+', array['criativo']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-fabrica-de-slime.webp']::text[], 'active', false, true, '9503.00.99', 0)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 35, '2ª leva' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-028', 'cubo-magico-3x3-magnetico-speed', 'Cubo Mágico 3x3 Magnético Speed', 'Cubo com ímãs internos para girar rápido e bater recordes de tempo.', (select id from public.categories where slug = 'jogos-inteligentes'), 59.9, 69.9, 10, 150, '6+', array['desafio']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/cubo-magico-3x3-magnetico-speed.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  values ('LD-028', 'cubo-magico-3x3-magnetico-speed', 'Cubo Mágico 3x3 Magnético Speed', 'Cubo com ímãs internos para girar rápido e bater recordes de tempo.', (select id from public.categories where slug = 'jogos-inteligentes'), 54.9, 69.9, 10, 150, '6+', array['desafio']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/cubo-magico-3x3-magnetico-speed.webp']::text[], 'active', false, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
@@ -655,7 +655,7 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 45, '2ª leva' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-030', 'kit-de-magica-com-12-truques', 'Kit de Mágica com 12 Truques', 'Doze truques com passo a passo para fazer o show em casa.', (select id from public.categories where slug = 'jogos-inteligentes'), 89.9, 99.9, 10, 500, '8+', array['desafio']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-de-magica-com-12-truques.webp']::text[], 'active', false, true, '9505.90.00', 0)
+  values ('LD-030', 'kit-de-magica-com-12-truques', 'Kit de Mágica com 12 Truques', 'Doze truques com passo a passo para fazer o show em casa.', (select id from public.categories where slug = 'jogos-inteligentes'), 84.9, 99.9, 10, 500, '8+', array['desafio']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-de-magica-com-12-truques.webp']::text[], 'active', false, true, '9505.90.00', 0)
   on conflict (sku) do nothing
   returning id
 )
@@ -704,28 +704,28 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 30, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-037', 'boneco-articulado-lutador-17-cm', 'Boneco Articulado Lutador 17 cm', 'Boneco articulado com acessórios para montar as maiores lutas.', (select id from public.categories where slug = 'luta-livre'), 69.9, 79.9, 10, 300, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/boneco-articulado-lutador-17-cm.webp']::text[], 'active', false, true, '9503.00.22', 2)
+  values ('LD-037', 'boneco-articulado-lutador-17-cm', 'Boneco Articulado Lutador 17 cm', 'Boneco articulado com acessórios para montar as maiores lutas.', (select id from public.categories where slug = 'luta-livre'), 129.9, null, 10, 300, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/boneco-articulado-lutador-17-cm.webp']::text[], 'active', false, true, '9503.00.22', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 30, '2ª leva' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-038', 'boneco-lutador-articulado-com-cinturao', 'Boneco Lutador Articulado com Cinturão', 'Boneco articulado de 17 cm com cinturão de campeão e acessórios.', (select id from public.categories where slug = 'luta-livre'), 69.9, 89.9, 10, 350, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/boneco-lutador-articulado-com-cinturao.webp']::text[], 'active', false, true, '9503.00.22', 2)
+  values ('LD-038', 'boneco-lutador-articulado-com-cinturao', 'Boneco Lutador Articulado com Cinturão', 'Boneco articulado de 17 cm com cinturão de campeão e acessórios.', (select id from public.categories where slug = 'luta-livre'), 139.9, null, 10, 350, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/boneco-lutador-articulado-com-cinturao.webp']::text[], 'active', false, true, '9503.00.22', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 32, 'Testar com 2-3 un' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-039', 'ringue-de-luta-com-2-bonecos', 'Ringue de Luta com 2 Bonecos', 'Ringue com cordas e dois bonecos articulados para começar o campeonato.', (select id from public.categories where slug = 'luta-livre'), 124.9, 159.9, 10, 1300, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/ringue-de-luta-com-2-bonecos.webp']::text[], 'active', false, true, '9503.00.80', 2)
+  values ('LD-039', 'ringue-de-luta-com-2-bonecos', 'Ringue de Luta com 2 Bonecos', 'Ringue com cordas e dois bonecos articulados para começar o campeonato.', (select id from public.categories where slug = 'luta-livre'), 249.9, null, 10, 1300, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/ringue-de-luta-com-2-bonecos.webp']::text[], 'active', false, true, '9503.00.80', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 60, 'Testar com 2-3 un' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-040', 'cinturao-de-campeao-infantil', 'Cinturão de Campeão Infantil', 'Cinturão de campeão com design exclusivo do Lojão, ajustável.', (select id from public.categories where slug = 'luta-livre'), 89.9, 109.9, 10, 600, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/cinturao-de-campeao-infantil.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  values ('LD-040', 'cinturao-de-campeao-infantil', 'Cinturão de Campeão Infantil', 'Cinturão de campeão com design exclusivo do Lojão, ajustável.', (select id from public.categories where slug = 'luta-livre'), 179.9, null, 10, 600, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/cinturao-de-campeao-infantil.webp']::text[], 'active', false, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
@@ -795,56 +795,56 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 20, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-050', 'kit-4-squish-bichinhos-slow-rising', 'Kit 4 Squish Bichinhos Slow Rising', 'Urso, gatinho, coelho e pinguim fofinhos que voltam bem devagar depois de apertar.', (select id from public.categories where slug = 'squish-e-pelucias'), 69.9, 89.9, 15, 300, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-4-squish-bichinhos-slow-rising.webp']::text[], 'active', false, true, '9503.00.39', 2)
+  values ('LD-050', 'kit-4-squish-bichinhos-slow-rising', 'Kit 4 Squish Bichinhos Slow Rising', 'Urso, gatinho, coelho e pinguim fofinhos que voltam bem devagar depois de apertar.', (select id from public.categories where slug = 'squish-e-pelucias'), 69.9, 89.9, 15, 300, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-4-squish-bichinhos-slow-rising.webp']::text[], 'active', true, true, '9503.00.39', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 30, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-051', 'kit-2-taba-squish-gatinho-10-cm', 'Kit 2 Taba Squish Gatinho 10 cm', 'Dois gatinhos de gel macio para apertar, esticar e levar na mochila.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 200, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-2-taba-squish-gatinho-10-cm.webp']::text[], 'active', false, true, '9503.00.39', 2)
+  values ('LD-051', 'kit-2-taba-squish-gatinho-10-cm', 'Kit 2 Taba Squish Gatinho 10 cm', 'Dois gatinhos de gel macio para apertar, esticar e levar na mochila.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 200, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-2-taba-squish-gatinho-10-cm.webp']::text[], 'active', true, true, '9503.00.39', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-052', 'kit-3-bolinhas-anti-stress-uva', 'Kit 3 Bolinhas Anti-stress Uva', 'Bolinhas de malha com bolinhas de gel por dentro: aperta e elas saltam para fora como uvas.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 49.9, 15, 250, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-3-bolinhas-anti-stress-uva.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  values ('LD-052', 'kit-3-bolinhas-anti-stress-uva', 'Kit 3 Bolinhas Anti-stress Uva', 'Bolinhas de malha com bolinhas de gel por dentro: aperta e elas saltam para fora como uvas.', (select id from public.categories where slug = 'squish-e-pelucias'), 39.9, 49.9, 15, 250, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-3-bolinhas-anti-stress-uva.webp']::text[], 'active', true, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-053', 'squish-hamburguer-gigante', 'Squish Hambúrguer Gigante', 'Hambúrguer gigante com todas as camadas, super macio e com cheirinho doce.', (select id from public.categories where slug = 'squish-e-pelucias'), 49.9, 69.9, 15, 250, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-hamburguer-gigante.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  values ('LD-053', 'squish-hamburguer-gigante', 'Squish Hambúrguer Gigante', 'Hambúrguer gigante com todas as camadas, super macio e com cheirinho doce.', (select id from public.categories where slug = 'squish-e-pelucias'), 49.9, 69.9, 15, 250, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-hamburguer-gigante.webp']::text[], 'active', true, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 20, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-054', 'kit-6-chaveiros-squish-mini', 'Kit 6 Chaveiros Squish Mini', 'Seis mini squishies com argola de chaveiro para enfeitar a mochila e dar de lembrancinha.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 150, '6+', array['squish', 'brinde', 'chaveiro']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-6-chaveiros-squish-mini.webp']::text[], 'active', false, true, '9503.00.80', 2)
+  values ('LD-054', 'kit-6-chaveiros-squish-mini', 'Kit 6 Chaveiros Squish Mini', 'Seis mini squishies com argola de chaveiro para enfeitar a mochila e dar de lembrancinha.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 150, '6+', array['squish', 'brinde', 'chaveiro']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-6-chaveiros-squish-mini.webp']::text[], 'active', true, true, '9503.00.80', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-055', 'squish-abacate-fofo-15-cm', 'Squish Abacate Fofo 15 cm', 'Abacate sorridente que afunda e volta devagar. Fofura garantida.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 200, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-abacate-fofo-15-cm.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  values ('LD-055', 'squish-abacate-fofo-15-cm', 'Squish Abacate Fofo 15 cm', 'Abacate sorridente que afunda e volta devagar. Fofura garantida.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 200, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-abacate-fofo-15-cm.webp']::text[], 'active', true, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-056', 'squish-donut-gigante', 'Squish Donut Gigante', 'Donut com cobertura e granulado, macio e com cheirinho de doce.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 200, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-donut-gigante.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  values ('LD-056', 'squish-donut-gigante', 'Squish Donut Gigante', 'Donut com cobertura e granulado, macio e com cheirinho de doce.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 200, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-donut-gigante.webp']::text[], 'active', true, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-057', 'caixa-surpresa-squish-10-itens', 'Caixa Surpresa Squish 10 Itens', 'Dez squishies e fidgets sortidos numa caixa surpresa. Ninguém sabe o que vem, e é isso que é legal.', (select id from public.categories where slug = 'squish-e-pelucias'), 84.9, 119.9, 15, 600, '6+', array['squish', 'kit']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/caixa-surpresa-squish-10-itens.webp']::text[], 'active', false, true, '9503.00.80', 2)
+  values ('LD-057', 'caixa-surpresa-squish-10-itens', 'Caixa Surpresa Squish 10 Itens', 'Dez squishies e fidgets sortidos numa caixa surpresa. Ninguém sabe o que vem, e é isso que é legal.', (select id from public.categories where slug = 'squish-e-pelucias'), 84.9, 119.9, 15, 600, '6+', array['squish', 'kit']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/caixa-surpresa-squish-10-itens.webp']::text[], 'active', true, true, '9503.00.80', 2)
   on conflict (sku) do nothing
   returning id
 )
@@ -942,28 +942,28 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 16, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-071', 'kit-4-squish-cubos-de-gelo', 'Kit 4 Squish Cubos de Gelo', 'Cubinhos transparentes e geladinhos ao toque, com carinha fofa. Ótimos para aliviar o estresse.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 250, '6+', array['squish', 'brinde', 'sensorial']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-4-squish-cubos-de-gelo.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  values ('LD-071', 'kit-4-squish-cubos-de-gelo', 'Kit 4 Squish Cubos de Gelo', 'Cubinhos transparentes e geladinhos ao toque, com carinha fofa. Ótimos para aliviar o estresse.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 250, '6+', array['squish', 'brinde', 'sensorial']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-4-squish-cubos-de-gelo.webp']::text[], 'active', true, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-072', 'kit-3-squish-ursinhos-de-goma', 'Kit 3 Squish Ursinhos de Goma', 'Ursinhos coloridos e translúcidos que parecem bala de goma, macios de apertar.', (select id from public.categories where slug = 'squish-e-pelucias'), 39.9, 54.9, 15, 200, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-3-squish-ursinhos-de-goma.webp']::text[], 'active', false, true, '9503.00.39', 2)
+  values ('LD-072', 'kit-3-squish-ursinhos-de-goma', 'Kit 3 Squish Ursinhos de Goma', 'Ursinhos coloridos e translúcidos que parecem bala de goma, macios de apertar.', (select id from public.categories where slug = 'squish-e-pelucias'), 39.9, 54.9, 15, 200, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-3-squish-ursinhos-de-goma.webp']::text[], 'active', true, true, '9503.00.39', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 16, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-073', 'kit-8-squishies-transparentes-sensoriais', 'Kit 8 Squishies Transparentes Sensoriais', 'Oito formatos transparentes com bolinhas e glitter por dentro. Kit perfeito para dividir com os amigos.', (select id from public.categories where slug = 'squish-e-pelucias'), 54.9, 79.9, 15, 350, '6+', array['squish', 'sensorial']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-8-squishies-transparentes-sensoriais.webp']::text[], 'active', false, true, '9503.00.80', 2)
+  values ('LD-073', 'kit-8-squishies-transparentes-sensoriais', 'Kit 8 Squishies Transparentes Sensoriais', 'Oito formatos transparentes com bolinhas e glitter por dentro. Kit perfeito para dividir com os amigos.', (select id from public.categories where slug = 'squish-e-pelucias'), 54.9, 79.9, 15, 350, '6+', array['squish', 'sensorial']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-8-squishies-transparentes-sensoriais.webp']::text[], 'active', true, true, '9503.00.80', 2)
   on conflict (sku) do nothing
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 24, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-074', 'squish-cupcake-gigante', 'Squish Cupcake Gigante', 'Cupcake gigante com cobertura e cereja, cheirinho de doce e volta devagar.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 220, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-cupcake-gigante.webp']::text[], 'active', false, true, '9503.00.99', 2)
+  values ('LD-074', 'squish-cupcake-gigante', 'Squish Cupcake Gigante', 'Cupcake gigante com cobertura e cereja, cheirinho de doce e volta devagar.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 15, 220, '6+', array['squish', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-cupcake-gigante.webp']::text[], 'active', true, true, '9503.00.99', 2)
   on conflict (sku) do nothing
   returning id
 )
@@ -1061,7 +1061,7 @@ with ins as (
 insert into public.product_private (product_id, cost, priority) select id, 40, 'Começar já' from ins;
 with ins as (
   insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
-  values ('LD-088', 'kit-2-luvas-de-boxe-infantil', 'Kit 2 Luvas de Boxe Infantil', 'Par de luvas acolchoadas de espuma para brincar e gastar energia com segurança.', (select id from public.categories where slug = 'luta-livre'), 69.9, 89.9, 15, 500, '5+', array['luta', 'movimento']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-2-luvas-de-boxe-infantil.webp']::text[], 'active', false, true, '9506.91.00', 2)
+  values ('LD-088', 'kit-2-luvas-de-boxe-infantil', 'Kit 2 Luvas de Boxe Infantil', 'Par de luvas acolchoadas de espuma para brincar e gastar energia com segurança.', (select id from public.categories where slug = 'luta-livre'), 139.9, null, 15, 500, '5+', array['luta', 'movimento']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-2-luvas-de-boxe-infantil.webp']::text[], 'active', false, true, '9506.91.00', 2)
   on conflict (sku) do nothing
   returning id
 )
@@ -1073,6 +1073,48 @@ with ins as (
   returning id
 )
 insert into public.product_private (product_id, cost, priority) select id, 45, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-090', 'kit-3-mini-squish-bola-de-gel-transparente', 'Kit 3 Mini Squish Bola de Gel Transparente', 'Três bolinhas de gel transparente, geladinhas e molinhas: aperta, estica e elas voltam devagar ao formato. A sensação do recreio.', (select id from public.categories where slug = 'squish-e-pelucias'), 19.9, 29.9, 20, 150, '6+', array['squish', 'brinde', 'sensorial', 'natal']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-3-mini-squish-bola-de-gel-transparente.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 5, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-091', 'kit-5-squish-mochi-bichinhos', 'Kit 5 Squish Mochi Bichinhos', 'Cinco mochis macios de apertar, com bichinhos e cores sortidas. Ótimo para lembrancinha e para dividir com os amigos.', (select id from public.categories where slug = 'squish-e-pelucias'), 29.9, 39.9, 20, 120, '6+', array['squish', 'brinde', 'lembrancinha']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-5-squish-mochi-bichinhos.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 4, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-092', 'squish-bola-de-malte-rosa-e-azul-6-cm', 'Squish Bola de Malte Rosa e Azul 6 cm', 'Bola transparente de 6 cm que imita bala de açúcar de malte, em rosa e azul. Maleável, volta devagar e alivia o estresse.', (select id from public.categories where slug = 'squish-e-pelucias'), 25.9, 39.9, 20, 120, '6+', array['squish', 'brinde', 'sensorial']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-bola-de-malte-rosa-e-azul-6-cm.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 7, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-093', 'squish-dumpling-de-natal-rena', 'Squish Dumpling de Natal Rena', 'Pãozinho squish de Natal com orelhinhas de rena e glitter por dentro. Presente perfeito para a meia do Papai Noel.', (select id from public.categories where slug = 'squish-e-pelucias'), 39.9, 54.9, 20, 150, '6+', array['squish', 'natal', 'brinde']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-dumpling-de-natal-rena.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 10, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-094', 'caixa-christmas-squishy-bun-com-6-renas', 'Caixa Christmas Squishy Bun com 6 Renas', 'Caixa de Natal com 6 pãozinhos squish de rena com glitter, cada um na sua cápsula. Rende presente para a turma toda: sai a R$ 16,15 cada.', (select id from public.categories where slug = 'squish-e-pelucias'), 96.9, 129.9, 20, 700, '6+', array['squish', 'natal', 'kit', 'lembrancinha']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/caixa-christmas-squishy-bun-com-6-renas.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 35, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review, ncm, origin)
+  values ('LD-095', 'squish-cubo-de-gelo-elastico-com-glitter', 'Squish Cubo de Gelo Elástico com Glitter', 'Cubo transparente com glitter por dentro que estica, amassa e volta ao formato. Geladinho ao toque e super satisfatório.', (select id from public.categories where slug = 'squish-e-pelucias'), 29.9, 44.9, 20, 150, '6+', array['squish', 'brinde', 'sensorial']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/squish-cubo-de-gelo-elastico-com-glitter.webp']::text[], 'active', true, true, '9503.00.99', 2)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 8, 'Começar já' from ins;
 
 insert into public.coupons (code, description, type, value, min_subtotal, first_order_only) values
   ('BEMVINDO10', '10% na primeira compra (newsletter)', 'percent', 10, 0, true),
