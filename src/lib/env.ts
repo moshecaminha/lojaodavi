@@ -15,7 +15,9 @@ export function serverEnv() {
     mpAccessToken: process.env.MERCADOPAGO_ACCESS_TOKEN || "",
     mpWebhookSecret: process.env.MERCADOPAGO_WEBHOOK_SECRET || "",
     resendKey: process.env.RESEND_API_KEY || "",
-    emailFrom: process.env.EMAIL_FROM || "Lojão do Davi <onboarding@resend.dev>",
+    emailFrom: process.env.EMAIL_FROM || "Lojão do Davi <pedidos@lojaododavi.com.br>",
+    // quem recebe cópia de cada pedido (separe vários e-mails por vírgula)
+    orderNotify: (process.env.ORDER_NOTIFY_EMAILS || "moshe@aura3.com.br").split(",").map((s) => s.trim()).filter(Boolean),
   };
 }
 

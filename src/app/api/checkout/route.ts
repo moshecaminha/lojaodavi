@@ -8,7 +8,7 @@ import { DEFAULT_SHIPPING, type ShippingSettings } from "@/lib/shipping";
 import { quoteShippingFull, LOCAL_NOTE } from "@/lib/shipping-quote";
 import { validateCoupon } from "@/lib/coupons";
 import { createPreference } from "@/lib/mercadopago";
-import { sendEmail, orderEmails } from "@/lib/email";
+import { sendEmail, orderEmails, adminOrderEmail } from "@/lib/email";
 import { isValidCpf, onlyDigits } from "@/lib/format";
 import { rateLimit, clientIp } from "@/lib/ratelimit";
 
@@ -129,6 +129,12 @@ export async function POST(req: Request) {
   }
 
   await sendEmail(orderEmails.created({ ...order, customer_name: b.customer.name, email: b.customer.email, total: totals.total, items }));
+  // cópia para quem cuida da loja
+  await sendEmail(adminOrderEmail("novo", {
+    id: order.id, number: order.number, customer_name: b.customer.name, email: b.customer.email, phone: b.customer.phone, total: totals.total,
+    shipping_method: option.name, shipping_cost: totals.shipping, discount: totals.discount, coupon_code: coupon?.code ?? null,
+    address: b.address, items, gift_message: b.giftMessage || null,
+  }));
 
   const orderUrl = `/pedido/${order.id}?t=${order.access_token}`;
 

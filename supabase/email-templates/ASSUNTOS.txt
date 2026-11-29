@@ -1,0 +1,5 @@
+- confirmar-cadastro.html → assunto: "Confirme seu cadastro no Lojão do Davi"
+- link-magico.html → assunto: "Seu link para entrar no Lojão do Davi"
+- nova-senha.html → assunto: "Crie uma nova senha no Lojão do Davi"
+- trocar-email.html → assunto: "Confirme seu novo e-mail no Lojão do Davi"
+- convite.html → assunto: "Você foi convidado para o Lojão do Davi"
