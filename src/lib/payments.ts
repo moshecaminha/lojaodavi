@@ -1,0 +1,36 @@
+import "server-only";
+import { supabaseService } from "@/lib/supabase/admin";
+import { getPayment } from "@/lib/mercadopago";
+import { sendEmail, orderEmails } from "@/lib/email";
+
+/** Consulta o pagamento no Mercado Pago (fonte da verdade) e atualiza o pedido. Idempotente. */
+export async function syncPayment(paymentId: string) {
+  const pay = await getPayment(paymentId);
+  const orderId = pay.external_reference;
+  if (!orderId) return { ok: false, reason: "sem external_reference" };
+  const sb = supabaseService();
+  const { data: order } = await sb.from("orders").select("id, number, access_token, customer_name, email, total, status").eq("id", orderId).maybeSingle();
+  if (!order) return { ok: false, reason: "pedido não encontrado" };
+
+  const status = pay.status; // approved | pending | in_process | rejected | cancelled | refunded | charged_back
+  if (status === "approved") {
+    // confere o valor pago com o total do pedido
+    if (Math.abs(Number(pay.transaction_amount) - Number(order.total)) > 0.01) {
+      await sb.from("order_events").insert({ order_id: order.id, status: order.status, message: `Atenção: valor pago (${pay.transaction_amount}) diferente do total do pedido.`, visible_to_customer: false });
+      return { ok: false, reason: "valor divergente" };
+    }
+    const wasPending = order.status === "pending_payment";
+    const { error } = await sb.rpc("mark_order_paid", { p_order: order.id, p_payment_id: String(pay.id), p_method: pay.payment_type_id ?? null });
+    if (error) throw new Error(error.message);
+    if (wasPending) await sendEmail(orderEmails.paid(order));
+    return { ok: true, status };
+  }
+  if (status === "refunded" || status === "charged_back") {
+    await sb.from("orders").update({ status: "refunded", payment_status: status }).eq("id", order.id);
+    return { ok: true, status };
+  }
+  if (order.status === "pending_payment") {
+    await sb.from("orders").update({ payment_status: status, mp_payment_id: String(pay.id), payment_method: pay.payment_type_id ?? null }).eq("id", order.id);
+  }
+  return { ok: true, status };
+}

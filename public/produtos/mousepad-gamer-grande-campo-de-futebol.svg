@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Mousepad Gamer Grande Campo de Futebol (ilustração)">
+  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#E6E1FA"/><stop offset="1" stop-color="#B4A6F0"/></radialGradient></defs>
+  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
+  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
+  <g transform="rotate(-8 200 210)"><rect x="50" y="120" width="300" height="180" rx="16" fill="#4CB765" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><line x1="200" y1="125" x2="200" y2="295" stroke="#FFFFFF" stroke-width="4"/><circle cx="200" cy="210" r="34" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+    <rect x="50" y="170" width="40" height="80" fill="none" stroke="#FFFFFF" stroke-width="4"/><rect x="310" y="170" width="40" height="80" fill="none" stroke="#FFFFFF" stroke-width="4"/></g><path d="M250 130 Q250 90 280 90 Q310 90 310 130 L310 180 Q310 210 280 210 Q250 210 250 180 Z" fill="#FFFFFF" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><line x1="280" y1="92" x2="280" y2="130" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
+  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
+</svg>

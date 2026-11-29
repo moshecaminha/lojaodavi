@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0e2354;
+  --sun: #ffc20e;
+  --sky: #eef2fa;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink font-sans antialiased; }
+h1, h2, h3 { font-family: "Baloo 2", Fredoka, system-ui, sans-serif; letter-spacing: -0.01em; }
+
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 md:px-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-sun { @apply btn bg-sun text-navy hover:bg-sun-600; }
+  .btn-navy { @apply btn bg-navy text-white hover:bg-navy-700; }
+  .btn-ghost { @apply btn border-2 border-navy/15 text-navy hover:border-navy/40; }
+  .input { @apply w-full rounded-xl border-2 border-navy/15 bg-white px-3.5 py-2.5 text-ink placeholder:text-ink/40 focus:border-navy focus:outline-none; }
+  .label { @apply mb-1 block text-sm font-bold text-navy; }
+  .card { @apply rounded-2xl bg-white shadow-card; }
+  .chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@keyframes pop-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animate-pop { animation: pop-in 0.25s ease-out; }
+@keyframes fill-bar { from { width: 0; } }
+.animate-fill { animation: fill-bar 1.2s cubic-bezier(.2,.8,.2,1); }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Corda de Pular com Contador Digital (ilustração)">
+  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#DFF5E3"/><stop offset="1" stop-color="#9BDBA8"/></radialGradient></defs>
+  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
+  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
+  <path d="M110 120 Q60 330 200 320 Q340 330 290 120" fill="none" stroke="#FF6B6B" stroke-width="10" stroke-linecap="round"/>
+    <rect x="80" y="60" width="44" height="90" rx="18" fill="#FFC20E" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="276" y="60" width="44" height="90" rx="18" fill="#FFC20E" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="284" y="80" width="28" height="22" rx="4" fill="#0E2354"/><text x="298" y="97" font-family="Arial" font-size="14" font-weight="700" fill="#7BD88F" text-anchor="middle">99</text>
+  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
+  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
+</svg>

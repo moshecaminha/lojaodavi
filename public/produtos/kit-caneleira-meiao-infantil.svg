@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kit Caneleira + Meião Infantil (ilustração)">
+  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#DFF5E3"/><stop offset="1" stop-color="#9BDBA8"/></radialGradient></defs>
+  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
+  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
+  <path d="M120 80 Q170 70 200 90 L200 300 Q160 330 120 300 Z" fill="#FFC20E" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M140 120 L180 120 M140 160 L180 160" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M220 90 L300 90 L300 260 Q300 320 250 320 L210 320 Q190 320 200 300 L230 280 Z" fill="#FFFFFF" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M220 120 L300 120 M220 150 L300 150" stroke="#0E2354" stroke-width="8"/>
+  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
+  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
+</svg>

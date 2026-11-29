@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Pelúcia Squishmallows Original 20 cm (ilustração)">
+  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#FDE2F1"/><stop offset="1" stop-color="#F7A8D3"/></radialGradient></defs>
+  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
+  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
+  <path d="M95 150 Q90 90 140 100 L160 120 Q200 105 240 120 L260 100 Q310 90 305 150 Q330 210 300 270 Q260 320 200 320 Q140 320 100 270 Q70 210 95 150 Z" fill="#FFD7A8" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="200" cy="265" rx="70" ry="40" fill="#FFF0DC"/>
+  <circle cx="178" cy="210" r="7" fill="#0E2354"/>
+  <circle cx="222" cy="210" r="7" fill="#0E2354"/>
+  <circle cx="180" cy="208" r="2.2" fill="#FFFFFF"/>
+  <circle cx="224" cy="208" r="2.2" fill="#FFFFFF"/>
+  <ellipse cx="162" cy="224" rx="9" ry="5" fill="#FF8FB8" opacity=".7"/>
+  <ellipse cx="238" cy="224" rx="9" ry="5" fill="#FF8FB8" opacity=".7"/>
+  <path d="M191 222 Q200 232 209 222" fill="none" stroke="#0E2354" stroke-width="4" stroke-linecap="round"/>
+  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
+  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Taba Squish Gigante Patinha 15 cm (ilustração)">
+  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#FDE2F1"/><stop offset="1" stop-color="#F7A8D3"/></radialGradient></defs>
+  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
+  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
+  <ellipse cx="200" cy="230" rx="120" ry="100" fill="#FFE3EE" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="200" cy="250" rx="55" ry="45" fill="#FF9EC2" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="130" cy="160" rx="22" ry="26" fill="#FF9EC2" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="175" cy="140" rx="22" ry="26" fill="#FF9EC2" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="225" cy="140" rx="22" ry="26" fill="#FF9EC2" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="270" cy="160" rx="22" ry="26" fill="#FF9EC2" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
+  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
+</svg>

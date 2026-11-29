@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Mini Cesta de Basquete de Porta + Bola (ilustração)">
+  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#DFF5E3"/><stop offset="1" stop-color="#9BDBA8"/></radialGradient></defs>
+  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
+  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
+  <rect x="90" y="60" width="220" height="150" rx="10" fill="#FFFFFF" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="160" y="110" width="80" height="60" fill="none" stroke="#FF6B6B" stroke-width="6"/>
+    <ellipse cx="200" cy="200" rx="56" ry="12" fill="none" stroke="#FF8C2B" stroke-width="8"/><path d="M148 204 L165 270 M200 212 L200 275 M252 204 L235 270 M165 270 L235 270" stroke="#0E2354" stroke-width="3"/>
+    <circle cx="275" cy="300" r="50" fill="#FF8C2B" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M225 300 L325 300 M275 250 L275 350 M240 265 Q275 300 240 335 M310 265 Q275 300 310 335" fill="none" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
+  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Bola de Futebol Society Infantil (ilustração)">
+  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#DFF5E3"/><stop offset="1" stop-color="#9BDBA8"/></radialGradient></defs>
+  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
+  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
+  
+  <circle cx="200" cy="195" r="110" fill="#FFFFFF" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="200.0,159.8 233.5,184.1 220.7,223.5 179.3,223.5 166.5,184.1" fill="#0E2354"/>
+  <line x1="200" y1="159.8" x2="200" y2="109.2" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <polygon points="200.0,77.3 217.8,90.2 211.0,111.1 189.0,111.1 182.2,90.2" fill="#0E2354"/><line x1="233.4771893735894" y1="184.12260179800185" x2="281.60064909812417" y2="168.48634188262952" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <polygon points="311.9,158.6 305.1,179.5 283.2,179.5 276.4,158.6 294.2,145.7" fill="#0E2354"/><line x1="220.69004088069505" y1="223.47739820199814" x2="250.4319746466942" y2="264.41365811737046" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <polygon points="269.2,290.2 247.2,290.2 240.4,269.3 258.2,256.4 276.0,269.3" fill="#0E2354"/><line x1="179.30995911930495" y1="223.47739820199814" x2="149.5680253533058" y2="264.41365811737046" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <polygon points="130.8,290.2 124.0,269.3 141.8,256.4 159.6,269.3 152.8,290.2" fill="#0E2354"/><line x1="166.5228106264106" y1="184.12260179800185" x2="118.39935090187582" y2="168.4863418826295" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <polygon points="88.1,158.6 105.8,145.7 123.6,158.6 116.8,179.5 94.9,179.5" fill="#0E2354"/><path transform="translate(320 90) scale(1)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#FFC20E" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path transform="translate(85 300) scale(0.7)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#FFC20E" stroke="#0E2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
+  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
+</svg>

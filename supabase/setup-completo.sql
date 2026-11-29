@@ -1,0 +1,769 @@
+-- ═══ Lojão do Davi — instalação completa (cole tudo no SQL Editor do Supabase e clique em Run) ═══
+
+-- ═══════════════════════════════════════════════════════════════
+-- Lojão do Davi — schema principal
+-- Regras de segurança: RLS ligado em todas as tabelas.
+--  • Catálogo: leitura pública só de produtos ativos.
+--  • Custos/fornecedor: tabela separada, só admin.
+--  • Pedidos: criados pelo servidor (service role); cliente lê os seus.
+-- ═══════════════════════════════════════════════════════════════
+
+-- gen_random_uuid() já vem no Postgres 13+
+
+-- ── Perfis ──────────────────────────────────────────────────────
+create table public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  full_name text,
+  phone text,
+  cpf text,
+  birth_date date,
+  role text not null default 'customer' check (role in ('customer', 'admin')),
+  marketing_opt_in boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (select 1 from public.profiles where id = auth.uid() and role = 'admin');
+$$;
+
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.profiles (id, full_name, phone, marketing_opt_in)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data->>'full_name', ''),
+    new.raw_user_meta_data->>'phone',
+    coalesce((new.raw_user_meta_data->>'marketing_opt_in')::boolean, false)
+  );
+  return new;
+end;
+$$;
+
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- impede que um cliente se promova a admin
+create or replace function public.protect_profile_role()
+returns trigger
+language plpgsql
+security invoker  -- precisa enxergar o papel de quem chamou (current_user)
+set search_path = public
+as $$
+begin
+  -- só bloqueia pedidos vindos da API (anon/authenticated); SQL Editor e servidor podem
+  if new.role is distinct from old.role and current_user in ('anon', 'authenticated') and not public.is_admin() then
+    raise exception 'Somente administradores podem alterar papéis';
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
+create trigger profiles_protect_role
+  before update on public.profiles
+  for each row execute function public.protect_profile_role();
+
+-- ── Catálogo ────────────────────────────────────────────────────
+create table public.categories (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique,
+  name text not null,
+  icon text,
+  description text,
+  position int not null default 0,
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table public.products (
+  id uuid primary key default gen_random_uuid(),
+  sku text not null unique,
+  slug text not null unique,
+  name text not null,
+  description text not null default '',
+  category_id uuid references public.categories(id) on delete set null,
+  price numeric(10, 2) not null check (price >= 0),
+  compare_at_price numeric(10, 2) check (compare_at_price is null or compare_at_price >= 0),
+  stock int not null default 0 check (stock >= 0),
+  weight_g int not null default 500 check (weight_g > 0),
+  age_range text,
+  tags text[] not null default '{}',
+  legal_note text,
+  images text[] not null default '{}',
+  status text not null default 'draft' check (status in ('draft', 'active', 'archived')),
+  featured boolean not null default false,
+  needs_review boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index products_category_idx on public.products(category_id);
+create index products_status_idx on public.products(status);
+create index products_search_idx on public.products
+  using gin (to_tsvector('portuguese', name || ' ' || coalesce(description, '')));
+
+-- Dados internos (custo, fornecedor) — nunca públicos
+create table public.product_private (
+  product_id uuid primary key references public.products(id) on delete cascade,
+  cost numeric(10, 2),
+  supplier text,
+  priority text,
+  notes text
+);
+
+-- ── Clientes ────────────────────────────────────────────────────
+create table public.addresses (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  label text not null default 'Casa',
+  recipient text not null,
+  cep text not null,
+  street text not null,
+  number text not null,
+  complement text,
+  district text not null,
+  city text not null,
+  state char(2) not null,
+  phone text,
+  is_default boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index addresses_user_idx on public.addresses(user_id);
+
+create table public.favorites (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  product_id uuid not null references public.products(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (user_id, product_id)
+);
+
+-- ── Cupons ──────────────────────────────────────────────────────
+create table public.coupons (
+  id uuid primary key default gen_random_uuid(),
+  code text not null unique check (code = upper(code)),
+  description text,
+  type text not null check (type in ('percent', 'fixed', 'free_shipping')),
+  value numeric(10, 2) not null default 0 check (value >= 0),
+  min_subtotal numeric(10, 2) not null default 0,
+  max_uses int,
+  used_count int not null default 0,
+  first_order_only boolean not null default false,
+  starts_at timestamptz,
+  ends_at timestamptz,
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+-- ── Pedidos ─────────────────────────────────────────────────────
+create table public.orders (
+  id uuid primary key default gen_random_uuid(),
+  number bigint generated always as identity (start with 1001) unique,
+  user_id uuid references auth.users(id) on delete set null,
+  access_token uuid not null default gen_random_uuid(),
+  email text not null,
+  customer_name text not null,
+  phone text,
+  cpf text,
+  shipping_address jsonb not null,
+  shipping_method text not null,
+  shipping_days int,
+  items_subtotal numeric(10, 2) not null,
+  discount numeric(10, 2) not null default 0,
+  shipping_cost numeric(10, 2) not null default 0,
+  total numeric(10, 2) not null,
+  coupon_code text,
+  gift_message text,
+  status text not null default 'pending_payment'
+    check (status in ('pending_payment', 'paid', 'preparing', 'shipped', 'delivered', 'canceled', 'refunded')),
+  payment_status text,
+  payment_method text,
+  mp_preference_id text,
+  mp_payment_id text,
+  tracking_code text,
+  tracking_url text,
+  stock_applied boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index orders_user_idx on public.orders(user_id);
+create index orders_status_idx on public.orders(status);
+create index orders_created_idx on public.orders(created_at desc);
+
+create table public.order_items (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.orders(id) on delete cascade,
+  product_id uuid references public.products(id) on delete set null,
+  sku text not null,
+  name text not null,
+  image text,
+  unit_price numeric(10, 2) not null,
+  quantity int not null check (quantity > 0)
+);
+create index order_items_order_idx on public.order_items(order_id);
+
+create table public.order_events (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.orders(id) on delete cascade,
+  status text not null,
+  message text not null,
+  visible_to_customer boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create index order_events_order_idx on public.order_events(order_id, created_at);
+
+-- ── Marketing ───────────────────────────────────────────────────
+create table public.newsletter_subscribers (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique,
+  name text,
+  source text,
+  coupon_code text,
+  unsubscribe_token uuid not null default gen_random_uuid(),
+  unsubscribed_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create table public.settings (
+  key text primary key,
+  value jsonb not null,
+  is_public boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+
+-- ── updated_at automático ──────────────────────────────────────
+create or replace function public.touch_updated_at()
+returns trigger language plpgsql as $$
+begin new.updated_at := now(); return new; end; $$;
+
+create trigger products_touch before update on public.products for each row execute function public.touch_updated_at();
+create trigger orders_touch before update on public.orders for each row execute function public.touch_updated_at();
+
+-- ── Linha do tempo automática ao mudar status ──────────────────
+create or replace function public.log_order_status()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  msg text;
+begin
+  if tg_op = 'INSERT' then
+    insert into public.order_events (order_id, status, message)
+    values (new.id, new.status, 'Pedido recebido. Aguardando pagamento.');
+    return new;
+  end if;
+  if new.status is distinct from old.status then
+    msg := case new.status
+      when 'paid' then 'Pagamento aprovado! O Davi já está separando seu pedido.'
+      when 'preparing' then 'Pedido em separação e embalagem.'
+      when 'shipped' then 'Pedido enviado' || coalesce(' — código de rastreio ' || new.tracking_code, '') || '.'
+      when 'delivered' then 'Pedido entregue. Aproveite!'
+      when 'canceled' then 'Pedido cancelado.'
+      when 'refunded' then 'Pagamento estornado.'
+      else 'Status atualizado.'
+    end;
+    insert into public.order_events (order_id, status, message) values (new.id, new.status, msg);
+  end if;
+  return new;
+end;
+$$;
+
+create trigger orders_log_insert after insert on public.orders for each row execute function public.log_order_status();
+create trigger orders_log_update after update on public.orders for each row execute function public.log_order_status();
+
+-- ── Pagamento aprovado: baixa estoque e conta uso de cupom (idempotente) ──
+create or replace function public.mark_order_paid(p_order uuid, p_payment_id text, p_method text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  o public.orders;
+begin
+  select * into o from public.orders where id = p_order for update;
+  if not found then raise exception 'Pedido não encontrado'; end if;
+
+  update public.orders
+     set payment_status = 'approved',
+         mp_payment_id = p_payment_id,
+         payment_method = coalesce(p_method, payment_method),
+         status = case when status = 'pending_payment' then 'paid' else status end
+   where id = p_order;
+
+  if not o.stock_applied then
+    update public.products p
+       set stock = greatest(p.stock - i.quantity, 0)
+      from public.order_items i
+     where i.order_id = p_order and i.product_id = p.id;
+
+    if o.coupon_code is not null then
+      update public.coupons set used_count = used_count + 1 where code = o.coupon_code;
+    end if;
+
+    update public.orders set stock_applied = true where id = p_order;
+  end if;
+end;
+$$;
+revoke all on function public.mark_order_paid(uuid, text, text) from public, anon, authenticated;
+
+-- Cliente já comprou antes? (para cupom de primeira compra)
+create or replace function public.has_previous_paid_order(p_email text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.orders
+     where lower(email) = lower(p_email)
+       and status in ('paid', 'preparing', 'shipped', 'delivered')
+  );
+$$;
+revoke all on function public.has_previous_paid_order(text) from public, anon, authenticated;
+
+-- ═══════════════════════════════════════════════════════════════
+-- RLS
+-- ═══════════════════════════════════════════════════════════════
+alter table public.profiles enable row level security;
+alter table public.categories enable row level security;
+alter table public.products enable row level security;
+alter table public.product_private enable row level security;
+alter table public.addresses enable row level security;
+alter table public.favorites enable row level security;
+alter table public.coupons enable row level security;
+alter table public.orders enable row level security;
+alter table public.order_items enable row level security;
+alter table public.order_events enable row level security;
+alter table public.newsletter_subscribers enable row level security;
+alter table public.settings enable row level security;
+
+-- perfis
+create policy "perfil: dono lê" on public.profiles for select using (id = auth.uid() or public.is_admin());
+create policy "perfil: dono edita" on public.profiles for update using (id = auth.uid() or public.is_admin()) with check (id = auth.uid() or public.is_admin());
+
+-- catálogo
+create policy "categorias: leitura pública" on public.categories for select using (active or public.is_admin());
+create policy "categorias: admin escreve" on public.categories for all using (public.is_admin()) with check (public.is_admin());
+create policy "produtos: leitura pública dos ativos" on public.products for select using (status = 'active' or public.is_admin());
+create policy "produtos: admin escreve" on public.products for all using (public.is_admin()) with check (public.is_admin());
+create policy "produtos privados: só admin" on public.product_private for all using (public.is_admin()) with check (public.is_admin());
+
+-- endereços e favoritos
+create policy "endereços: dono" on public.addresses for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "endereços: admin lê" on public.addresses for select using (public.is_admin());
+create policy "favoritos: dono" on public.favorites for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- cupons: só admin (validação é feita no servidor)
+create policy "cupons: admin" on public.coupons for all using (public.is_admin()) with check (public.is_admin());
+
+-- pedidos: cliente lê os seus; admin lê e atualiza; criação só pelo servidor
+create policy "pedidos: dono lê" on public.orders for select using (user_id = auth.uid() or public.is_admin());
+create policy "pedidos: admin atualiza" on public.orders for update using (public.is_admin()) with check (public.is_admin());
+create policy "itens: dono lê" on public.order_items for select using (
+  exists (select 1 from public.orders o where o.id = order_id and (o.user_id = auth.uid() or public.is_admin()))
+);
+create policy "eventos: dono lê" on public.order_events for select using (
+  exists (select 1 from public.orders o where o.id = order_id and ((o.user_id = auth.uid() and visible_to_customer) or public.is_admin()))
+);
+create policy "eventos: admin cria" on public.order_events for insert with check (public.is_admin());
+
+-- newsletter: só admin lê (inscrição é feita pelo servidor)
+create policy "newsletter: admin" on public.newsletter_subscribers for all using (public.is_admin()) with check (public.is_admin());
+
+-- configurações
+create policy "config: leitura pública" on public.settings for select using (is_public or public.is_admin());
+create policy "config: admin escreve" on public.settings for all using (public.is_admin()) with check (public.is_admin());
+
+-- ═══════════════════════════════════════════════════════════════
+-- Storage: fotos dos produtos
+-- ═══════════════════════════════════════════════════════════════
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('products', 'products', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;
+
+create policy "fotos: admin envia" on storage.objects for insert to authenticated
+  with check (bucket_id = 'products' and public.is_admin());
+create policy "fotos: admin altera" on storage.objects for update to authenticated
+  using (bucket_id = 'products' and public.is_admin());
+create policy "fotos: admin apaga" on storage.objects for delete to authenticated
+  using (bucket_id = 'products' and public.is_admin());
+
+-- Gerado por scripts/gen-seed-sql.mjs — não edite à mão.
+-- Catálogo inicial do Lojão do Davi: 48 produtos, todos marcados "a validar".
+
+insert into public.categories (slug, name, icon, description, position) values
+  ('futebol-e-esportes', 'Futebol e Esportes', 'bola', 'Bolas, treino, tênis e brinquedos para gastar energia.', 0),
+  ('games-e-acessorios', 'Games e Acessórios', 'controle', 'Para o setup gamer ficar completo.', 1),
+  ('luta-livre', 'Luta Livre', 'cinturao', 'Bonecos, ringues e cinturões para os fãs de luta.', 2),
+  ('squish-e-pelucias', 'Squish e Pelúcias', 'squish', 'Squishies, fidgets e pelúcias fofinhas.', 3),
+  ('jogos-inteligentes', 'Jogos Inteligentes', 'cubo', 'Cubos, desafios e jogos para a família.', 4),
+  ('ciencia-e-educacao', 'Ciência e Educação', 'ciencia', 'Ciência, criatividade e educação financeira.', 5),
+  ('kits-presentes', 'Kits Presentes', 'presente', 'Presentes prontos, embalados e escolhidos pelo Davi.', 6)
+on conflict (slug) do update set name = excluded.name, icon = excluded.icon, description = excluded.description, position = excluded.position;
+
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-001', 'bola-de-futebol-society-infantil', 'Bola de Futebol Society Infantil', 'Bola tamanho infantil para society e quadra, costurada, ótima para treino e brincadeira.', (select id from public.categories where slug = 'futebol-e-esportes'), 59.9, 79.9, 10, 420, '6+', array['futebol']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/bola-de-futebol-society-infantil.svg']::text[], 'active', true, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 35, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-002', 'mini-gol-dobravel-com-bola', 'Mini Gol Dobrável com Bola', 'Trave dobrável com rede e bola: monta em segundos no quintal, na garagem ou na sala.', (select id from public.categories where slug = 'futebol-e-esportes'), 99.9, 139.9, 10, 1800, '5+', array['futebol']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/mini-gol-dobravel-com-bola.svg']::text[], 'active', true, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 55, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-003', 'kit-treino-de-agilidade-escada-cones-bastoes', 'Kit Treino de Agilidade (Escada + Cones + Bastões)', 'Escada de agilidade, cones e bastões para treinar velocidade e coordenação como os craques.', (select id from public.categories where slug = 'futebol-e-esportes'), 69.9, 99.9, 10, 900, '7+', array['futebol']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/kit-treino-de-agilidade-escada-cones-bastoes.svg']::text[], 'active', true, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 32, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-004', 'kit-caneleira-meiao-infantil', 'Kit Caneleira + Meião Infantil', 'Caneleira leve com meião para escolinha e jogos com os amigos.', (select id from public.categories where slug = 'futebol-e-esportes'), 44.9, 59.9, 10, 300, '6+', array['futebol']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/kit-caneleira-meiao-infantil.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 22, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-005', 'luva-de-goleiro-infantil', 'Luva de Goleiro Infantil', 'Luva com palma acolchoada e fecho de velcro para goleiros que não deixam passar nada.', (select id from public.categories where slug = 'futebol-e-esportes'), 54.9, 79.9, 10, 250, '6+', array['futebol']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/luva-de-goleiro-infantil.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 28, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-006', 'kit-futebol-de-dedo-campo-mini-chuteiras', 'Kit Futebol de Dedo (Campo + Mini Chuteiras)', 'Campinho com golzinhos e mini chuteiras para os dedos: futebol em cima da mesa.', (select id from public.categories where slug = 'futebol-e-esportes'), 39.9, 59.9, 10, 200, '6+', array['futebol']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-futebol-de-dedo-campo-mini-chuteiras.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 20, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-007', 'jogo-de-futebol-de-botao-2-times-campo', 'Jogo de Futebol de Botão (2 Times + Campo)', 'O clássico que atravessa gerações: dois times, bolinha e campo para disputar com o pai.', (select id from public.categories where slug = 'futebol-e-esportes'), 69.9, 99.9, 10, 700, '6+', array['futebol']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/jogo-de-futebol-de-botao-2-times-campo.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 35, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-008', 'mini-pebolim-de-mesa', 'Mini Pebolim de Mesa', 'Pebolim compacto de mesa com placar: diversão garantida para duas pessoas.', (select id from public.categories where slug = 'futebol-e-esportes'), 139.9, 189.9, 10, 3500, '6+', array['futebol']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/mini-pebolim-de-mesa.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 70, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-009', 'quebra-cabeca-3d-de-estadio', 'Quebra-Cabeça 3D de Estádio', 'Monte um estádio de futebol em 3D e decore o quarto com ele.', (select id from public.categories where slug = 'futebol-e-esportes'), 69.9, 89.9, 10, 500, '8+', array['futebol']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/quebra-cabeca-3d-de-estadio.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 35, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-010', 'kit-2-raquetes-de-tenis-infantil-bola-raqueteira', 'Kit 2 Raquetes de Tênis Infantil + Bola + Raqueteira', 'Duas raquetes leves, bola e raqueteira para começar no tênis com quem você ama.', (select id from public.categories where slug = 'futebol-e-esportes'), 89.9, 129.9, 10, 900, '6+', array['tenis']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/kit-2-raquetes-de-tenis-infantil-bola-raqueteira.svg']::text[], 'active', true, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 45, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-011', 'tubo-com-3-bolas-de-tenis', 'Tubo com 3 Bolas de Tênis', 'Tubo com três bolas para treinar e jogar.', (select id from public.categories where slug = 'futebol-e-esportes'), 39.9, 49.9, 10, 250, '6+', array['tenis']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/tubo-com-3-bolas-de-tenis.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 18, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-012', 'kit-beach-tennis-infantil-2-raquetes-bola', 'Kit Beach Tennis Infantil (2 Raquetes + Bola)', 'Kit com duas raquetes e bola para o esporte que é a febre das praias.', (select id from public.categories where slug = 'futebol-e-esportes'), 119.9, 169.9, 10, 900, '7+', array['tenis']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/kit-beach-tennis-infantil-2-raquetes-bola.svg']::text[], 'active', true, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 60, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-013', 'raquete-de-tenis-infantil-23', 'Raquete de Tênis Infantil 23"', 'Raquete 23 polegadas de alumínio, leve e encordoada, para quem já está treinando.', (select id from public.categories where slug = 'futebol-e-esportes'), 149.9, 199.9, 10, 400, '8+', array['tenis']::text[], 'Artigo esportivo. Acompanha nota fiscal.', array['/produtos/raquete-de-tenis-infantil-23.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 75, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-014', 'corda-de-pular-com-contador-digital', 'Corda de Pular com Contador Digital', 'Corda com contador de pulos no cabo: aceite o desafio de bater o próprio recorde.', (select id from public.categories where slug = 'futebol-e-esportes'), 39.9, 59.9, 10, 250, '6+', array['movimento']::text[], 'Acompanha nota fiscal.', array['/produtos/corda-de-pular-com-contador-digital.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 18, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-015', 'bola-pula-pula', 'Bola Pula-Pula', 'A bola clássica para pular com os pés: equilíbrio e muita risada.', (select id from public.categories where slug = 'futebol-e-esportes'), 59.9, 79.9, 10, 800, '6+', array['movimento']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/bola-pula-pula.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 30, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-016', 'lancador-de-foguete-de-ar', 'Lançador de Foguete de Ar', 'Pisou, voou! Foguetes de espuma lançados com o pé, sem pilha.', (select id from public.categories where slug = 'futebol-e-esportes'), 59.9, 89.9, 10, 600, '6+', array['movimento']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/lancador-de-foguete-de-ar.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 30, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-017', 'mini-cesta-de-basquete-de-porta-bola', 'Mini Cesta de Basquete de Porta + Bola', 'Tabela com aro para porta e bola macia: basquete em qualquer quarto.', (select id from public.categories where slug = 'futebol-e-esportes'), 89.9, 129.9, 10, 1200, '6+', array['movimento']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/mini-cesta-de-basquete-de-porta-bola.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 45, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-018', 'patinete-2-rodas-dobravel-infantil', 'Patinete 2 Rodas Dobrável Infantil', 'Patinete dobrável com guidão regulável e freio traseiro. Use sempre com capacete.', (select id from public.categories where slug = 'futebol-e-esportes'), 189.9, 249.9, 10, 3200, '8+', array['movimento']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/patinete-2-rodas-dobravel-infantil.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 95, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-019', 'garrafinha-esportiva-infantil-500-ml', 'Garrafinha Esportiva Infantil 500 ml', 'Garrafinha com bico e alça para escola, escolinha e passeio.', (select id from public.categories where slug = 'futebol-e-esportes'), 44.9, 64.9, 10, 200, '4+', array['movimento']::text[], 'Acompanha nota fiscal.', array['/produtos/garrafinha-esportiva-infantil-500-ml.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 22, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-020', 'kit-30-squishies-mochi-sortidos', 'Kit 30 Squishies Mochi Sortidos', 'Trinta bichinhos macios de apertar em cores sortidas: para colecionar e dividir com os amigos.', (select id from public.categories where slug = 'squish-e-pelucias'), 49.9, 74.9, 10, 400, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-30-squishies-mochi-sortidos.svg']::text[], 'active', true, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 25, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-021', 'taba-squish-gigante-patinha-15-cm', 'Taba Squish Gigante Patinha 15 cm', 'A patinha gigante e molinha que é sucesso nos vídeos. Aperta e volta devagar.', (select id from public.categories where slug = 'squish-e-pelucias'), 49.9, 59.9, 10, 200, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/taba-squish-gigante-patinha-15-cm.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 25, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-022', 'kit-3-squishies-slow-rising', 'Kit 3 Squishies Slow Rising', 'Três squishies que afundam e voltam bem devagar: o famoso apertar satisfatório.', (select id from public.categories where slug = 'squish-e-pelucias'), 69.9, 99.9, 10, 300, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-3-squishies-slow-rising.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 35, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-023', 'kit-faca-seu-proprio-squishy', 'Kit Faça Seu Próprio Squishy', 'Kit com moldes e material para criar e decorar seus próprios squishies.', (select id from public.categories where slug = 'squish-e-pelucias'), 139.9, 199.9, 10, 800, '8+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-faca-seu-proprio-squishy.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 70, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-024', 'pelucia-squishmallows-original-20-cm', 'Pelúcia Squishmallows Original 20 cm', 'Pelúcia original e licenciada, super macia, de 20 cm. Personagem sortido conforme estoque.', (select id from public.categories where slug = 'squish-e-pelucias'), 119.9, 129.9, 10, 300, '3+', array['squish', 'licenciado']::text[], 'Produto original licenciado, comprado de distribuidor oficial, com selo do INMETRO.', array['/produtos/pelucia-squishmallows-original-20-cm.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 80, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-025', 'pelucia-squishmallows-original-12-cm', 'Pelúcia Squishmallows Original 12 cm', 'Pelúcia original e licenciada de 12 cm: a porta de entrada da coleção.', (select id from public.categories where slug = 'squish-e-pelucias'), 64.9, 74.9, 10, 150, '3+', array['squish', 'licenciado']::text[], 'Produto original licenciado, comprado de distribuidor oficial, com selo do INMETRO.', array['/produtos/pelucia-squishmallows-original-12-cm.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 40, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-026', 'kit-fidget-10-pecas', 'Kit Fidget 10 Peças', 'Pop it, spinner, bolinha e mais: dez peças antiestresse para levar na mochila.', (select id from public.categories where slug = 'squish-e-pelucias'), 44.9, 59.9, 10, 300, '6+', array['squish']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-fidget-10-pecas.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 20, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-027', 'kit-fabrica-de-slime', 'Kit Fábrica de Slime', 'Tudo para criar slimes coloridos, com brilho e cheiro. Brinque com supervisão de um adulto.', (select id from public.categories where slug = 'ciencia-e-educacao'), 69.9, 89.9, 10, 700, '8+', array['criativo']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-fabrica-de-slime.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 35, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-028', 'cubo-magico-3x3-magnetico-speed', 'Cubo Mágico 3x3 Magnético Speed', 'Cubo com ímãs internos para girar rápido e bater recordes de tempo.', (select id from public.categories where slug = 'jogos-inteligentes'), 49.9, 69.9, 10, 150, '6+', array['desafio']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/cubo-magico-3x3-magnetico-speed.svg']::text[], 'active', true, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 25, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-029', 'kit-4-cubos-magicos-2x2-3x3-4x4-piramide', 'Kit 4 Cubos Mágicos (2x2, 3x3, 4x4, Pirâmide)', 'Quatro desafios em um presente: do mais fácil ao mais difícil.', (select id from public.categories where slug = 'jogos-inteligentes'), 89.9, 119.9, 10, 500, '6+', array['desafio']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-4-cubos-magicos-2x2-3x3-4x4-piramide.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 45, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-030', 'kit-de-magica-com-12-truques', 'Kit de Mágica com 12 Truques', 'Doze truques com passo a passo para fazer o show em casa.', (select id from public.categories where slug = 'jogos-inteligentes'), 79.9, 99.9, 10, 500, '8+', array['desafio']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-de-magica-com-12-truques.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 45, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-031', 'laboratorio-de-ciencias-infantil', 'Laboratório de Ciências Infantil', 'Experiências seguras para descobrir a ciência brincando. Use com supervisão de um adulto.', (select id from public.categories where slug = 'ciencia-e-educacao'), 119.9, 134.9, 10, 900, '8+', array['educativo']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/laboratorio-de-ciencias-infantil.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 75, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-032', 'jogo-de-cartas-uno-edicao-especial', 'Jogo de Cartas UNO Edição Especial', 'O jogo de cartas mais querido das famílias, em edição especial.', (select id from public.categories where slug = 'jogos-inteligentes'), 49.9, 59.9, 10, 250, '7+', array['desafio']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/jogo-de-cartas-uno-edicao-especial.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 28, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-033', 'mini-air-hockey-de-mesa', 'Mini Air Hockey de Mesa', 'Disputa rápida de hóquei de mesa para irmãos e amigos.', (select id from public.categories where slug = 'jogos-inteligentes'), 99.9, 139.9, 10, 1500, '6+', array['desafio']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/mini-air-hockey-de-mesa.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 50, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-034', 'jogo-de-negocios-tipo-banco-imobiliario', 'Jogo de Negócios Tipo Banco Imobiliário', 'Compre, venda e negocie: o jogo que ensina a lidar com dinheiro brincando.', (select id from public.categories where slug = 'jogos-inteligentes'), 139.9, 169.9, 10, 1200, '8+', array['mini-empreendedor']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/jogo-de-negocios-tipo-banco-imobiliario.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 85, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-035', 'cofrinho-caixa-eletronico-com-senha', 'Cofrinho Caixa Eletrônico com Senha', 'Cofrinho com senha que conta as moedas. Perfeito para juntar para o grande sonho.', (select id from public.categories where slug = 'ciencia-e-educacao'), 89.9, 129.9, 10, 700, '6+', array['mini-empreendedor']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/cofrinho-caixa-eletronico-com-senha.svg']::text[], 'active', true, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 45, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-036', 'kit-mini-empreendedor', 'Kit Mini Empreendedor', 'Cofrinho, caderneta de metas e adesivos: o kit exclusivo do Lojão para pequenos empreendedores.', (select id from public.categories where slug = 'ciencia-e-educacao'), 69.9, 89.9, 10, 500, '7+', array['mini-empreendedor']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/kit-mini-empreendedor.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 30, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-037', 'boneco-articulado-lutador-17-cm', 'Boneco Articulado Lutador 17 cm', 'Boneco articulado com acessórios para montar as maiores lutas.', (select id from public.categories where slug = 'luta-livre'), 59.9, 79.9, 10, 300, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/boneco-articulado-lutador-17-cm.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 30, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-038', 'boneco-wwe-original-linha-basica', 'Boneco WWE Original Linha Básica', 'Boneco original licenciado, linha básica. Personagem conforme estoque.', (select id from public.categories where slug = 'luta-livre'), 109.9, 129.9, 10, 300, '6+', array['luta', 'licenciado']::text[], 'Produto original licenciado, comprado de distribuidor oficial, com selo do INMETRO.', array['/produtos/boneco-wwe-original-linha-basica.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 70, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-039', 'ringue-de-luta-com-2-bonecos', 'Ringue de Luta com 2 Bonecos', 'Ringue com cordas e dois bonecos articulados para começar o campeonato.', (select id from public.categories where slug = 'luta-livre'), 119.9, 159.9, 10, 1300, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/ringue-de-luta-com-2-bonecos.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 60, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-040', 'cinturao-de-campeao-infantil', 'Cinturão de Campeão Infantil', 'Cinturão de campeão com design exclusivo do Lojão, ajustável.', (select id from public.categories where slug = 'luta-livre'), 79.9, 109.9, 10, 600, '6+', array['luta']::text[], 'Brinquedo certificado pelo INMETRO. Confira o selo e a faixa etária na embalagem.', array['/produtos/cinturao-de-campeao-infantil.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 40, 'Testar com 2-3 un' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-041', 'suporte-carregador-duplo-para-controle', 'Suporte Carregador Duplo para Controle', 'Carrega dois controles ao mesmo tempo e deixa a mesa organizada. Confira a compatibilidade.', (select id from public.categories where slug = 'games-e-acessorios'), 69.9, 99.9, 10, 400, '8+', array['gamer']::text[], 'Produto com certificação exigida para eletrônicos. Acompanha nota fiscal.', array['/produtos/suporte-carregador-duplo-para-controle.svg']::text[], 'active', true, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 35, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-042', 'kit-capa-de-silicone-grips-para-controle', 'Kit Capa de Silicone + Grips para Controle', 'Capa de silicone e grips para o controle ficar firme na mão e protegido.', (select id from public.categories where slug = 'games-e-acessorios'), 39.9, 49.9, 10, 150, '6+', array['gamer']::text[], 'Acompanha nota fiscal.', array['/produtos/kit-capa-de-silicone-grips-para-controle.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 15, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-043', 'headset-gamer-infantil-com-limite-de-volume', 'Headset Gamer Infantil com Limite de Volume', 'Headset com microfone e limite de volume para proteger a audição.', (select id from public.categories where slug = 'games-e-acessorios'), 109.9, 149.9, 10, 500, '8+', array['gamer']::text[], 'Produto com certificação exigida para eletrônicos. Acompanha nota fiscal.', array['/produtos/headset-gamer-infantil-com-limite-de-volume.svg']::text[], 'active', true, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 55, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-044', 'luminaria-led-gamer-de-controle', 'Luminária LED Gamer de Controle', 'Luminária em LED no formato de controle para deixar o quarto com cara de setup.', (select id from public.categories where slug = 'games-e-acessorios'), 64.9, 89.9, 10, 400, '6+', array['gamer']::text[], 'Produto com certificação exigida para eletrônicos. Acompanha nota fiscal.', array['/produtos/luminaria-led-gamer-de-controle.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 30, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-045', 'mousepad-gamer-grande-campo-de-futebol', 'Mousepad Gamer Grande Campo de Futebol', 'Mousepad grande com estampa de campo de futebol e base antiderrapante.', (select id from public.categories where slug = 'games-e-acessorios'), 39.9, 59.9, 10, 400, '6+', array['gamer', 'futebol']::text[], 'Acompanha nota fiscal.', array['/produtos/mousepad-gamer-grande-campo-de-futebol.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 18, '2ª leva' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-046', 'kit-presente-craque-do-lojao', 'Kit Presente Craque do Lojão', 'Bola society infantil, corda com contador e garrafinha esportiva, embalados para presente.', (select id from public.categories where slug = 'kits-presentes'), 139.9, 204.7, 10, 1000, '6+', array['kit', 'futebol']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/kit-presente-craque-do-lojao.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 75, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-047', 'kit-presente-squish-box', 'Kit Presente Squish Box', 'Cinco squishies sortidos e uma taba squish numa caixa de presente.', (select id from public.categories where slug = 'kits-presentes'), 69.9, 99.9, 10, 500, '6+', array['kit', 'squish']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/kit-presente-squish-box.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 32, 'Começar já' from ins;
+with ins as (
+  insert into public.products (sku, slug, name, description, category_id, price, compare_at_price, stock, weight_g, age_range, tags, legal_note, images, status, featured, needs_review)
+  values ('LD-048', 'kit-presente-setup-gamer', 'Kit Presente Setup Gamer', 'Suporte carregador, capas com grips e mousepad gamer em caixa de presente.', (select id from public.categories where slug = 'kits-presentes'), 139.9, 209.7, 10, 900, '8+', array['kit', 'gamer']::text[], 'Cada item do kit segue as certificações exigidas. Embalado para presente.', array['/produtos/kit-presente-setup-gamer.svg']::text[], 'active', false, true)
+  on conflict (sku) do nothing
+  returning id
+)
+insert into public.product_private (product_id, cost, priority) select id, 68, 'Começar já' from ins;
+
+insert into public.coupons (code, description, type, value, min_subtotal, first_order_only) values
+  ('BEMVINDO10', '10% na primeira compra (newsletter)', 'percent', 10, 0, true),
+  ('FRETEGRATIS', 'Frete grátis acima de R$ 149', 'free_shipping', 0, 149, false)
+on conflict (code) do nothing;
+
+insert into public.settings (key, value, is_public) values
+  ('store', '{"name":"Lojão do Davi","tagline":"Brinquedos, games, esporte, squish e muito mais!","whatsapp":"","instagram":"","email":"","responsible":"","cnpj":""}', true),
+  ('goal', '{"enabled":true,"title":"Rumo ao PS5","target":4500,"current":0,"message":"Cada compra ajuda o Davi a chegar no sonho dele!"}', true),
+  ('shipping', '{"free_above":199,"handling_days":2,"origin_state":"PE"}', true),
+  ('announcement', '{"enabled":true,"text":"🎁 Kits prontos para presentear · Frete grátis acima de R$ 199"}', true)
+on conflict (key) do nothing;
+
+-- ═══ Depois de criar sua conta no site, rode SÓ a linha abaixo trocando o e-mail para virar admin ═══
+-- update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'SEU-EMAIL@exemplo.com');

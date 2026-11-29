@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Lançador de Foguete de Ar (ilustração)">
+  <defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#DFF5E3"/><stop offset="1" stop-color="#9BDBA8"/></radialGradient></defs>
+  <rect width="400" height="400" rx="0" fill="#FFFFFF"/>
+  <circle cx="200" cy="205" r="175" fill="url(#g)"/>
+  <path d="M200 50 Q240 90 240 170 L240 250 L160 250 L160 170 Q160 90 200 50 Z" fill="#FFFFFF" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="200" cy="140" r="20" fill="#4DC9F6" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M160 200 L120 260 L160 250 Z M240 200 L280 260 L240 250 Z" fill="#FF6B6B" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M175 250 Q200 330 225 250" fill="#FFC20E" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M200 330 Q120 340 90 350" fill="none" stroke="#0E2354" stroke-width="10" stroke-linecap="round"/><ellipse cx="80" cy="350" rx="40" ry="16" fill="#FFC20E" stroke="#0E2354" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="122" y="364" width="156" height="24" rx="12" fill="#0E2354" opacity=".85"/>
+  <text x="200" y="381" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">FOTO ILUSTRATIVA</text>
+</svg>
