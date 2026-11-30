@@ -29,6 +29,7 @@ beforeAll(async () => {
   await db.exec(read("supabase/migrations/0003_seed.sql"));
   await db.exec(read("supabase/migrations/0004_hardening.sql"));
   await db.exec(read("supabase/migrations/0005_remarketing.sql"));
+  await db.exec(read("supabase/migrations/0009_trocas.sql"));
   // Supabase concede estes privilégios por padrão; o RLS é quem filtra.
   await db.exec(`grant all on all tables in schema public to anon, authenticated, service_role;
                  grant execute on function public.is_admin() to anon, authenticated;`);
@@ -176,5 +177,19 @@ describe("lembretes (remarketing)", () => {
   });
   it("um carrinho aberto por e-mail", async () => {
     await expect(db.exec(`insert into public.abandoned_carts (email, items) values ('X@y.com', '[]')`)).rejects.toThrow();
+  });
+});
+
+describe("trocas e devoluções", () => {
+  it("só o admin lê os pedidos de troca; protocolo começa em 5001", async () => {
+    const r = await db.query<{ protocol: string }>(`insert into public.return_requests (name, email, kind, reason) values ('Ana', 'ana@x.com', 'arrependimento', 'Desisti') returning protocol`);
+    expect(Number(r.rows[0].protocol)).toBe(5001);
+    const anon = await as("anon", null, `select count(*)::int n from public.return_requests`);
+    const ana = await as("authenticated", ANA, `select count(*)::int n from public.return_requests`);
+    const adm = await as("authenticated", ADMIN, `select count(*)::int n from public.return_requests`);
+    expect([(anon.rows[0] as { n: number }).n, (ana.rows[0] as { n: number }).n, (adm.rows[0] as { n: number }).n]).toEqual([0, 0, 1]);
+  });
+  it("recusa tipo inválido", async () => {
+    await expect(db.exec(`insert into public.return_requests (name, email, kind, reason) values ('x', 'x@x.com', 'qualquer', 'y')`)).rejects.toThrow();
   });
 });

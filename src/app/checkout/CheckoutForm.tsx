@@ -185,7 +185,7 @@ export function CheckoutForm({ logged, initial, address }: { logged: boolean; in
           </dl>
           <label className="flex items-start gap-2 text-sm">
             <input type="checkbox" required checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-1" />
-            <span>Li e aceito os <Link href="/termos" target="_blank" className="underline">termos de uso</Link>, a <Link href="/ajuda" target="_blank" className="underline">política de trocas</Link> e a <Link href="/privacidade" target="_blank" className="underline">política de privacidade</Link>.</span>
+            <span>Li e aceito os <Link href="/termos" target="_blank" className="underline">termos de uso e venda</Link>, a <Link href="/trocas" target="_blank" className="underline">política de trocas</Link>, a <Link href="/entrega" target="_blank" className="underline">política de entrega</Link> e a <Link href="/privacidade" target="_blank" className="underline">política de privacidade</Link>. <span className="block text-xs text-ink/60">Resumo: você pode desistir em até 7 dias após receber, com reembolso integral; defeitos têm garantia de 90 dias; entrega local depende da disponibilidade imediata do produto; o pedido é confirmado após a aprovação do pagamento.</span></span>
           </label>
           {err && <p className="rounded-xl bg-red-50 p-3 text-sm font-bold text-red-700" role="alert">{err}</p>}
           <button disabled={busy} className="btn-sun w-full py-3 text-lg">{busy ? "Abrindo pagamento..." : "Ir para o pagamento"}</button>

@@ -14,7 +14,7 @@ export async function sendEmail(mail: Mail) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: emailFrom, to: Array.isArray(mail.to) ? mail.to : [mail.to], subject: mail.subject, html: mail.html, ...(mail.replyTo ? { reply_to: mail.replyTo } : {}) }),
+    body: JSON.stringify({ from: emailFrom, to: Array.isArray(mail.to) ? mail.to : [mail.to], subject: mail.subject, html: mail.html, reply_to: mail.replyTo || process.env.EMAIL_REPLY_TO || serverEnv().orderNotify[0] }),
   });
   if (!res.ok) console.error("Falha ao enviar e-mail", res.status, await res.text());
   return { skipped: false, ok: res.ok };
@@ -146,10 +146,10 @@ const optoutLine = (href: string) =>
 export const reminderEmails = {
   order: (o: { number: number; customer_name: string; email: string; total: number; link: string; optout: string; items: ReminderItem[] }, n: number) => ({
     to: o.email,
-    subject: n === 1 ? `Falta só o pagamento do pedido #${o.number}` : `Seu pedido #${o.number} ainda está reservado`,
+    subject: n === 1 ? `Falta só o pagamento do pedido #${o.number}` : `Seu pedido #${o.number} ainda está te esperando`,
     html: layout(
       n === 1 ? `${esc(o.customer_name.split(" ")[0])}, falta só pagar!` : "Ainda dá tempo!",
-      `<p>${n === 1 ? "Seu pedido está separado esperando o pagamento. É rapidinho: Pix, cartão em até 10x ou boleto." : "Guardamos seu pedido, mas os squishes estão saindo rápido. Pague agora para garantir antes do Natal."}</p>
+      `<p>${n === 1 ? "Seu pedido está separado esperando o pagamento. É rapidinho: Pix, cartão em até 10x ou boleto." : "Seu pedido continua aberto, mas o estoque de Natal está saindo rápido. Pague agora para garantir o seu."}</p>
        ${itemCards(o.items)}<p style="text-align:right;font-size:17px">Total: <b>${brl(o.total)}</b></p>
        ${button(o.link, `Pagar ${brl(o.total)} agora`)}${optoutLine(o.optout)}`),
   }),
@@ -164,3 +164,62 @@ export const reminderEmails = {
        ${button(c.link, "Voltar ao meu carrinho")}${optoutLine(c.optout)}`),
   }),
 };
+
+// ── Trocas, devoluções e arrependimento ───────────────────────────────────────
+export const RETURN_KIND_LABEL: Record<string, string> = {
+  cancelamento: "Cancelamento do pedido (antes do envio)",
+  arrependimento: "Desistência da compra (arrependimento em 7 dias)",
+  defeito: "Produto com defeito (garantia)",
+  troca: "Troca de presente / tamanho / modelo",
+  outro: "Outro assunto",
+};
+type ReturnMail = { protocol: number; id: string; name: string; email: string; phone: string | null; kind: string; orderNumber: number | null; orderMatched: boolean; items: string | null; reason: string };
+
+const nextSteps: Record<string, string> = {
+  cancelamento: "Se o pedido ainda não saiu, cancelamos e pedimos o estorno integral ao Mercado Pago na hora. No cartão, o estorno aparece na fatura conforme o banco; no Pix, volta para a sua conta.",
+  arrependimento: "Vamos te mandar em até 2 dias úteis as instruções de devolução, com o frete por nossa conta. Assim que o produto chegar, pedimos o estorno integral, incluindo o frete pago.",
+  defeito: "Se puder, responda este e-mail com fotos ou vídeo do defeito. Vamos combinar a coleta ou postagem sem custo para você e resolver em até 30 dias: conserto, troca, reembolso ou abatimento, como você preferir se não for possível consertar.",
+  troca: "Vamos te mandar as opções de troca e as instruções de envio em até 2 dias úteis.",
+  outro: "Respondemos em até 5 dias úteis, normalmente bem antes.",
+};
+
+export const returnEmails = {
+  received: (r: ReturnMail) => ({
+    to: r.email,
+    subject: `Recebemos sua solicitação · protocolo ${r.protocol}`,
+    html: layout(`Recebemos sua solicitação, ${esc(r.name.split(" ")[0])}!`, `
+      <p style="text-align:center;font-size:20px;background:#FFF4CC;border:2px dashed #FFC20E;border-radius:12px;padding:12px">Protocolo <b>${r.protocol}</b></p>
+      <table width="100%" style="font-size:14px;border-collapse:collapse;margin:12px 0">
+        ${row("Tipo", esc(RETURN_KIND_LABEL[r.kind] ?? r.kind))}
+        ${r.orderNumber ? row("Pedido", `#${r.orderNumber}`) : ""}
+        ${r.items ? row("Itens", esc(r.items)) : ""}
+        ${row("O que aconteceu", esc(r.reason))}
+      </table>
+      <p><b>Próximos passos:</b> ${nextSteps[r.kind] ?? nextSteps.outro}</p>
+      <p style="font-size:13px;color:#667">Guarde este e-mail: ele é a confirmação de que recebemos seu pedido. Respondemos em até 5 dias úteis.</p>`),
+  }),
+  admin: (r: ReturnMail) => ({
+    to: serverEnv().orderNotify,
+    replyTo: r.email,
+    subject: `🔁 ${RETURN_KIND_LABEL[r.kind] ?? r.kind} · protocolo ${r.protocol}${r.orderNumber ? ` · pedido #${r.orderNumber}` : ""}`,
+    html: layout(`Nova solicitação · protocolo ${r.protocol}`, `
+      <table width="100%" style="font-size:14px;border-collapse:collapse">
+        ${row("Tipo", esc(RETURN_KIND_LABEL[r.kind] ?? r.kind))}
+        ${row("Cliente", esc(r.name))}${row("E-mail", esc(r.email))}${r.phone ? row("Telefone", esc(r.phone)) : ""}
+        ${r.orderNumber ? row("Pedido", `#${r.orderNumber}${r.orderMatched ? "" : " (⚠ número não confere com o e-mail)"}`) : ""}
+        ${r.items ? row("Itens", esc(r.items)) : ""}
+        ${row("Relato", esc(r.reason))}
+      </table>
+      <p style="font-size:13px"><b>Prazo legal:</b> responder em até 5 dias úteis. Arrependimento: estorno integral, frete incluso.</p>
+      ${button(`${env.siteUrl}/admin/trocas`, "Abrir no admin")}`),
+  }),
+  update: (r: { protocol: number; name: string; email: string; status: string; note: string | null }) => ({
+    to: r.email,
+    subject: `Atualização da sua solicitação · protocolo ${r.protocol}`,
+    html: layout("Sua solicitação foi atualizada", `
+      <p>Protocolo <b>${r.protocol}</b>: <b>${esc(RETURN_STATUS_LABEL[r.status] ?? r.status)}</b>.</p>
+      ${r.note ? `<p style="background:#F4F6FB;border-radius:12px;padding:12px">${esc(r.note)}</p>` : ""}
+      <p style="font-size:13px;color:#667">Ficou com dúvida? É só responder este e-mail.</p>`),
+  }),
+};
+export const RETURN_STATUS_LABEL: Record<string, string> = { aberta: "Recebida", em_andamento: "Em andamento", aprovada: "Aprovada", recusada: "Não aprovada", concluida: "Concluída" };

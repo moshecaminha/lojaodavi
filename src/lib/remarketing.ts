@@ -82,5 +82,10 @@ export async function runReminders(now = new Date()) {
     }, n));
     out.carts++;
   }
-  return out;
+  // 3) pedidos não pagos há mais de 7 dias são cancelados (como dizem os termos)
+  const { data: stale } = await sb.from("orders").update({ status: "canceled" }).eq("status", "pending_payment").lt("created_at", hoursAgo(MAX_AGE_H)).select("id");
+
+  // 4) carrinhos do checkout: apagados depois de 90 dias (política de privacidade)
+  await sb.from("abandoned_carts").delete().lt("updated_at", hoursAgo(24 * 90));
+  return { ...out, canceled: stale?.length ?? 0 };
 }

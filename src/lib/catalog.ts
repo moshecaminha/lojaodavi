@@ -129,9 +129,17 @@ export async function getPublicSetting<T>(key: string, fallback: T): Promise<T> 
 }
 
 export type GoalSetting = { enabled: boolean; title: string; target: number; current: number; message: string };
-export type StoreSetting = { name: string; tagline: string; whatsapp: string; instagram: string; email: string; responsible: string; cnpj: string };
+export type StoreSetting = {
+  name: string; tagline: string; whatsapp: string; instagram: string; email: string; responsible: string;
+  /** CNPJ ou, enquanto não houver MEI, CPF do responsável (Decreto 7.962/2013, art. 2º, I) */
+  cnpj: string;
+  /** razão social ou nome completo do fornecedor */
+  legal_name?: string;
+  /** endereço físico completo (Decreto 7.962/2013, art. 2º, II) */
+  address?: string;
+};
 export type AnnouncementSetting = { enabled: boolean; text: string };
 
 export const DEFAULT_GOAL: GoalSetting = { enabled: true, title: "Rumo ao PS5", target: 4500, current: 0, message: "Cada compra ajuda o Davi a chegar no sonho dele!" };
-export const DEFAULT_STORE: StoreSetting = { name: "Lojão do Davi", tagline: "Brinquedos, games, esporte, squish e muito mais!", whatsapp: "", instagram: "", email: "", responsible: "", cnpj: "" };
+export const DEFAULT_STORE: StoreSetting = { name: "Lojão do Davi", tagline: "Brinquedos, games, esporte, squish e muito mais!", whatsapp: "", instagram: "", email: "", responsible: "", cnpj: "", legal_name: "", address: "" };
 export const DEFAULT_ANNOUNCEMENT: AnnouncementSetting = { enabled: true, text: "🎁 Kits prontos para presentear · Frete grátis acima de R$ 300" };

@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { supabaseServer } from "@/lib/supabase/server";
-import { sendEmail, orderEmails } from "@/lib/email";
+import { sendEmail, orderEmails, returnEmails } from "@/lib/email";
 
 // Toda ação do admin confere o papel no servidor E passa pelo RLS (is_admin) no banco.
 
@@ -322,4 +322,19 @@ export async function saveInvoice(formData: FormData) {
   await sb.from("orders").update({ invoice_number: number, invoice_key: key || null, invoice_url: url || null, invoiced_at: number || key ? new Date().toISOString() : null }).eq("id", id);
   revalidatePath(`/admin/pedidos/${id}`);
   redirect(`/admin/pedidos/${id}?ok=1`);
+}
+
+export async function updateReturn(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id"));
+  const status = String(formData.get("status"));
+  const note = String(formData.get("note") ?? "").trim().slice(0, 1000) || null;
+  if (!["aberta", "em_andamento", "aprovada", "recusada", "concluida"].includes(status)) return;
+  const sb = await supabaseServer();
+  const { data: r } = await sb.from("return_requests").update({ status, admin_note: note, updated_at: new Date().toISOString() }).eq("id", id).select("protocol, name, email").single();
+  if (r && formData.get("notify") === "on") {
+    await sendEmail(returnEmails.update({ protocol: Number(r.protocol), name: r.name, email: r.email, status, note }));
+  }
+  revalidatePath("/admin/trocas");
+  redirect("/admin/trocas?ok=1");
 }

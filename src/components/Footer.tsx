@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getPublicSetting, DEFAULT_STORE, type StoreSetting } from "@/lib/catalog";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { LegalIdentity } from "@/components/LegalIdentity";
 
 export async function Footer() {
   const store = await getPublicSetting<StoreSetting>("store", DEFAULT_STORE);
@@ -25,15 +26,15 @@ export async function Footer() {
         </nav>
         <nav aria-label="Ajuda" className="space-y-2">
           <p className="font-display text-lg font-extrabold text-sun">Ajuda</p>
-          {[["/conta/pedidos", "Meus pedidos"], ["/rastreio", "Rastrear pedido"], ["/ajuda", "Trocas e devoluções"], ["/privacidade", "Política de privacidade"], ["/termos", "Termos de uso"]].map(([h, l]) => (
+          {[["/conta/pedidos", "Meus pedidos"], ["/rastreio", "Rastrear pedido"], ["/ajuda", "Central de ajuda"], ["/trocas", "Trocas e devoluções"], ["/entrega", "Entrega e frete"], ["/termos", "Termos de uso e venda"], ["/privacidade", "Privacidade (LGPD)"]].map(([h, l]) => (
             <Link key={h} href={h} className="block text-white/85 hover:text-sun">{l}</Link>
           ))}
         </nav>
       </div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-1 py-4 text-xs text-white/60 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {store.name}{store.responsible ? ` · Responsável: ${store.responsible}` : ""}{store.cnpj ? ` · CNPJ ${store.cnpj}` : ""}</p>
-          <p>Todos os brinquedos com selo do INMETRO. Fotos de produtos podem ser ilustrativas.</p>
+          <div>© {new Date().getFullYear()} {store.name} · <LegalIdentity compact /></div>
+          <p className="sm:max-w-xs sm:text-right">Brinquedos com selo do INMETRO quando exigido. Fotos marcadas como ilustrativas podem variar. Pagamento seguro pelo Mercado Pago.</p>
         </div>
       </div>
     </footer>

@@ -1,29 +1,30 @@
 import Link from "next/link";
 import { Prose } from "@/components/Prose";
-import { getPublicSetting, DEFAULT_STORE, type StoreSetting } from "@/lib/catalog";
+import { LegalIdentity } from "@/components/LegalIdentity";
+import { LEGAL_UPDATED } from "@/lib/legal";
 
-export const metadata = { title: "Ajuda, trocas e devoluções" };
+export const revalidate = 300; // dados da loja vêm do admin
+export const metadata = { title: "Central de ajuda" };
 
-export default async function Page() {
-  const s = await getPublicSetting<StoreSetting>("store", DEFAULT_STORE);
+const Q = [
+  ["Qual o prazo de entrega?", <>Aparece no carrinho ao informar o CEP e começa depois da aprovação do pagamento. Na Grande Recife temos entrega local por motoboy. Veja a <Link className="underline" href="/entrega">política de entrega</Link>.</>],
+  ["Como acompanho meu pedido?", <>Você recebe um e-mail a cada etapa. Também dá para ver em <Link className="underline" href="/conta/pedidos">Meus pedidos</Link> ou em <Link className="underline" href="/rastreio">Rastrear pedido</Link>, com o número e o e-mail da compra.</>],
+  ["Posso desistir da compra?", <>Sim. Em até 7 dias depois de receber, com reembolso integral e frete de devolução por nossa conta. <Link className="underline" href="/trocas#solicitar">Peça aqui</Link>.</>],
+  ["O produto veio com defeito. E agora?", <>Você tem 90 dias de garantia legal. Abra uma <Link className="underline" href="/trocas?tipo=defeito#solicitar">solicitação de defeito</Link> com fotos que resolvemos sem custo para você.</>],
+  ["Posso trocar um presente?", <>Pode, em até 30 dias, com o produto sem uso. Compras de Natal podem ser trocadas até 31/01/2027. Veja as <Link className="underline" href="/trocas">regras de troca</Link>.</>],
+  ["Quais as formas de pagamento?", <>Pix, cartão de crédito em até 10x e as demais formas do Mercado Pago, em ambiente seguro. A loja não recebe os dados do seu cartão.</>],
+  ["Tem nota fiscal?", <>Sim. O documento fiscal fica disponível na página do pedido ou é enviado por e-mail.</>],
+  ["As fotos são reais?", <>Algumas são ilustrativas e estão marcadas assim. O que vale é a descrição do produto. Cores e modelos de kits sortidos variam.</>],
+];
+
+export default function Page() {
   return (
-    <Prose title="Ajuda, trocas e devoluções" updated="29/11/2026">
-      <h2>Prazos de entrega</h2>
-      <p>O prazo aparece no carrinho ao informar o CEP e começa a contar depois da aprovação do pagamento. Pix e cartão são aprovados na hora; boleto leva até 2 dias úteis.</p>
-      <h2>Acompanhar o pedido</h2>
-      <p>Você recebe um e-mail a cada etapa. Também pode acompanhar em <Link href="/conta/pedidos" className="font-bold underline">Meus pedidos</Link> ou em <Link href="/rastreio" className="font-bold underline">Rastrear pedido</Link> com o número e o e-mail da compra.</p>
-      <h2>Direito de arrependimento (7 dias)</h2>
-      <p>Pelo Código de Defesa do Consumidor (art. 49), você pode desistir da compra em até 7 dias corridos depois de receber o produto, sem precisar explicar o motivo. Devolvemos o valor integral, inclusive o frete.</p>
-      <h2>Troca por defeito</h2>
-      <p>Produtos com defeito podem ser trocados em até 30 dias após o recebimento. Envie fotos e o número do pedido pelo contato abaixo que orientamos a devolução sem custo para você.</p>
-      <h2>Como pedir troca ou devolução</h2>
-      <ul>
-        <li>Fale com a gente informando o número do pedido.</li>
-        <li>Mande o produto na embalagem original, com todos os acessórios.</li>
-        <li>O reembolso volta pela mesma forma de pagamento em até 10 dias úteis após recebermos o produto.</li>
-      </ul>
-      <h2>Contato</h2>
-      <p>{s.email ? <>E-mail: <a className="font-bold underline" href={`mailto:${s.email}`}>{s.email}</a>. </> : null}{s.whatsapp ? <>WhatsApp: {s.whatsapp}. </> : null}Respondemos em até 1 dia útil.</p>
+    <Prose title="Central de ajuda" updated={LEGAL_UPDATED}>
+      {Q.map(([q, a]) => (<div key={q as string}><h2>{q}</h2><p>{a}</p></div>))}
+      <h2>Ainda precisa de ajuda?</h2>
+      <p>Use o <Link className="font-bold underline" href="/trocas#solicitar">formulário de atendimento</Link>. Você recebe um protocolo na hora e respondemos em até 5 dias úteis, normalmente no mesmo dia.</p>
+      <LegalIdentity />
+      <p className="text-sm">Políticas: <Link className="underline" href="/termos">Termos de uso e venda</Link> · <Link className="underline" href="/trocas">Trocas e devoluções</Link> · <Link className="underline" href="/entrega">Entrega e frete</Link> · <Link className="underline" href="/privacidade">Privacidade (LGPD)</Link></p>
     </Prose>
   );
 }

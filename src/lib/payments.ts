@@ -19,6 +19,12 @@ export async function syncPayment(paymentId: string) {
       await sb.from("order_events").insert({ order_id: order.id, status: order.status, message: `Atenção: valor pago (${pay.transaction_amount}) diferente do total do pedido.`, visible_to_customer: false });
       return { ok: false, reason: "valor divergente" };
     }
+    if (order.status === "canceled") {
+      // pagamento aprovado depois do cancelamento automático: reabre o pedido para não perder a venda
+      await sb.from("orders").update({ status: "pending_payment" }).eq("id", order.id);
+      await sb.from("order_events").insert({ order_id: order.id, status: "pending_payment", message: "Pagamento aprovado depois do cancelamento automático: pedido reaberto. Confira o estoque.", visible_to_customer: false });
+      order.status = "pending_payment";
+    }
     const wasPending = order.status === "pending_payment";
     const { error } = await sb.rpc("mark_order_paid", { p_order: order.id, p_payment_id: String(pay.id), p_method: pay.payment_type_id ?? null });
     if (error) throw new Error(error.message);

@@ -96,8 +96,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
         <h2 className="font-display text-xl font-extrabold text-navy sm:col-span-2">Dados da loja</h2>
         <Field name="name" label="Nome da loja" def={store.name} />
         <Field name="tagline" label="Frase da loja" def={store.tagline} />
-        <Field name="responsible" label="Responsável legal (adulto)" def={store.responsible} hint="Aparece no rodapé e nas políticas." />
-        <Field name="cnpj" label="CNPJ (quando tiver MEI)" def={store.cnpj} />
+        <Field name="legal_name" label="Razão social ou nome completo do vendedor" def={store.legal_name ?? ""} hint="Obrigatório por lei no site (Decreto 7.962/2013). Aparece no rodapé e nas políticas." />
+        <Field name="responsible" label="Responsável legal (adulto)" def={store.responsible} />
+        <Field name="cnpj" label="CNPJ (ou CPF enquanto não abrir o MEI)" def={store.cnpj} />
+        <Field name="address" label="Endereço completo (rua, número, bairro, cidade/UF, CEP)" def={store.address ?? ""} />
         <Field name="email" label="E-mail de atendimento" def={store.email} type="email" />
         <Field name="whatsapp" label="WhatsApp de atendimento (texto exibido)" def={store.whatsapp} />
         <Field name="instagram" label="Instagram" def={store.instagram} placeholder="@lojaododavi" />

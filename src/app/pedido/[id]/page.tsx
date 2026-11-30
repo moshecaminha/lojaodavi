@@ -77,7 +77,10 @@ export default async function OrderPage({ params, searchParams }: Props) {
         <div className="mb-6 rounded-2xl bg-green-50 p-5 text-green-900"><p className="font-display text-2xl font-extrabold">Obrigado pela compra! 🎉</p><p>O Davi já foi avisado e vai separar seu pedido.</p></div>
       )}
       <OrderView order={order} />
-      <p className="mt-8 text-center text-sm text-ink/60">Guarde este link para acompanhar o pedido. Dúvidas? <Link href="/ajuda" className="underline">Fale com a gente</Link>.</p>
+      <p className="mt-8 text-center text-sm text-ink/60">
+        Guarde este link para acompanhar o pedido. Precisa cancelar, devolver ou trocar?{" "}
+        <Link href={`/trocas?pedido=${order.number}&email=${encodeURIComponent(order.email)}&tipo=${order.status === "pending_payment" || order.status === "paid" || order.status === "preparing" ? "cancelamento" : "arrependimento"}#solicitar`} className="font-bold underline">Peça aqui</Link>.
+      </p>
     </div>
   );
 }
