@@ -20,17 +20,24 @@ async function payAgain(formData: FormData) {
   const t = String(formData.get("t"));
   const order = await getOrderForViewer(id, t, null);
   if (!order || order.status !== "pending_payment") redirect(`/pedido/${id}?t=${t}`);
-  const pref = await createPreference({
-    orderId: order.id,
-    orderNumber: order.number,
-    accessToken: order.access_token,
-    payer: { name: order.customer_name, email: order.email },
-    items: (order.order_items ?? []).map((i) => ({ id: i.sku, title: i.name, quantity: i.quantity, unit_price: i.unit_price })),
-    shippingCost: order.shipping_cost,
-    discount: order.discount,
-  });
-  await supabaseService().from("orders").update({ mp_preference_id: pref.id }).eq("id", order.id);
-  redirect(pref.initPoint);
+  let initPoint = "";
+  try {
+    const pref = await createPreference({
+      orderId: order.id,
+      orderNumber: order.number,
+      accessToken: order.access_token,
+      payer: { name: order.customer_name, email: order.email },
+      items: (order.order_items ?? []).map((i) => ({ id: i.sku, title: i.name, quantity: i.quantity, unit_price: i.unit_price })),
+      shippingCost: order.shipping_cost,
+      discount: order.discount,
+    });
+    await supabaseService().from("orders").update({ mp_preference_id: pref.id }).eq("id", order.id);
+    initPoint = pref.initPoint;
+  } catch (e) {
+    // Mercado Pago fora do ar ou credencial com problema: volta para o pedido com aviso, sem tela de erro
+    console.error("Mercado Pago (pagar de novo)", e);
+  }
+  redirect(initPoint || `/pedido/${id}?t=${t}&pagamento=erro`);
 }
 
 export default async function OrderPage({ params, searchParams }: Props) {
@@ -54,7 +61,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
         <div className="mb-6 rounded-2xl bg-sun-100 p-5">
           <p className="font-display text-xl font-extrabold text-navy">{sp.status === "pending" || sp.collection_status === "pending" ? "Pagamento em processamento" : "Falta só o pagamento"}</p>
           <p className="text-sm">
-            {sp.pagamento === "erro" ? "O pagamento não abriu. Tente de novo abaixo." : sp.status === "rejected" ? "O pagamento não foi aprovado. Você pode tentar de novo com outra forma de pagamento." : "Assim que o pagamento for aprovado, você recebe um e-mail e o pedido entra em separação."}
+            {sp.pagamento === "erro" ? "O pagamento não abriu agora. Tente de novo em alguns minutos ou fale com a gente pelo WhatsApp." : sp.status === "rejected" ? "O pagamento não foi aprovado. Você pode tentar de novo com outra forma de pagamento." : "Assim que o pagamento for aprovado, você recebe um e-mail e o pedido entra em separação."}
           </p>
           {serverEnv().mpAccessToken ? (
             <form action={payAgain} className="mt-3">

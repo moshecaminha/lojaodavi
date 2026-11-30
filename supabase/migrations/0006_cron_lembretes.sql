@@ -7,7 +7,7 @@ select cron.schedule(
   'lojao-lembretes-de-hora-em-hora',
   '7 * * * *',
   $$ select net.http_post(
-       url := 'https://lojao-do-davi.vercel.app/api/cron/lembretes',
+       url := 'https://lojaododavi.com.br/api/cron/lembretes',
        headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret'), 'Content-Type', 'application/json'),
        body := '{}'::jsonb,
        timeout_milliseconds := 30000

@@ -1179,12 +1179,17 @@ select cron.schedule(
   'lojao-lembretes-de-hora-em-hora',
   '7 * * * *',
   $$ select net.http_post(
-       url := 'https://lojao-do-davi.vercel.app/api/cron/lembretes',
+       url := 'https://lojaododavi.com.br/api/cron/lembretes',
        headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret'), 'Content-Type', 'application/json'),
        body := '{}'::jsonb,
        timeout_milliseconds := 30000
      ) $$
 );
+
+-- ─── 0007_pg_net_schema.sql ───
+-- pg_net fora do schema public (recomendação do verificador do Supabase)
+drop extension if exists pg_net;
+create extension pg_net with schema extensions;
 
 -- ═══ Depois de criar sua conta no site, rode SÓ a linha abaixo trocando o e-mail para virar admin ═══
 -- update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'SEU-EMAIL@exemplo.com');
