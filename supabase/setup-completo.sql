@@ -1191,5 +1191,11 @@ select cron.schedule(
 drop extension if exists pg_net;
 create extension pg_net with schema extensions;
 
+-- ─── 0008_fk_indexes.sql ───
+-- índices das chaves estrangeiras (recomendação de desempenho do Supabase)
+create index if not exists abandoned_carts_user_idx on public.abandoned_carts(user_id);
+create index if not exists favorites_product_idx on public.favorites(product_id);
+create index if not exists order_items_product_idx on public.order_items(product_id);
+
 -- ═══ Depois de criar sua conta no site, rode SÓ a linha abaixo trocando o e-mail para virar admin ═══
 -- update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'SEU-EMAIL@exemplo.com');
