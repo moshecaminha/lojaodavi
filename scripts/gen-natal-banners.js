@@ -2,7 +2,7 @@
 const { chromium } = require("playwright");
 const path = require("path");
 const root = path.resolve(__dirname, "..");
-const SITE = process.env.SITE || "lojao-do-davi.vercel.app"; // troque pelo domínio próprio quando estiver no ar
+const SITE = process.env.SITE || "lojaododavi.com.br";
 const f = (p) => "file://" + path.join(root, p);
 const P = (s) => f(`public/produtos/${s}.webp`);
 const IMG = {
